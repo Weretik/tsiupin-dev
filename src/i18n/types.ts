@@ -25,6 +25,7 @@ export interface Content {
   };
   proof: { value: string; text: string }[];
   pain: { title: string; lead: string; items: string[] };
+  outcomes: { title: string; items: Pair[] };
   services: {
     title: string;
     lead: string;
@@ -42,6 +43,7 @@ export interface Content {
     steps: string[];
     priceLabel: string;
     price: string;
+    launch: string;
     term: string;
     payment: string;
     payback: string;

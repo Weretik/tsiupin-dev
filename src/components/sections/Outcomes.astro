@@ -1,0 +1,20 @@
+---
+import type { Content } from '../../i18n/types';
+interface Props { t: Content }
+const { t } = Astro.props;
+---
+
+<section class="band">
+  <div class="w">
+    <h2>{t.outcomes.title}</h2>
+    <ol class="list">
+      {t.outcomes.items.map(([title, text]) => <li><h3>{title}</h3><p class="mu">{text}</p></li>)}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); gap: 16px; }
+  li { border-top: 2px solid var(--ac); padding-top: 14px; }
+  h3 { margin-bottom: 6px; }
+</style>
