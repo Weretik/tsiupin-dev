@@ -12,7 +12,7 @@ export const en: Content = {
   langSwitch: { label: 'Українська', href: '/' },
   hero: {
     title: 'What took 4\u00A0hours now takes 5–10\u00A0minutes',
-    proofLine: 'That’s how long a commercial offer now takes at a workwear manufacturer.',
+    proofLine: 'That’s how long a commercial offer, an invoice and a workshop task now take together at a workwear manufacturer.',
     lead: 'I bring AI into your business and automate manual work: documents, commercial offers, orders. To do it, I build accounting and management systems and websites that Google finds.',
     ctaMain: 'Discuss your task on Telegram',
     ctaSecond: 'See the results',
@@ -34,7 +34,7 @@ export const en: Content = {
   },
   proof: [
     { value: 'up to 90 %', text: 'less time on routine tasks' },
-    { value: '2 h → 5–10 min', text: 'a production task at a workwear manufacturer' },
+    { value: '3 documents', text: 'from one action: offer, invoice, workshop task' },
     { value: '≈ +20 %', text: 'more orders with the same team at a workwear manufacturer' },
     { value: '417 pages', text: 'of the catalog indexed by Google (85 in early November), PageSpeed 100' },
   ],
@@ -55,7 +55,7 @@ export const en: Content = {
         title: 'AI and automation',
         items: [
           ['Documents without manual entry', 'AI reads supplier PDF invoices and enters the lines into the system, a person only checks.'],
-          ['One action instead of three', 'From a commercial offer the system creates the invoice and the production task. Offer: 4 h → 5–10 min, production task: 2 h → 5–10 min.'],
+          ['One action instead of three', 'From a commercial offer the system creates the invoice and the production task. Together: 4 h → 5–10 min.'],
           ['More orders with the same team', 'About 20 % more orders at a workwear manufacturer with the same two managers.'],
         ],
       },
@@ -129,7 +129,7 @@ export const en: Content = {
         title: 'From Google Sheets to its own system with AI',
         text: 'The first working version in about 2 months.',
         rows: [
-          ['Commercial offer: 4 hours', '5–10 minutes'],
+          ['Offer, invoice and workshop task: 4 hours', '5–10 minutes'],
           ['Offer, invoice and production task separately', 'one action: the system does the rest'],
           ['Supplier invoices by hand', 'read by AI'],
         ],
