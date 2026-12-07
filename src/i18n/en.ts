@@ -11,12 +11,13 @@ export const en: Content = {
   theme: { label: 'Theme', system: 'System', light: 'Light', dark: 'Dark' },
   langSwitch: { label: 'Українська', href: '/' },
   hero: {
+    audience: 'For manufacturers and trading companies',
     title: 'What took 4\u00A0hours now takes 5–10\u00A0minutes',
     proofLine: 'That’s how long a commercial offer, an invoice and a workshop task now take together at a workwear manufacturer.',
-    lead: 'I bring AI into your business and automate manual work: documents, commercial offers, orders. To do it, I build accounting and management systems and websites that Google finds.',
-    ctaMain: 'Discuss your task on Telegram',
-    ctaSecond: 'See the results',
-    note: 'The first call is free, 30 minutes',
+    lead: 'I automate manual work with systems and AI: documents, commercial offers, orders. I build accounting and management systems and websites that Google finds.',
+    ctaMain: 'Free 30-minute call',
+    ctaSecond: 'How I work',
+    note: 'Before we start, I calculate how many months the automation takes to pay off.',
     picture: {
       label: 'Example: a supplier invoice becomes data in the system',
       doc: 'Supplier PDF invoice',
@@ -33,10 +34,10 @@ export const en: Content = {
     },
   },
   proof: [
-    { value: 'up to 90 %', text: 'less time on routine tasks' },
+    { value: '−95 %', text: 'time to process an order' },
     { value: '3 documents', text: 'from one action: offer, invoice, workshop task' },
-    { value: '≈ +20 %', text: 'more orders with the same team at a workwear manufacturer' },
-    { value: '417 pages', text: 'of the catalog indexed by Google (85 in early November), PageSpeed 100' },
+    { value: '≈ +20 %', text: 'orders with the same team after the system launch' },
+    { value: '417 pages', text: 'in Google (Dec 2026), PageSpeed 100' },
   ],
   pain: {
     title: 'Sounds familiar?',
@@ -56,14 +57,14 @@ export const en: Content = {
         items: [
           ['Documents without manual entry', 'AI reads supplier PDF invoices and enters the lines into the system, a person only checks.'],
           ['One action instead of three', 'From a commercial offer the system creates the invoice and the production task. Together: 4 h → 5–10 min.'],
-          ['More orders with the same team', 'About 20 % more orders at a workwear manufacturer with the same two managers.'],
+          ['More orders with the same team', 'About 20 % more orders after the system launch, with the same 2 managers.'],
         ],
       },
       {
         title: 'Systems and websites',
         items: [
-          ['A system instead of Google Sheets', 'Orders, prices, stock and customers in one place. The first working version at a workwear manufacturer took about 2 months.'],
-          ['Customers find you on Google', '85 → 417 indexed pages in a month, PageSpeed 100.'],
+          ['An accounting and management system instead of Google Sheets', 'Orders, customers, stock and production in one place.'],
+          ['Customers find you on Google', '85 → 417 indexed pages in a month (Dec 2026), PageSpeed 100.'],
         ],
       },
     ],

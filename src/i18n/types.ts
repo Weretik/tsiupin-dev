@@ -7,6 +7,7 @@ export interface Content {
   theme: { label: string; system: string; light: string; dark: string };
   langSwitch: { label: string; href: string };
   hero: {
+    audience: string;
     title: string;
     proofLine: string;
     lead: string;
