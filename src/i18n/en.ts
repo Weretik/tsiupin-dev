@@ -33,7 +33,7 @@ export const en: Content = {
   },
   proof: [
     { value: 'up to 90 %', text: 'less time on routine tasks' },
-    { value: 'half a day → 5 min', text: 'a commercial offer at a workwear manufacturer' },
+    { value: 'half a day → 5–10 min', text: 'a commercial offer at a workwear manufacturer' },
     { value: '≈ +20 %', text: 'more orders with the same team at a workwear manufacturer' },
     { value: '417 pages', text: 'of the catalog indexed by Google (85 in early November), PageSpeed 100' },
   ],
@@ -108,8 +108,8 @@ export const en: Content = {
         title: 'From Google Sheets to its own system with AI',
         text: 'The first working version in about 2 months.',
         rows: [
-          ['Commercial offer: half a day', '5 minutes'],
-          ['Production task: 2 hours', '5–10 minutes'],
+          ['Commercial offer: half a day', '5–10 minutes'],
+          ['Offer, invoice and production task separately', 'one action: the system does the rest'],
           ['Supplier invoices by hand', 'read by AI'],
         ],
       },
