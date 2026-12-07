@@ -1,0 +1,18 @@
+---
+import type { Content } from '../../i18n/types';
+interface Props { t: Content }
+const { t } = Astro.props;
+---
+
+<section class="band alt" id="faq">
+  <div class="w">
+    <h2>{t.faq.title}</h2>
+    {t.faq.items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+  </div>
+</section>
+
+<style>
+  details { border-bottom: 1px solid var(--ln); padding: 16px 0; }
+  summary { cursor: pointer; font-weight: 700; font-size: 17px; min-height: 28px; }
+  details p { color: var(--mu); margin-top: 10px; max-width: 70ch; }
+</style>

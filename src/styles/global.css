@@ -1,0 +1,84 @@
+/* Two colours: midnight navy and cold cyan. Light, dark and system themes.
+   The theme is data-theme="light" | "dark" on <html>; without it the system setting decides. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg2: #f2f5fa;
+  --sf: #ffffff;
+  --ln: #d9e1ec;
+  --ink: #0a1226;
+  --mu: #4a5872;
+  --ac: #0077a8;
+  --on-ac: #ffffff;
+  --ac-hover: #005f87;
+  --acs: #e2f3fa;
+  --act: #005f87;
+  --glow: transparent;
+  --hero: radial-gradient(70% 90% at 95% 100%, #dff2fb 0, transparent 70%);
+  --doc: #c9d4e3;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #070b17;
+  --bg2: #0b1222;
+  --sf: #0e1629;
+  --ln: #1e2b47;
+  --ink: #e9eef7;
+  --mu: #9fb0c8;
+  --ac: #4fd8ff;
+  --on-ac: #04121c;
+  --ac-hover: #a8ecff;
+  --acs: #0c2a3d;
+  --act: #a8ecff;
+  --glow: rgba(79, 216, 255, 0.14);
+  --hero: radial-gradient(70% 90% at 95% 100%, #10244d 0, transparent 70%);
+  --doc: #24314f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #070b17;
+    --bg2: #0b1222;
+    --sf: #0e1629;
+    --ln: #1e2b47;
+    --ink: #e9eef7;
+    --mu: #9fb0c8;
+    --ac: #4fd8ff;
+    --on-ac: #04121c;
+    --ac-hover: #a8ecff;
+    --acs: #0c2a3d;
+    --act: #a8ecff;
+    --glow: rgba(79, 216, 255, 0.14);
+    --hero: radial-gradient(70% 90% at 95% 100%, #10244d 0, transparent 70%);
+    --doc: #24314f;
+  }
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Manrope Variable", Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif; overflow-x: clip; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(34px, 4.6vw, 56px); font-weight: 800; }
+h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; margin-bottom: 12px; }
+h3 { font-size: 19px; font-weight: 700; }
+p { margin: 0; }
+.w { max-width: 1180px; margin: 0 auto; }
+.band { padding: clamp(40px, 6vw, 88px) max(5vw, 16px); }
+.alt { background: var(--bg2); border-block: 1px solid var(--ln); }
+.lead { color: var(--mu); font-size: 18px; max-width: 62ch; }
+.mu { color: var(--mu); }
+.card { background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 20px; }
+.tag { display: inline-block; align-self: flex-start; font-size: 13px; color: var(--act); background: var(--acs); border-radius: 6px; padding: 2px 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 1px solid var(--ac); transition: background 0.2s, color 0.2s; }
+.b1 { background: var(--ac); color: var(--on-ac); }
+.b1:hover { background: var(--ac-hover); border-color: var(--ac-hover); }
+.b2 { color: var(--act); background: transparent; }
+.b2:hover { background: var(--acs); }
+:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}

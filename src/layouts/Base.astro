@@ -1,0 +1,66 @@
+---
+import '@fontsource-variable/manrope/index.css';
+import '../styles/global.css';
+import type { Content } from '../i18n/types';
+import { contacts } from '../data/contacts';
+
+interface Props {
+  t: Content;
+  noindex?: boolean;
+}
+
+const { t, noindex = false } = Astro.props;
+const site = Astro.site ?? new URL('https://tsiupin.dev');
+const path = t.lang === 'uk' ? '/' : '/en/';
+const canonical = new URL(path, site).href;
+const ukUrl = new URL('/', site).href;
+const enUrl = new URL('/en/', site).href;
+const ogImage = new URL('/og.png', site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: t.meta.title,
+  description: t.meta.description,
+  url: canonical,
+  image: new URL('/vitaliy.webp', site).href,
+  telephone: contacts.phone,
+  email: contacts.email,
+  areaServed: 'UA',
+  founder: { '@type': 'Person', name: t.about.photoAlt, sameAs: [contacts.linkedin, contacts.github] },
+};
+---
+
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="uk" href={ukUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={ukUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#070B17" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={t.lang === 'uk' ? 'uk_UA' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try {
+        const s = localStorage.getItem('theme');
+        if (s === 'light' || s === 'dark') document.documentElement.dataset.theme = s;
+      } catch {}
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

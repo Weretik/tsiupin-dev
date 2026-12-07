@@ -1,0 +1,185 @@
+import type { Content } from './types';
+
+export const en: Content = {
+  lang: 'en',
+  meta: {
+    title: 'Vitaliy Tsiupin: business process automation and AI',
+    description:
+      'I automate manual work with AI and custom systems: CRM, accounting, catalog websites. From process analysis to launch. Ukraine.',
+  },
+  nav: { services: 'Services', cases: 'Cases', start: 'First step', about: 'About', faq: 'FAQ', cta: 'Contact' },
+  theme: { label: 'Theme', system: 'System', light: 'Light', dark: 'Dark' },
+  langSwitch: { label: 'Українська', href: '/' },
+  hero: {
+    title: 'I automate manual work so your business runs faster',
+    lead: 'I find where your team loses hours on spreadsheets, documents and back-and-forth, and build a system with AI that takes that work away. From the first talk with the owner to launch and support.',
+    ctaMain: 'Discuss your task on Telegram',
+    ctaSecond: 'See the results',
+    note: 'The first call is free, 30 minutes',
+    picture: {
+      label: 'Example: a supplier invoice becomes data in the system',
+      doc: 'Supplier PDF invoice',
+      total: 'Total',
+      arrow: 'AI reads',
+      table: 'Purchase in the system',
+      rows: [
+        ['Twill fabric', '120 m', '21,600'],
+        ['Fittings', '400 pcs', '9,200'],
+        ['Reinforced thread', '60 pcs', '7,620'],
+      ],
+      ok: 'A manager checks and confirms',
+      sample: 'Example with demo data',
+    },
+  },
+  proof: [
+    { value: 'half a day → 5 min', text: 'a commercial offer at a workwear manufacturer' },
+    { value: '2 h → 10 min', text: 'a production task instead of manual collation' },
+    { value: '417 pages', text: 'of the catalog indexed by Google, 85 in early November' },
+    { value: '100 / 100', text: 'PageSpeed on desktop: performance and SEO' },
+  ],
+  pain: {
+    title: 'Sounds familiar?',
+    lead: 'If so, your business already has hours it can win back.',
+    items: [
+      'Orders, prices and stock live in ten Google Sheets, and nobody is sure which one is current.',
+      'A manager spends half a day on a commercial offer or types invoice lines by hand.',
+      'The old software is slow, and switching is scary: "everything will break".',
+      'You have a website, but Google barely shows it.',
+    ],
+  },
+  services: {
+    title: 'What I do',
+    lead: 'Four areas. Take one, or get a complete system end to end.',
+    blocks: [
+      {
+        tag: 'AI in processes',
+        title: 'AI where it saves time',
+        for: 'For businesses where people spend hours on documents, texts and the same questions.',
+        items: [
+          ['Reading invoices, waybills and PDFs', 'The manager only checks instead of typing. Running at Brevi.'],
+          ['Product descriptions and SEO texts', 'Hundreds of descriptions a day, a person only edits.'],
+          ['Search across company documents', 'Ask in your own words and get an answer with a link to the policy or contract.'],
+          ['Assistants and data access from ChatGPT or Claude', '"How many orders this week?" right in the chat, without opening the admin panel.'],
+        ],
+      },
+      {
+        tag: 'Systems',
+        title: 'CRM, accounting and admin panels for your processes',
+        for: 'For businesses that run on spreadsheets, Excel or outdated software.',
+        items: [
+          ['Orders, customers, stock and production', 'All data in one place, nothing gets lost.'],
+          ['Automatic pricing and offers', 'Offers in minutes, the same rules for every manager.'],
+          ['Integrations with 1C, the bank, Telegram', 'The new system works together with what you already have.'],
+          ['Mobile app for managers', 'Price and order right on site.'],
+        ],
+      },
+      {
+        tag: 'Websites',
+        title: 'Websites and catalogs Google can find',
+        for: 'For online stores, manufacturers and distributors.',
+        items: [
+          ['Catalog or store with an admin panel or 1C', 'Products and prices update without a developer.'],
+          ['Technical SEO and structured data', 'Google finds pages faster and shows them correctly.'],
+          ['Loading speed', 'Buyers stay, and Google ranks fast pages higher.'],
+          ['Migration without losing rankings', 'Old links lead to the new pages.'],
+        ],
+      },
+      {
+        tag: 'Analysis',
+        title: 'Requirements, options and architecture',
+        for: 'For businesses that want automation but do not yet know what exactly and what it costs.',
+        items: [
+          ['Process review with the owner and the team', 'We automate what really hurts.'],
+          ['Options with cost and timelines', 'Including monthly server and AI costs.'],
+          ['Where AI pays off and where it does not', 'No paying for AI where simple automation is enough.'],
+          ['Audit of an existing system or website', 'A report with facts and a plan of what to fix first.'],
+        ],
+      },
+    ],
+  },
+  cases: {
+    title: 'Results at real companies',
+    lead: 'I built both systems myself, from requirements to launch, and I support them now.',
+    items: [
+      {
+        tag: 'Workwear manufacturer',
+        name: 'Brevi',
+        url: 'https://brevi.com.ua',
+        title: 'From Google Sheets to its own system with AI',
+        text: 'The first working version in about 2 months.',
+        rows: [
+          ['Commercial offer: half a day', '5 minutes'],
+          ['Production task: 2 hours', '5–10 minutes'],
+          ['Supplier invoices by hand', 'read by AI'],
+        ],
+      },
+      {
+        tag: 'Door hardware',
+        name: 'Class Kedr',
+        url: 'https://classkedr.com.ua',
+        title: 'A new platform and a fast catalog',
+        text: 'Replacing outdated software, plus an app for managers on the road.',
+        rows: [
+          ['Managers’ work', '≈25 % faster'],
+          ['85 pages in Google', '417 and growing'],
+          ['PageSpeed on desktop', '100 / 97 / 100 / 100'],
+        ],
+      },
+    ],
+    visit: 'Company website',
+  },
+  offer: {
+    tag: 'Where to start',
+    title: 'Audit: where AI and automation will save time in your business',
+    steps: [
+      'Two meetings with you and your team: how the work goes today.',
+      'A written report: 3–5 ideas with the biggest effect, with cost, timeline and payback.',
+      'If you order the implementation, the audit fee is credited.',
+    ],
+    priceLabel: 'Fixed price',
+    price: 'from 5,000 UAH',
+    term: '1–2 weeks',
+    cta: 'Book an audit',
+  },
+  how: {
+    title: 'How I work',
+    steps: [
+      ['Talk', '30 minutes, free: where the business loses time and money.'],
+      ['Proposal', 'What we do, in what order, timelines and a fixed price per stage.'],
+      ['First version', 'As soon as possible, so the team starts using it.'],
+      ['Growth', 'I improve it from the team’s feedback and report on results.'],
+    ],
+    why: [
+      ['One person responsible', 'Requirements, development, launch and support in one pair of hands, no middlemen.'],
+      ['Every change is checked', 'Automated tests check the system before every update, so new things do not break old ones.'],
+      ['Your data under control', 'I explain what data AI sees and where it is stored. What must stay private stays private.'],
+      ['Honest about AI', 'I say plainly where AI is not needed. We estimate its cost in advance.'],
+    ],
+  },
+  about: {
+    title: 'About me',
+    photoAlt: 'Vitaliy Tsiupin',
+    paragraphs: [
+      'I am a developer who builds systems for businesses. I enjoy putting a company’s processes into one system, setting up automation and seeing the team spend less time and earn faster.',
+      'I studied marketing and worked in marketing consulting. I moved into programming because I saw that few developers try to understand a company’s business processes. So I start with a talk about your business, not with technology.',
+      'I work with .NET, React and modern AI models. Systems I built are used every day at Brevi and Class Kedr.',
+    ],
+  },
+  faq: {
+    title: 'FAQ',
+    items: [
+      ['How much does it cost?', 'It depends on the task, so we start with a free call or an audit. The price is fixed per stage, with no hourly meter.'],
+      ['Will AI make up data?', 'AI prepares a draft, a person confirms it. We test quality on your real documents before launch.'],
+      ['We already have 1C or a CRM. Do we have to replace it?', 'No. More often the new part connects to what already works.'],
+      ['What if you disappear?', 'The code, access and documentation belong to you. Another developer can support the system.'],
+      ['Do you work with small businesses?', 'Yes, small and medium ones: manufacturing, wholesale, retail, services.'],
+    ],
+  },
+  contact: {
+    title: 'Tell me what takes your team’s time',
+    lead: 'One sentence is enough. I will reply and suggest a time to talk.',
+    phone: 'Phone',
+  },
+  footer: { line: 'Business systems and AI automation · Ukraine' },
+  notFound: { title: 'Page not found', back: 'Back to home' },
+};

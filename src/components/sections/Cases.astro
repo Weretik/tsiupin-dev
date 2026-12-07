@@ -1,0 +1,34 @@
+---
+import type { Content } from '../../i18n/types';
+interface Props { t: Content }
+const { t } = Astro.props;
+---
+
+<section class="band alt" id="cases">
+  <div class="w">
+    <h2>{t.cases.title}</h2>
+    <p class="lead">{t.cases.lead}</p>
+    <div class="grid">
+      {t.cases.items.map((c) => (
+        <article class="card">
+          <span class="tag">{c.tag} · {c.name}</span>
+          <h3>{c.title}</h3>
+          <p class="mu">{c.text}</p>
+          {c.rows.map(([was, now]) => <div class="ba"><span class="was">{was}</span><span class="mu" aria-hidden="true">→</span><span class="now">{now}</span></div>)}
+          <a class="site" href={c.url} rel="noopener">{t.cases.visit}: {c.url.replace('https://', '')}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
+  h3 { margin: 14px 0 6px; }
+  .ba { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 12px 0; border-top: 1px solid var(--ln); }
+  .ba:first-of-type { margin-top: 12px; }
+  .was { color: var(--mu); }
+  .now { color: var(--ac); font-weight: 700; }
+  .site { display: inline-block; margin-top: 14px; color: var(--act); font-weight: 600; font-size: 15px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
