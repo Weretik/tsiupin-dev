@@ -8,6 +8,7 @@ export interface Content {
   langSwitch: { label: string; href: string };
   hero: {
     title: string;
+    proofLine: string;
     lead: string;
     ctaMain: string;
     ctaSecond: string;

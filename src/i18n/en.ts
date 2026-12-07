@@ -5,13 +5,14 @@ export const en: Content = {
   meta: {
     title: 'Vitaliy Tsiupin: AI and automation for business',
     description:
-      'What used to take hours, done in a couple of minutes. I bring AI into businesses, automate manual work and build accounting systems and websites that Google finds. Ukraine.',
+      'What took 4 hours now takes 5–10 minutes. I bring AI into businesses, automate manual work and build accounting systems and websites that Google finds. Ukraine.',
   },
   nav: { services: 'Services', cases: 'Cases', start: 'First step', about: 'About', faq: 'FAQ', cta: 'Contact' },
   theme: { label: 'Theme', system: 'System', light: 'Light', dark: 'Dark' },
   langSwitch: { label: 'Українська', href: '/' },
   hero: {
-    title: 'What used to take hours, done in a couple of minutes',
+    title: 'What took 4\u00A0hours now takes 5–10\u00A0minutes',
+    proofLine: 'That’s how long a commercial offer now takes at a workwear manufacturer.',
     lead: 'I bring AI into your business and automate manual work: documents, commercial offers, orders. To do it, I build accounting and management systems and websites that Google finds.',
     ctaMain: 'Discuss your task on Telegram',
     ctaSecond: 'See the results',
@@ -33,7 +34,7 @@ export const en: Content = {
   },
   proof: [
     { value: 'up to 90 %', text: 'less time on routine tasks' },
-    { value: 'half a day → 5–10 min', text: 'a commercial offer at a workwear manufacturer' },
+    { value: '2 h → 5–10 min', text: 'a production task at a workwear manufacturer' },
     { value: '≈ +20 %', text: 'more orders with the same team at a workwear manufacturer' },
     { value: '417 pages', text: 'of the catalog indexed by Google (85 in early November), PageSpeed 100' },
   ],
@@ -42,7 +43,7 @@ export const en: Content = {
     lead: 'If so, your business already has hours it can win back.',
     items: [
       'Orders, prices and stock live in ten Google Sheets, and nobody is sure which one is current.',
-      'A manager spends half a day on a commercial offer or types invoice lines by hand.',
+      'A manager spends 4 hours on a commercial offer or types invoice lines by hand.',
       'The old software is slow, and switching is scary: "everything will break".',
       'You have a website, but Google barely shows it.',
     ],
@@ -54,7 +55,7 @@ export const en: Content = {
         title: 'AI and automation',
         items: [
           ['Documents without manual entry', 'AI reads supplier PDF invoices and enters the lines into the system, a person only checks.'],
-          ['One action instead of three', 'From a commercial offer the system creates the invoice and the production task. Offer: half a day → 5–10 min, production task: 2 h → 5–10 min.'],
+          ['One action instead of three', 'From a commercial offer the system creates the invoice and the production task. Offer: 4 h → 5–10 min, production task: 2 h → 5–10 min.'],
           ['More orders with the same team', 'About 20 % more orders at a workwear manufacturer with the same two managers.'],
         ],
       },
@@ -128,7 +129,7 @@ export const en: Content = {
         title: 'From Google Sheets to its own system with AI',
         text: 'The first working version in about 2 months.',
         rows: [
-          ['Commercial offer: half a day', '5–10 minutes'],
+          ['Commercial offer: 4 hours', '5–10 minutes'],
           ['Offer, invoice and production task separately', 'one action: the system does the rest'],
           ['Supplier invoices by hand', 'read by AI'],
         ],
