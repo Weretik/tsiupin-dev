@@ -3,9 +3,9 @@ import type { Content } from './types';
 export const en: Content = {
   lang: 'en',
   meta: {
-    title: 'Vitaliy Tsiupin: AI and automation for business',
+    title: 'Business process automation and AI integration — Vitaliy Tsiupin',
     description:
-      'What took 4 hours now takes 5–10 minutes. I bring AI into businesses, automate manual work and build accounting systems and websites that Google finds. Ukraine.',
+      'I automate manual work with systems and AI for manufacturers and trading companies: an offer, invoice and workshop task in 5–10 minutes instead of 4 hours. Free 30-minute call.',
   },
   nav: { services: 'Services', cases: 'Cases', start: 'First step', about: 'About', faq: 'FAQ', cta: 'Contact' },
   theme: { label: 'Theme', system: 'System', light: 'Light', dark: 'Dark' },
@@ -70,12 +70,12 @@ export const en: Content = {
     ],
   },
   services: {
-    title: 'What I do',
+    title: 'Business process automation: what I do',
     lead: 'Four areas. Take one, or get a complete system end to end.',
     blocks: [
       {
         tag: 'AI in processes',
-        title: 'AI where it saves time',
+        title: 'AI integration for business',
         for: 'For businesses where people spend hours on documents, texts and the same questions.',
         items: [
           ['Reading invoices, waybills and PDFs', 'The manager only checks instead of typing. Running at Brevi.'],
@@ -86,7 +86,7 @@ export const en: Content = {
       },
       {
         tag: 'Systems',
-        title: 'CRM, accounting and admin panels for your processes',
+        title: 'Custom accounting system and CRM',
         for: 'For businesses that run on spreadsheets, Excel or outdated software.',
         items: [
           ['Orders, customers, stock and production', 'All data in one place, nothing gets lost.'],
@@ -120,7 +120,7 @@ export const en: Content = {
     ],
   },
   cases: {
-    title: 'Results at real companies',
+    title: 'Case studies: results at real companies',
     lead: 'I built both systems myself, from requirements to launch, and I support them now.',
     items: [
       {

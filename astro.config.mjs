@@ -14,7 +14,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'uk', locales: { uk: 'uk-UA', en: 'en-US' } },
+      i18n: { defaultLocale: 'uk', locales: { uk: 'uk', en: 'en' } },
     }),
   ],
 });
