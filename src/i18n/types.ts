@@ -25,7 +25,7 @@ export interface Content {
   };
   proof: { value: string; text: string }[];
   pain: { title: string; lead: string; items: string[] };
-  outcomes: { title: string; items: Pair[] };
+  outcomes: { title: string; groups: { title: string; items: Pair[] }[] };
   services: {
     title: string;
     lead: string;

@@ -3,16 +3,16 @@ import type { Content } from './types';
 export const en: Content = {
   lang: 'en',
   meta: {
-    title: 'Vitaliy Tsiupin: business systems, automation and AI',
+    title: 'Vitaliy Tsiupin: AI and automation for business',
     description:
-      'What used to take hours, done in a couple of minutes. I build accounting and business management systems, automate processes and bring in AI. Ukraine.',
+      'What used to take hours, done in a couple of minutes. I bring AI into businesses, automate manual work and build accounting systems and websites that Google finds. Ukraine.',
   },
   nav: { services: 'Services', cases: 'Cases', start: 'First step', about: 'About', faq: 'FAQ', cta: 'Contact' },
   theme: { label: 'Theme', system: 'System', light: 'Light', dark: 'Dark' },
   langSwitch: { label: 'Українська', href: '/' },
   hero: {
     title: 'What used to take hours, done in a couple of minutes',
-    lead: 'I build accounting and business management systems, automate processes and bring in AI to remove routine and speed up your team’s work.',
+    lead: 'I bring AI into your business and automate manual work: documents, commercial offers, orders. To do it, I build accounting and management systems and websites that Google finds.',
     ctaMain: 'Discuss your task on Telegram',
     ctaSecond: 'See the results',
     note: 'The first call is free, 30 minutes',
@@ -49,12 +49,22 @@ export const en: Content = {
   },
   outcomes: {
     title: 'What you get',
-    items: [
-      ['Documents without manual entry', 'AI reads supplier PDF invoices and enters the lines into the system, a person only checks.'],
-      ['One action instead of three', 'From a commercial offer the system creates the invoice and the production task. Offer: half a day → 5–10 min.'],
-      ['Orders and tasks without calls and spreadsheets', 'Production task: 2 h → 5–10 min.'],
-      ['More orders with the same team', 'About 20 % more orders at a workwear manufacturer with the same two managers.'],
-      ['Customers find you on Google', '85 → 417 indexed pages in a month, PageSpeed 100.'],
+    groups: [
+      {
+        title: 'AI and automation',
+        items: [
+          ['Documents without manual entry', 'AI reads supplier PDF invoices and enters the lines into the system, a person only checks.'],
+          ['One action instead of three', 'From a commercial offer the system creates the invoice and the production task. Offer: half a day → 5–10 min, production task: 2 h → 5–10 min.'],
+          ['More orders with the same team', 'About 20 % more orders at a workwear manufacturer with the same two managers.'],
+        ],
+      },
+      {
+        title: 'Systems and websites',
+        items: [
+          ['A system instead of Google Sheets', 'Orders, prices, stock and customers in one place. The first working version at a workwear manufacturer took about 2 months.'],
+          ['Customers find you on Google', '85 → 417 indexed pages in a month, PageSpeed 100.'],
+        ],
+      },
     ],
   },
   services: {
