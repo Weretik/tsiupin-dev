@@ -3,16 +3,16 @@ import type { Content } from './types';
 export const en: Content = {
   lang: 'en',
   meta: {
-    title: 'Vitaliy Tsiupin: business process automation and AI',
+    title: 'Vitaliy Tsiupin: business systems, automation and AI',
     description:
-      'I automate manual work with AI and custom systems: CRM, accounting, catalog websites. From process analysis to launch. Ukraine.',
+      'What used to take hours, done in a couple of minutes. I build accounting and business management systems, automate processes and bring in AI. Ukraine.',
   },
   nav: { services: 'Services', cases: 'Cases', start: 'First step', about: 'About', faq: 'FAQ', cta: 'Contact' },
   theme: { label: 'Theme', system: 'System', light: 'Light', dark: 'Dark' },
   langSwitch: { label: 'Українська', href: '/' },
   hero: {
-    title: 'I automate manual work so your business runs faster',
-    lead: 'I find where your team loses hours on spreadsheets, documents and back-and-forth, and build a system with AI that takes that work away. From the first talk with the owner to launch and support.',
+    title: 'What used to take hours, done in a couple of minutes',
+    lead: 'I build accounting and business management systems, automate processes and bring in AI to remove routine and speed up your team’s work.',
     ctaMain: 'Discuss your task on Telegram',
     ctaSecond: 'See the results',
     note: 'The first call is free, 30 minutes',
@@ -32,10 +32,10 @@ export const en: Content = {
     },
   },
   proof: [
+    { value: 'up to 90 %', text: 'less time on routine tasks' },
     { value: 'half a day → 5 min', text: 'a commercial offer at a workwear manufacturer' },
-    { value: '2 h → 10 min', text: 'a production task instead of manual collation' },
-    { value: '417 pages', text: 'of the catalog indexed by Google, 85 in early November' },
-    { value: '100 / 100', text: 'PageSpeed on desktop: performance and SEO' },
+    { value: '≈ +20 %', text: 'more orders with the same team at a workwear manufacturer' },
+    { value: '417 pages', text: 'of the catalog indexed by Google (85 in early November), PageSpeed 100' },
   ],
   pain: {
     title: 'Sounds familiar?',
@@ -120,7 +120,7 @@ export const en: Content = {
         title: 'A new platform and a fast catalog',
         text: 'Replacing outdated software, plus an app for managers on the road.',
         rows: [
-          ['Managers’ work', '≈25 % faster'],
+          ['Outdated software', 'a new platform and an app'],
           ['85 pages in Google', '417 and growing'],
           ['PageSpeed on desktop', '100 / 97 / 100 / 100'],
         ],
@@ -137,8 +137,10 @@ export const en: Content = {
       'If you order the implementation, the audit fee is credited.',
     ],
     priceLabel: 'Fixed price',
-    price: 'from 5,000 UAH',
+    price: '5,000 UAH',
     term: '1–2 weeks',
+    payment: 'Payment after we agree on the scope.',
+    payback: 'Before we start, I calculate how many months the automation takes to pay off.',
     cta: 'Book an audit',
   },
   how: {

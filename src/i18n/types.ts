@@ -43,6 +43,8 @@ export interface Content {
     priceLabel: string;
     price: string;
     term: string;
+    payment: string;
+    payback: string;
     cta: string;
   };
   how: { title: string; steps: Pair[]; why: Pair[] };
