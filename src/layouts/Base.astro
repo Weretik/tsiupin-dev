@@ -50,8 +50,8 @@ const jsonLd = {
       makesOffer: {
         '@type': 'Offer',
         name: t.offer.title,
-        price: '5000',
-        priceCurrency: 'UAH',
+        price: t.lang === 'uk' ? '5000' : '120',
+        priceCurrency: t.lang === 'uk' ? 'UAH' : 'USD',
       },
     },
     {
