@@ -50,6 +50,7 @@ export interface Content {
     payment: string;
     payback: string;
     cta: string;
+    prices: { title: string; rows: [string, string, string][] };
   };
   how: { title: string; steps: Pair[]; why: Pair[] };
   about: { title: string; photoAlt: string; role?: string; paragraphs: string[] };

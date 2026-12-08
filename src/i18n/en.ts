@@ -165,6 +165,14 @@ export const en: Content = {
     payment: 'Payment after we agree on the scope.',
     payback: 'Before we start, I calculate how many months the automation takes to pay off.',
     cta: 'Book an audit',
+    prices: {
+      title: 'Prices',
+      rows: [
+        ['First call, 30 min', 'Free', '2–3 processes worth automating first'],
+        ['Audit', '5,000 UAH', 'Plan in 5 working days; the fee is credited to the project'],
+        ['First automation', 'from 25,000 UAH', 'Working version in 3–5 working days; fixed price per stage'],
+      ],
+    },
   },
   how: {
     title: 'How we work',
@@ -195,7 +203,7 @@ export const en: Content = {
   faq: {
     title: 'FAQ',
     items: [
-      ['How much does it cost?', 'The first 30-minute call is free. The audit costs 5,000 UAH, and that amount is credited to the project. The implementation price is fixed per stage, with no hourly meter.'],
+      ['How much does it cost?', 'The first 30-minute call is free. The audit costs 5,000 UAH, and that amount is credited to the project. The first automation costs from 25,000 UAH. The implementation price is fixed per stage, with no hourly meter.'],
       ['Will AI make up data?', 'AI prepares a draft, a person confirms it. We test quality on your real documents before launch.'],
       ['We already have 1C or a CRM. Do we have to replace it?', 'No. More often the new part connects to what already works.'],
       ['What if you disappear?', 'The code, access and documentation belong to you. Another developer can support the system.'],
