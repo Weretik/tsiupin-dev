@@ -1,22 +1,89 @@
 ---
+/*
+  Problems grouped by direction. Each group is a native <details>: all text stays in the HTML for search engines,
+  it opens and closes without JavaScript, and the first group is open, and opening one closes the others (`name`). Each problem shows how it gets solved; the
+  group link opens the matching services tab.
+*/
 import type { Content } from '../../i18n/types';
 import { telegramUrl } from '../../data/contacts';
 interface Props { t: Content }
 const { t } = Astro.props;
+
+const plural = (n: number) => {
+  const [one, few, many] = t.pain.count;
+  if (t.lang !== 'uk') return n === 1 ? one : few;
+  const d = n % 10, h = n % 100;
+  if (d === 1 && h !== 11) return one;
+  if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return few;
+  return many;
+};
 ---
 
 <section class="band alt">
   <div class="w pain">
     <div><h2>{t.pain.title}</h2><p class="mu">{t.pain.lead}</p><a class="go" href={telegramUrl} rel="noopener">{t.pain.cta} →</a></div>
-    <ul>{t.pain.items.map((x) => <li>{x}</li>)}</ul>
+    <div class="groups">
+      {t.pain.groups.map((g, i) => (
+        <details class="grp" name="pain" open={i === 0}>
+          <summary>
+            <span class="gt">{g.title}</span>
+            <span class="cnt">{g.items.length} {plural(g.items.length)}</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul>
+            {g.items.map(([problem, fix]) => (
+              <li><p>{problem}</p><p class="fix">{fix}</p></li>
+            ))}
+          </ul>
+          <a class="how" href="#services" data-tab={g.tab}>{t.pain.how} →</a>
+        </details>
+      ))}
+    </div>
   </div>
 </section>
 
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('.how[data-tab]').forEach((a) => {
+    a.addEventListener('click', () => {
+      document.getElementById(`svc-tab-${a.dataset.tab}`)?.click();
+    });
+  });
+</script>
+
 <style>
-  .pain { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .pain { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .pain > div:first-child { position: sticky; top: 88px; }
   .go { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; color: var(--act); font-weight: 700; text-decoration: none; }
   .go:hover { text-decoration: underline; }
-  li { padding: 16px 18px; border-left: 2px solid var(--ac); background: var(--sf); border-radius: 0 10px 10px 0; }
-  @media (max-width: 900px) { .pain { grid-template-columns: minmax(0, 1fr); } }
+  .groups { display: grid; gap: 12px; }
+  .grp { background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; transition: border-color 0.25s ease; }
+  .grp[open], .grp:hover { border-color: color-mix(in srgb, var(--ac) 55%, var(--ln)); }
+  summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 20px; cursor: pointer; list-style: none; border-radius: 14px; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+  .gt { font-weight: 700; font-size: 18px; }
+  .cnt { color: var(--mu); font-size: 14px; margin-left: auto; white-space: nowrap; }
+  .chev { width: 10px; height: 10px; border-right: 2px solid var(--ac); border-bottom: 2px solid var(--ac); transform: rotate(45deg) translateY(-3px); transition: transform 0.3s ease; flex: none; }
+  .grp[open] .chev { transform: rotate(-135deg) translateY(-3px); }
+  ul { list-style: none; margin: 0; padding: 0 20px; display: grid; gap: 10px; }
+  li { padding: 14px 16px; border-left: 2px solid var(--ac); background: var(--bg2); border-radius: 0 10px 10px 0; }
+  li p { margin: 0; }
+  .fix { margin-top: 8px; color: var(--mu); font-size: 15px; padding-left: 22px; position: relative; }
+  .fix::before { content: '✓'; position: absolute; left: 0; color: var(--ac); font-weight: 800; }
+  .how { display: inline-flex; align-items: center; min-height: 44px; margin: 6px 20px 10px; color: var(--act); font-weight: 700; text-decoration: none; }
+  .how:hover { text-decoration: underline; }
+
+  /* Smooth open and close where the browser supports animating details content; elsewhere it opens instantly. */
+  @media (prefers-reduced-motion: no-preference) {
+    .grp { interpolate-size: allow-keywords; }
+    .grp::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 0.35s ease, opacity 0.3s ease, content-visibility 0.35s allow-discrete; }
+    .grp[open]::details-content { block-size: auto; opacity: 1; }
+    .grp[open] li { animation: rise 0.4s ease both; }
+    .grp[open] li:nth-child(2) { animation-delay: 0.05s; }
+    .grp[open] li:nth-child(3) { animation-delay: 0.1s; }
+    .grp[open] li:nth-child(4) { animation-delay: 0.15s; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .chev, .grp { transition: none; } }
+  @media (max-width: 900px) { .pain { grid-template-columns: minmax(0, 1fr); } .pain > div:first-child { position: static; } }
 </style>

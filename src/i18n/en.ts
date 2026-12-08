@@ -44,16 +44,36 @@ export const en: Content = {
     title: 'Sounds familiar?',
     lead: 'If so, your business already has hours it can win back.',
     cta: 'Let’s look at your case in a free 30-minute call',
-    items: [
-      'Managers retype invoices, delivery notes and orders from PDFs, e-mail and messengers into the system by hand.',
-      'A simple question takes hours to answer because contracts, price lists and procedures are scattered across folders.',
-      'Product descriptions for the website or a marketplace are written by hand, and hundreds of items have none.',
-      'Data is copied by hand between Excel, 1C and the CRM, and the numbers never match.',
-      'The owner cannot see how many orders there are, what is in stock and who is doing what without calling a manager.',
-      'A customer waits half a day for a price because offers are calculated by hand, and every manager does it differently.',
-      'The old software is slow, and switching is scary: "everything will break".',
-      'The website exists, but Google barely shows it, and the catalog and prices are updated by hand.',
+    groups: [
+      {
+        title: 'Documents and routine',
+        tab: 0,
+        items: [
+          ['Managers retype invoices, delivery notes and orders from PDFs, e-mail and messengers into the system by hand.', 'AI reads the document and enters the data into the system; a manager only checks and confirms.'],
+          ['A simple question takes hours to answer because contracts, price lists and procedures are scattered across folders.', 'An assistant on your documents answers in seconds and shows which file the answer came from.'],
+          ['Product descriptions for the website or a marketplace are written by hand, and hundreds of items have none.', 'AI drafts descriptions in batches from your template; a person edits and publishes.'],
+        ],
+      },
+      {
+        title: 'Accounting, data and control',
+        tab: 1,
+        items: [
+          ['Data is copied by hand between Excel, 1C and the CRM, and the numbers never match.', '1C sync: products, prices and sales are entered once, everything else updates automatically.'],
+          ['The owner cannot see how many orders there are, what is in stock and who is doing what without calling a manager.', 'One screen for the owner: orders, stock and tasks per person in real time.'],
+          ['A customer waits half a day for a price because offers are calculated by hand, and every manager does it differently.', 'The system calculates offers by one set of rules: 5–10 minutes instead of half a day, the same for everyone.'],
+          ['The old software is slow, and switching is scary: "everything will break".', 'We move in stages: the old software keeps running until the new part is tested on your data.'],
+        ],
+      },
+      {
+        title: 'Website and Google',
+        tab: 2,
+        items: [
+          ['The website exists, but Google barely shows it, and the catalog and prices are updated by hand.', 'Technical SEO and a catalog fed from the system: one client went from 85 to 417 pages in Google in a month.'],
+        ],
+      },
     ],
+    count: ['situation', 'situations', 'situations'],
+    how: 'How it gets solved',
   },
   services: {
     title: 'Business process automation: what I do',
