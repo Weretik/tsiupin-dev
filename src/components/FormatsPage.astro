@@ -1,0 +1,139 @@
+---
+/*
+  Hidden page with work formats and prices, sent to clients by link. noindex, not in the menu or the sitemap.
+  Prices are in US dollars in both languages.
+*/
+import Base from '../layouts/Base.astro';
+import ThemeSwitch from './layout/ThemeSwitch.astro';
+import type { Content } from '../i18n/types';
+import type { FormatsContent } from '../i18n/formats';
+import { telegramUrl } from '../data/contacts';
+
+interface Props { t: Content; f: FormatsContent }
+const { t, f } = Astro.props;
+const home = t.lang === 'uk' ? '/' : '/en/';
+const other = t.lang === 'uk' ? '/en/formats/' : '/formats/';
+---
+
+<Base t={t} noindex title={f.meta.title} description={f.meta.description}>
+  <header class="top">
+    <div class="w bar">
+      <a class="logo" href={home}>← {f.back}</a>
+      <div class="tools">
+        <ThemeSwitch t={t} />
+        <a class="lang" href={other} hreflang={t.lang === 'uk' ? 'en' : 'uk'}>{t.lang === 'uk' ? 'EN' : 'UA'}<span class="sr"> {t.langSwitch.label}</span></a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="band">
+      <div class="w">
+        <h1>{f.title}</h1>
+        <p class="lead mu">{f.lead}</p>
+        <p class="mu small">{f.updated}</p>
+        <div class="fmts">
+          {f.formats.map((x) => (
+            <article class="card fmt">
+              <h2>{x.name}</h2>
+              <p class="price">{x.price}<span class="mu"> · {x.unit}</span></p>
+              <p class="for">{x.for}</p>
+              <ul class="inc">{x.includes.map((i) => <li>{i}</li>)}</ul>
+              <ul class="terms mu">{x.terms.map((i) => <li>{i}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt">
+      <div class="w">
+        <h2>{f.plans.title}</h2>
+        <p class="lead mu">{f.plans.lead}</p>
+        <div class="plans">
+          {f.plans.rows.map((r) => (
+            <article class="card plan">
+              <h3>{r.name}</h3>
+              <p class="price">{r.price}</p>
+              <dl>
+                <div><dt>{f.plans.cols[0]}</dt><dd>{r.hours}</dd></div>
+                <div><dt>{f.plans.cols[1]}</dt><dd>{r.reply}</dd></div>
+                <div><dt>{f.plans.cols[2]}</dt><dd>{r.extra}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+        <p class="mu note">{f.plans.note}</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="w">
+        <h2>{f.list.title}</h2>
+        <p class="lead mu">{f.list.lead}</p>
+        <div class="list3">
+          {f.list.groups.map((g) => (
+            <div>
+              <h3>{g.title}</h3>
+              <dl class="ranges">{g.rows.map(([n, p]) => <div><dt>{n}</dt><dd>{p}</dd></div>)}</dl>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt">
+      <div class="w two">
+        <div>
+          <h2>{f.payment.title}</h2>
+          <ul class="list">{f.payment.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+        <div>
+          <h2>{f.notIncluded.title}</h2>
+          <ul class="list">{f.notIncluded.items.map((i) => <li>{i}</li>)}</ul>
+          <a class="btn b1 cta" href={telegramUrl} rel="noopener">{f.cta}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ln); padding: 0 max(5vw, 16px); }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+  .logo { font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .tools { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+  .lang { display: inline-grid; place-items: center; min-width: 44px; min-height: 40px; border: 1px solid var(--ln); border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; }
+  .lang:hover { border-color: var(--ac); }
+  h1 { margin: 0; }
+  .lead { max-width: 62ch; margin: 12px 0 4px; }
+  .small { font-size: 14px; }
+  .fmts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  .fmt { display: grid; align-content: start; gap: 10px; }
+  .fmt h2, .plan h3 { margin: 0; font-size: 20px; }
+  .price { margin: 0; font-size: 30px; font-weight: 800; color: var(--ac); }
+  .price span { font-size: 15px; font-weight: 600; }
+  .for { margin: 0; font-weight: 600; }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .inc li, .list li { padding-left: 22px; position: relative; }
+  .inc li::before, .list li::before { content: '✓'; position: absolute; left: 0; color: var(--ac); font-weight: 800; }
+  .terms { border-top: 1px solid var(--ln); padding-top: 10px; font-size: 14px; }
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .plan { display: grid; gap: 10px; align-content: start; }
+  .plan dl { margin: 0; display: grid; gap: 8px; }
+  .plan dt { color: var(--mu); font-size: 14px; }
+  .plan dd { margin: 0; font-weight: 600; }
+  .note { max-width: 80ch; margin-top: 18px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
+  .two h2 { margin-top: 0; }
+  .list3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: 24px; }
+  .list3 h3 { margin: 0 0 4px; font-size: 18px; color: var(--act); }
+  .ranges { margin: 16px 0 0; display: grid; gap: 0; }
+  .ranges div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ln); }
+  .ranges dt { min-width: 0; }
+  .ranges dd { flex: none; margin: 0; font-weight: 800; color: var(--ac); white-space: nowrap; }
+  .list { margin-top: 12px; }
+  .cta { margin-top: 24px; }
+  @media (max-width: 1100px) { .fmts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .list3 { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .fmts, .plans, .two { grid-template-columns: minmax(0, 1fr); } }
+</style>

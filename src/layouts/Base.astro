@@ -9,9 +9,12 @@ import { contacts } from '../data/contacts';
 interface Props {
   t: Content;
   noindex?: boolean;
+  /** Overrides for pages other than the home page. */
+  title?: string;
+  description?: string;
 }
 
-const { t, noindex = false } = Astro.props;
+const { t, noindex = false, title = t.meta.title, description = t.meta.description } = Astro.props;
 const site = Astro.site ?? new URL('https://tsiupin.dev');
 const path = t.lang === 'uk' ? '/' : '/en/';
 const canonical = new URL(path, site).href;
@@ -80,8 +83,8 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t.meta.title}</title>
-    <meta name="description" content={t.meta.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && (
       <>
@@ -98,8 +101,8 @@ const jsonLd = {
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#070B17" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={t.meta.title} />
-    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
