@@ -41,9 +41,10 @@ own page, and one main menu connects them ([ADR-0001](../adr/0001-service-landin
 | R-07 | Each indexable page has its own title, description, canonical, `hreflang` `uk` / `en` / `ru` / `x-default`, one H1 and JSON-LD: service pages `Service` with the minimum price, `BreadcrumbList`, `FAQPage`; inner pages `WebPage` / `AboutPage` / `ContactPage` with `BreadcrumbList`; every page `Person`. |
 | R-08 | All public pages are in the sitemap with `hreflang`. |
 | R-09 | The footer on every page lists the service pages and the inner pages. |
-| R-10 | Search title 10–65 characters and description 70–165 characters on every indexable page; the title leads with the query words, the name goes last. |
+| R-10 | Search title 10–65 characters and description 70–165 characters on every indexable page, each unique across the site; the title leads with the query words, the name goes last. |
 | R-11 | Every service has crawlable links from the menu, the footer, the services hub, the prices page and the cases it uses («Послуги в цьому кейсі»); its breadcrumb goes Home → Services hub → service. |
-| R-12 | The home page JSON-LD lists the four services in `hasOfferCatalog`; the hub has an `ItemList` of them; sitemap entries carry `lastmod` (the build date, since every deploy follows a content merge). |
+| R-12 | The home page JSON-LD lists the four services in `hasOfferCatalog`; the hub has an `ItemList` of them; sitemap entries carry `lastmod` (the build date, since every deploy follows a content merge). The `Person` node lists the name in all three spellings (`alternateName`). |
+| R-13 | Every indexable page has its own Open Graph image (`public/og/<lang>-<page>.jpg`, 1200×630) with its H1 in its language; hidden pages use `public/og.jpg`. |
 
 ## Structure
 
@@ -85,7 +86,8 @@ scripts/check-pages.mjs        # SEO check of the built site (see Checks)
 
 `npm run check:pages` runs after `npm run build` (locally and in CI) and fails when an indexable page has no or
 several H1, no title or description, a canonical that is not its own address, a missing `hreflang` alternate, a wrong `<html lang>`, broken
-JSON-LD, a title or description outside the length range (R-10), or an internal link to a file that does not exist,
+JSON-LD, a title or description outside the length range or repeated on another page (R-10), an `og:image` that is not a
+built file (R-13), or an internal link to a file that does not exist,
 or when a required page (the services hub included) is missing from the sitemap.
 
 ## Decisions
@@ -102,5 +104,9 @@ or when a required page (the services hub included) is missing from the sitemap.
 - **A services hub at `/services/`** instead of a dropdown-only list: the breadcrumb of a service page needs a real
   parent page, and a hub page can rank for the general query «послуги з автоматизації бізнесу». It is the first item
   of the «Послуги» dropdown.
-- **One shared Open Graph image** for every page: the title and description already differ per page; a per-page image
-  can come later.
+- **Open Graph images are files in the repository**, made by `npm run og:images` (Playwright renders each page's H1
+  over the site's dark card) and committed. The build stays dependency-free and fast; after changing an H1 or adding a
+  page, run `npm run build && npm run og:images && npm run build` and commit `public/og/` (a missing image fails
+  `check:pages`).
+- **CSS is inlined into each page** (`build.inlineStylesheets: 'always'`): about 20 KB, so the first paint waits for no
+  stylesheet request.

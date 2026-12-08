@@ -5,6 +5,7 @@ import fontCyrillic from '@fontsource-variable/manrope/files/manrope-cyrillic-wg
 import fontLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import type { Content } from '../i18n/types';
 import { homeGraph } from '../seo/home-graph';
+import { ogImagePath } from '../seo/og-image';
 import { homePath, langPaths, langs, locales, type LangPaths } from '../i18n/pages';
 
 interface Props {
@@ -23,7 +24,8 @@ const { t, noindex = false, title = t.meta.title, description = t.meta.descripti
 const site = Astro.site ?? new URL('https://tsiupin.dev');
 const canonical = new URL(paths[t.lang], site).href;
 const url = (path: string) => new URL(path, site).href;
-const ogImage = new URL('/og.jpg', site).href;
+// Indexable pages have their own card with their H1 (public/og/); hidden pages share the general one.
+const ogImage = url(noindex ? '/og.jpg' : ogImagePath(t.lang, paths[t.lang]));
 const jsonLd = { '@context': 'https://schema.org', '@graph': Astro.props.graph ?? homeGraph(t) };
 ---
 
@@ -55,7 +57,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': Astro.props.graph ?
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={t.hero.title.replace(/\u00A0/g, ' ')} />
+    <meta property="og:image:alt" content={noindex ? t.hero.title.replace(/\u00A0/g, ' ') : title} />
     <meta property="og:site_name" content="tsiupin.dev" />
     <meta property="og:locale" content={locales[t.lang].og} />
     {langs.filter((l) => l !== t.lang).map((l) => <meta property="og:locale:alternate" content={locales[l].og} />)}

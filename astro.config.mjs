@@ -7,6 +7,8 @@ export default defineConfig({
   site: 'https://tsiupin.dev',
   output: 'static',
   trailingSlash: 'ignore',
+  // The CSS is small (about 20 KB), so it goes into each page: no render-blocking request before the first paint.
+  build: { inlineStylesheets: 'always' },
   i18n: {
     defaultLocale: 'uk',
     locales: ['uk', 'en', 'ru'],

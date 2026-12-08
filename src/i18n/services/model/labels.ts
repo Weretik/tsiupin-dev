@@ -5,6 +5,7 @@ import type { Lang } from '../../pages';
 export const labels: Record<Lang, ServiceLabels> = {
   uk: {
     home: 'Головна',
+    crumbs: 'Навігаційний ланцюжок',
     services: 'Послуги',
     contact: 'Написати в Telegram',
     demo: 'Скріншоти адмінки з вигаданими демо-даними. Натисніть, щоб відкрити більший.',
@@ -14,6 +15,7 @@ export const labels: Record<Lang, ServiceLabels> = {
   },
   en: {
     home: 'Home',
+    crumbs: 'Breadcrumb',
     services: 'Services',
     contact: 'Message me on Telegram',
     demo: 'Admin screenshots with invented demo data. Click to open a larger one.',
@@ -23,6 +25,7 @@ export const labels: Record<Lang, ServiceLabels> = {
   },
   ru: {
     home: 'Главная',
+    crumbs: 'Навигационная цепочка',
     services: 'Услуги',
     contact: 'Написать в Telegram',
     demo: 'Скриншоты админки с вымышленными демо-данными. Нажмите, чтобы открыть больше.',
