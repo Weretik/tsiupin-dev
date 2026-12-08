@@ -1,0 +1,81 @@
+---
+import type { Content } from '../../i18n/types';
+import { telegramUrl } from '../../data/contacts';
+
+interface Props { t: Content }
+const { t } = Astro.props;
+const p = t.hero.picture;
+---
+
+<section class="band hero-band" id="top">
+  <div class="w hero">
+    <div>
+      <p class="aud">{t.hero.audience}</p>
+      <h1>{t.hero.title}</h1>
+      <p class="proofline">{t.hero.proofLine}</p>
+      <p class="lead">{t.hero.lead}</p>
+      <div class="cta">
+        <a class="btn b1" href={telegramUrl} rel="noopener">{t.hero.ctaMain}</a>
+        <a class="more" href="#how">{t.hero.ctaSecond} →</a>
+      </div>
+      <p class="note">{t.hero.note}</p>
+    </div>
+    <figure class="proc" aria-label={p.label}>
+      <div class="card doc">
+        <small>{p.doc}</small>
+        <i style="width:70%"></i><i></i><i style="width:85%"></i><i style="width:60%"></i><i style="width:90%"></i>
+        <div class="sum"><span>{p.total}</span><span>38 420 грн</span></div>
+      </div>
+      <div class="arr" aria-hidden="true"><b>{p.arrow}</b></div>
+      <div class="card tbl">
+        <small>{p.table}</small>
+        {p.rows.map(([a, b, c]) => <div class="row"><span>{a}</span><span>{b}</span><span>{c}</span></div>)}
+        <div class="ok">{p.ok}</div>
+      </div>
+      <figcaption>{p.sample}</figcaption>
+    </figure>
+    <div class="proof">
+      {t.proof.map((x) => <div><div class="big">{x.value}</div><p>{x.text}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-band { background: var(--hero); }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .proofline { margin-top: 14px; color: var(--act); font-weight: 600; font-size: 17px; }
+  .lead { margin: 16px 0 28px; }
+  .aud { color: var(--mu); font-weight: 600; margin-bottom: 14px; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .more { color: var(--act); font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .more:hover { text-decoration: underline; }
+  .note { font-size: 14px; color: var(--mu); margin-top: 14px; }
+  .proc { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1.2fr); align-items: center; }
+  .proc small { display: block; color: var(--mu); font-size: 13px; margin-bottom: 10px; }
+  figcaption { grid-column: 1 / -1; font-size: 13px; color: var(--mu); margin-top: 14px; text-align: right; }
+  .doc { transform: rotate(-3deg); }
+  .doc i { display: block; height: 8px; border-radius: 4px; background: var(--doc); margin: 9px 0; }
+  .sum { display: flex; justify-content: space-between; font-size: 13px; color: var(--mu); border-top: 1px dashed var(--ln); padding-top: 8px; margin-top: 12px; white-space: nowrap; }
+  .arr { height: 2px; margin: 0 10px; background: var(--ac); box-shadow: 0 0 12px var(--ac); position: relative; }
+  .arr::after { content: ''; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left: 9px solid var(--ac); }
+  .arr b { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); font-size: 13px; color: var(--act); white-space: nowrap; }
+  .tbl { border-color: var(--ac); box-shadow: 0 0 30px var(--glow); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; font-size: 14px; padding: 8px 0; border-bottom: 1px solid var(--ln); }
+  .row span:not(:first-child) { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+  .ok { margin-top: 12px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--act); }
+  .ok::before { content: ''; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ac); }
+  .proof { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); gap: 1px; background: var(--ln); border: 1px solid var(--ln); border-radius: 14px; overflow: hidden; margin-top: 8px; }
+  .proof > div { background: var(--bg); padding: 20px 22px; }
+  .big { font-size: clamp(22px, 2.1vw, 28px); font-weight: 800; color: var(--ac); line-height: 1.1; white-space: nowrap; }
+  .proof p { color: var(--mu); font-size: 14px; margin-top: 6px; }
+  @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    h1 { font-size: 34px; }
+    .proc { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .arr { width: 2px; height: 40px; margin: 0 auto; }
+    .arr::after { right: -5px; top: auto; bottom: -6px; border: 6px solid transparent; border-top: 9px solid var(--ac); }
+    .arr b { left: 16px; top: 10px; transform: none; }
+    .doc { transform: none; }
+    figcaption { text-align: left; margin-top: 0; }
+  }
+</style>

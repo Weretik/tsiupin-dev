@@ -1,0 +1,10 @@
+{
+  // Static files only. No "main" Worker script, no run_worker_first, no Workers Cache or KV:
+  // requests to static assets are free and unlimited, a Worker script would be billed.
+  "name": "tsiupin-dev",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

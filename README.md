@@ -29,3 +29,13 @@ npm run preview   # serve dist/ locally
 | `wrangler.jsonc` | Cloudflare config: static files from `dist/` only |
 
 To change a text, edit it in both language files.
+
+## SEO
+
+- Titles and descriptions per language in `src/i18n/*.ts` (`meta`); H2 and H3 carry the search phrases.
+- `src/layouts/Base.astro`: canonical, hreflang `uk` / `en` / `x-default`, Open Graph (`public/og.jpg`, 1200×630),
+  JSON-LD (`Person`, `ProfessionalService` with the audit offer, `WebSite`), font preload. The 404 page is `noindex`
+  without canonical or JSON-LD, and Cloudflare returns it with status 404 (`not_found_handling`).
+- `@astrojs/sitemap` writes `sitemap-index.xml` with hreflang links; `public/robots.txt` points to it.
+- `public/_headers`: long cache for hashed files in `/_astro/`.
+- After launch: add the site to Google Search Console and submit `https://tsiupin.dev/sitemap-index.xml`.

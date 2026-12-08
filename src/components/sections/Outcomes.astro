@@ -1,0 +1,29 @@
+---
+import type { Content } from '../../i18n/types';
+interface Props { t: Content }
+const { t } = Astro.props;
+---
+
+<section class="band">
+  <div class="w">
+    <h2>{t.outcomes.title}</h2>
+    {t.outcomes.groups.map((g) => (
+      <div class="group">
+        <span class="tag">{g.title}</span>
+        <ol class="list">
+          {g.items.map(([title, text]) => <li><h3>{title}</h3><p class="mu">{text}</p></li>)}
+        </ol>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .group { margin-top: 28px; }
+  .list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; }
+  li { border-top: 2px solid var(--ac); padding-top: 14px; }
+  .group + .group li { border-color: var(--ln); }
+  h3 { margin-bottom: 6px; }
+  @media (max-width: 900px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .list { grid-template-columns: minmax(0, 1fr); } }
+</style>

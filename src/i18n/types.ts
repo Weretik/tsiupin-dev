@@ -1,0 +1,60 @@
+export type Pair = [string, string];
+
+export interface Content {
+  lang: 'uk' | 'en';
+  meta: { title: string; description: string };
+  nav: { services: string; cases: string; start: string; about: string; faq: string; cta: string };
+  theme: { label: string; system: string; light: string; dark: string };
+  langSwitch: { label: string; href: string };
+  hero: {
+    audience: string;
+    title: string;
+    proofLine: string;
+    lead: string;
+    ctaMain: string;
+    ctaSecond: string;
+    note: string;
+    picture: {
+      label: string;
+      doc: string;
+      total: string;
+      arrow: string;
+      table: string;
+      rows: [string, string, string][];
+      ok: string;
+      sample: string;
+    };
+  };
+  proof: { value: string; text: string }[];
+  pain: { title: string; lead: string; items: string[] };
+  outcomes: { title: string; groups: { title: string; items: Pair[] }[] };
+  services: {
+    title: string;
+    lead: string;
+    blocks: { tag: string; title: string; for: string; items: Pair[] }[];
+  };
+  cases: {
+    title: string;
+    lead: string;
+    items: { tag: string; name: string; url: string; title: string; text: string; rows: Pair[] }[];
+    visit: string;
+  };
+  offer: {
+    tag: string;
+    title: string;
+    steps: string[];
+    priceLabel: string;
+    price: string;
+    launch: string;
+    term: string;
+    payment: string;
+    payback: string;
+    cta: string;
+  };
+  how: { title: string; steps: Pair[]; why: Pair[] };
+  about: { title: string; photoAlt: string; role?: string; paragraphs: string[] };
+  faq: { title: string; items: Pair[] };
+  contact: { title: string; lead: string; phone: string };
+  footer: { line: string };
+  notFound: { title: string; back: string };
+}

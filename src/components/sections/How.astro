@@ -1,0 +1,28 @@
+---
+import type { Content } from '../../i18n/types';
+interface Props { t: Content }
+const { t } = Astro.props;
+---
+
+<section class="band alt" id="how">
+  <div class="w">
+    <h2>{t.how.title}</h2>
+    <ol class="steps">
+      {t.how.steps.map(([title, text], i) => <li><b>{i + 1}. {title}</b><p class="mu">{text}</p></li>)}
+    </ol>
+    <div class="why">
+      {t.how.why.map(([title, text]) => <div><h3>{title}</h3><p class="mu">{text}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 32px 0 0; }
+  .steps li { border-top: 2px solid var(--ln); padding-top: 16px; }
+  .steps li:first-child { border-color: var(--ac); }
+  .steps b { display: block; font-size: 18px; margin-bottom: 6px; }
+  .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; margin-top: 40px; }
+  .why h3 { margin-bottom: 6px; }
+  @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .steps, .why { grid-template-columns: minmax(0, 1fr); } }
+</style>

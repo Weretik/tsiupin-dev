@@ -1,0 +1,111 @@
+---
+import '@fontsource-variable/manrope/index.css';
+import '../styles/global.css';
+import fontCyrillic from '@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2?url';
+import fontLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import type { Content } from '../i18n/types';
+import { contacts } from '../data/contacts';
+
+interface Props {
+  t: Content;
+  noindex?: boolean;
+}
+
+const { t, noindex = false } = Astro.props;
+const site = Astro.site ?? new URL('https://tsiupin.dev');
+const path = t.lang === 'uk' ? '/' : '/en/';
+const canonical = new URL(path, site).href;
+const ukUrl = new URL('/', site).href;
+const enUrl = new URL('/en/', site).href;
+const ogImage = new URL('/og.jpg', site).href;
+
+const person = {
+  '@type': 'Person',
+  '@id': `${ukUrl}#person`,
+  name: t.about.photoAlt,
+  jobTitle: t.lang === 'uk' ? 'Розробник бізнес-систем і інтегратор ШІ' : 'AI Automation & Integration Engineer',
+  image: new URL('/vitaliy.webp', site).href,
+  url: canonical,
+  email: contacts.email,
+  telephone: contacts.phone,
+  sameAs: [contacts.linkedin, contacts.github, `https://t.me/${contacts.telegram}`],
+  knowsAbout: ['.NET', 'React', 'AI integration', 'Business process automation', 'CRM', 'Technical SEO'],
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    person,
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${canonical}#service`,
+      name: t.meta.title,
+      description: t.meta.description,
+      url: canonical,
+      image: ogImage,
+      telephone: contacts.phone,
+      email: contacts.email,
+      areaServed: { '@type': 'Country', name: 'Ukraine' },
+      availableLanguage: ['uk', 'en'],
+      founder: { '@id': `${ukUrl}#person` },
+      makesOffer: {
+        '@type': 'Offer',
+        name: t.offer.title,
+        price: '5000',
+        priceCurrency: 'UAH',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${ukUrl}#website`,
+      url: ukUrl,
+      name: 'tsiupin.dev',
+      inLanguage: ['uk', 'en'],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="uk" href={ukUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="x-default" href={ukUrl} />
+      </>
+    )}
+    <link rel="preload" href={t.lang === 'uk' ? fontCyrillic : fontLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#070B17" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.hero.title.replace(/\u00A0/g, ' ')} />
+    <meta property="og:site_name" content="tsiupin.dev" />
+    <meta property="og:locale" content={t.lang === 'uk' ? 'uk_UA' : 'en_US'} />
+    <meta property="og:locale:alternate" content={t.lang === 'uk' ? 'en_US' : 'uk_UA'} />
+    <meta name="author" content={t.about.photoAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try {
+        const s = localStorage.getItem('theme');
+        if (s === 'light' || s === 'dark') document.documentElement.dataset.theme = s;
+      } catch {}
+    </script>
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

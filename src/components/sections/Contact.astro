@@ -1,0 +1,34 @@
+---
+import type { Content } from '../../i18n/types';
+import { contacts, telegramUrl, viberUrl } from '../../data/contacts';
+interface Props { t: Content }
+const { t } = Astro.props;
+const channels = [
+  { name: 'Telegram', value: `@${contacts.telegram}`, href: telegramUrl },
+  { name: 'Viber', value: contacts.phoneText, href: viberUrl },
+  { name: t.contact.phone, value: contacts.phoneText, href: `tel:${contacts.phone}` },
+  { name: 'E-mail', value: contacts.email, href: `mailto:${contacts.email}` },
+  { name: 'LinkedIn', value: 'vitaliythupin', href: contacts.linkedin },
+];
+---
+
+<section class="band" id="contact">
+  <div class="w contact">
+    <div>
+      <h2>{t.contact.title}</h2>
+      <p class="lead">{t.contact.lead}</p>
+    </div>
+    <ul>
+      {channels.map((c) => <li><a href={c.href} rel="noopener">{c.name}<span>{c.value}</span></a></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  a { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border: 1px solid var(--ln); border-radius: 10px; text-decoration: none; font-weight: 600; min-height: 48px; }
+  a:hover { border-color: var(--ac); }
+  span { color: var(--mu); font-weight: 500; overflow-wrap: anywhere; }
+  @media (max-width: 900px) { .contact { grid-template-columns: minmax(0, 1fr); } }
+</style>

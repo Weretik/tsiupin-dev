@@ -1,0 +1,37 @@
+---
+import type { Content } from '../../i18n/types';
+import { telegramUrl } from '../../data/contacts';
+interface Props { t: Content }
+const { t } = Astro.props;
+---
+
+<section class="band" id="start">
+  <div class="w offer">
+    <div>
+      <span class="tag">{t.offer.tag}</span>
+      <h2>{t.offer.title}</h2>
+      <ol>{t.offer.steps.map((s) => <li>{s}</li>)}</ol>
+    </div>
+    <div>
+      <p class="mu">{t.offer.priceLabel}</p>
+      <p class="price">{t.offer.price}</p>
+      <p class="launch">{t.offer.launch}</p>
+      <p class="mu term">{t.offer.term}</p>
+      <p class="mu small">{t.offer.payment}</p>
+      <p class="payback">{t.offer.payback}</p>
+      <a class="btn b1" href={telegramUrl} rel="noopener">{t.offer.cta}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .offer { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; border: 1px solid var(--ac); border-radius: 18px; padding: clamp(24px, 4vw, 48px); background: linear-gradient(135deg, var(--acs), var(--bg) 70%); }
+  h2 { margin-top: 14px; }
+  ol { margin: 16px 0 0; padding-left: 20px; color: var(--mu); display: grid; gap: 6px; }
+  .price { font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; white-space: nowrap; }
+  .launch { color: var(--ac); font-weight: 700; margin-top: 4px; }
+  .term { margin: 8px 0 4px; }
+  .small { font-size: 14px; }
+  .payback { margin: 14px 0 20px; font-weight: 600; max-width: 34ch; }
+  @media (max-width: 900px) { .offer { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { uk } from '../i18n/uk';
+import { en } from '../i18n/en';
+---
+
+<Base t={uk} noindex>
+  <main class="band nf">
+    <h1>{uk.notFound.title}</h1>
+    <p lang="en" class="mu">{en.notFound.title}</p>
+    <p><a class="btn b1" href="/">{uk.notFound.back}</a> <a class="btn b2" href="/en/">{en.notFound.back}</a></p>
+  </main>
+</Base>
+
+<style>
+  .nf { min-height: 70vh; display: grid; place-content: center; gap: 16px; text-align: center; }
+</style>
