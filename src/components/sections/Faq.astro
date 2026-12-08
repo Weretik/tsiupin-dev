@@ -1,4 +1,9 @@
 ---
+/*
+  FAQ. Every question is a native <details> (one open at a time, the first open), so all answers stay in the HTML and
+  it works without JavaScript as an accordion. On wide screens the script turns it into questions on the left and the
+  open question's answer in a panel on the right; choosing another question swaps the answer with a short fade.
+*/
 import type { Content } from '../../i18n/types';
 interface Props { t: Content }
 const { t } = Astro.props;
@@ -7,12 +12,71 @@ const { t } = Astro.props;
 <section class="band alt" id="faq">
   <div class="w">
     <h2>{t.faq.title}</h2>
-    {t.faq.items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    <div class="faq" data-faq>
+      <div class="qs">
+        {t.faq.items.map(([q, a], i) => (
+          <details name="faq" open={i === 0}><summary>{q}</summary><p>{a}</p></details>
+        ))}
+      </div>
+      <div class="ans" aria-live="polite" hidden><h3></h3><p></p></div>
+    </div>
   </div>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq]').forEach((root) => {
+    const items = [...root.querySelectorAll<HTMLDetailsElement>('details')];
+    const panel = root.querySelector<HTMLElement>('.ans');
+    if (!panel || items.length === 0) return;
+    const title = panel.querySelector('h3')!;
+    const text = panel.querySelector('p')!;
+    const wide = matchMedia('(min-width: 901px)');
+
+    const show = (d: HTMLDetailsElement) => {
+      title.textContent = d.querySelector('summary')?.textContent ?? '';
+      text.textContent = d.querySelector('p')?.textContent ?? '';
+      panel.classList.remove('swap');
+      void panel.offsetWidth;
+      panel.classList.add('swap');
+    };
+    const mode = () => {
+      root.classList.toggle('md', wide.matches);
+      panel.hidden = !wide.matches;
+      if (wide.matches) {
+        const open = items.find((d) => d.open) ?? items[0];
+        open.open = true;
+        show(open);
+      }
+    };
+    items.forEach((d) => {
+      d.addEventListener('toggle', () => { if (d.open && wide.matches) show(d); });
+      // In the two-column view a question stays selected: clicking it again does not close it.
+      d.querySelector('summary')?.addEventListener('click', (e) => { if (wide.matches && d.open) e.preventDefault(); });
+    });
+    wide.addEventListener('change', mode);
+    mode();
+  });
+</script>
 
 <style>
   details { border-bottom: 1px solid var(--ln); padding: 16px 0; }
   summary { cursor: pointer; font-weight: 700; font-size: 17px; min-height: 28px; }
   details p { color: var(--mu); margin-top: 10px; max-width: 70ch; }
+
+  .md { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-top: 12px; }
+  .md details { border: 0; padding: 0; }
+  .md details p { display: none; }
+  .md summary { list-style: none; padding: 14px 18px; border-left: 2px solid var(--ln); color: var(--mu); transition: color 0.2s, border-color 0.2s, background 0.2s; border-radius: 0 10px 10px 0; }
+  .md summary::-webkit-details-marker { display: none; }
+  .md summary:hover { color: var(--ink); border-left-color: color-mix(in srgb, var(--ac) 50%, var(--ln)); }
+  .md details[open] summary { color: var(--ink); border-left-color: var(--ac); background: var(--sf); }
+  .md summary:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+  .ans { position: sticky; top: 88px; background: var(--sf); border: 1px solid color-mix(in srgb, var(--ac) 55%, var(--ln)); border-radius: 14px; padding: clamp(20px, 3vw, 32px); min-height: 160px; }
+  .ans h3 { margin: 0 0 12px; font-size: 20px; }
+  .ans p { margin: 0; color: var(--mu); font-size: 17px; line-height: 1.6; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ans.swap > * { animation: faq-in 0.35s ease both; }
+    .ans.swap p { animation-delay: 0.05s; }
+  }
+  @keyframes faq-in { from { opacity: 0; transform: translateY(8px); } }
 </style>
