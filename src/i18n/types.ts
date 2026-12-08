@@ -45,7 +45,7 @@ export interface Content {
     steps: string[];
     priceLabel: string;
     price: string;
-    launch: string;
+    free: string;
     term: string;
     payment: string;
     payback: string;
