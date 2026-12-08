@@ -4,7 +4,7 @@ export interface Content {
   lang: 'uk' | 'en';
   meta: { title: string; description: string };
   nav: { services: string; cases: string; start: string; about: string; faq: string; cta: string };
-  theme: { label: string; system: string; light: string; dark: string };
+  theme: { toDark: string; toLight: string };
   langSwitch: { label: string; href: string };
   hero: {
     audience: string;
