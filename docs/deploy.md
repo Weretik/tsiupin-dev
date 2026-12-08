@@ -17,11 +17,11 @@ Any of those would make requests billable or subject to the free limit of 100,00
 2. Enter `tsiupin.dev`, then add `www.tsiupin.dev` the same way (or redirect it to `tsiupin.dev`).
    The domain is already a zone in the same Cloudflare account, so DNS records and the certificate are created automatically.
 
-## E-mail hello@tsiupin.dev (free)
+## E-mail vitaliy@tsiupin.dev (free)
 
 1. Dashboard → `tsiupin.dev` → **Email** → **Email Routing** → **Get started**.
 2. Add the destination address (your Gmail) and confirm it from the letter Cloudflare sends.
-3. Create the custom address `hello` → action **Send to an email** → your Gmail.
+3. Create the custom address `vitaliy` → action **Send to an email** → your Gmail.
 4. Let Cloudflare add the MX and SPF records it suggests.
 
-Letters to hello@tsiupin.dev then arrive in Gmail. Email Routing only receives mail; replies go from your Gmail address.
+Letters to vitaliy@tsiupin.dev then arrive in Gmail. Keep the catch-all rule disabled (drop), so only this address receives mail. Email Routing only receives mail; replies go from your Gmail address.
