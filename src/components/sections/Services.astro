@@ -4,22 +4,63 @@ interface Props { t: Content }
 const { t } = Astro.props;
 ---
 
+<!--
+  Tabs by direction. Every panel stays in the HTML (search engines read all of it); without JavaScript the tab bar
+  stays hidden and all panels show as a grid. The script turns on `.tabbed`, shows the bar and one panel at a time.
+-->
 <section class="band" id="services">
   <div class="w">
     <h2>{t.services.title}</h2>
     <p class="lead">{t.services.lead}</p>
-    <div class="grid">
-      {t.services.blocks.map((b) => (
-        <article class="card svc">
-          <span class="tag">{b.tag}</span>
-          <h3>{b.title}</h3>
-          <p class="for">{b.for}</p>
-          <ul>{b.items.map(([name, gain]) => <li><b>{name}</b><span>{gain}</span></li>)}</ul>
-        </article>
-      ))}
+    <div class="svc-wrap" data-tabs>
+      <div class="bar" role="tablist" aria-label={t.services.title} hidden>
+        {t.services.blocks.map((b, i) => (
+          <button type="button" role="tab" id={`svc-tab-${i}`} aria-controls={`svc-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{b.tag}</button>
+        ))}
+      </div>
+      <div class="grid">
+        {t.services.blocks.map((b, i) => (
+          <article class="card svc" id={`svc-panel-${i}`} role="tabpanel" aria-labelledby={`svc-tab-${i}`}>
+            <span class="tag">{b.tag}</span>
+            <h3>{b.title}</h3>
+            <p class="for">{b.for}</p>
+            <ul>{b.items.map(([name, gain]) => <li><b>{name}</b><span>{gain}</span></li>)}</ul>
+          </article>
+        ))}
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((wrap) => {
+    const bar = wrap.querySelector<HTMLElement>('[role="tablist"]');
+    const tabs = [...wrap.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...wrap.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    if (!bar || tabs.length === 0) return;
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, j) => {
+        t.setAttribute('aria-selected', String(i === j));
+        t.tabIndex = i === j ? 0 : -1;
+      });
+      panels.forEach((p, j) => p.classList.toggle('on', i === j));
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        select(next, true);
+      });
+    });
+    bar.hidden = false;
+    wrap.classList.add('tabbed');
+    select(0);
+  });
+</script>
 
 <style>
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
@@ -29,5 +70,18 @@ const { t } = Astro.props;
   li { display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid var(--ln); }
   li b { font-weight: 600; }
   li span { color: var(--mu); font-size: 15px; }
-  @media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .bar button { min-height: 44px; padding: 0 18px; border: 1px solid var(--ln); border-radius: 999px; background: transparent; color: var(--mu); font: inherit; font-weight: 700; cursor: pointer; transition: color 0.2s, border-color 0.2s, background 0.2s; }
+  .bar button:hover { color: var(--ink); border-color: var(--ac); }
+  .bar button[aria-selected='true'] { background: var(--acs); border-color: var(--ac); color: var(--act); }
+  .tabbed .grid { grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
+  .tabbed .svc { display: none; }
+  .tabbed .svc.on { display: flex; animation: show 0.35s ease; }
+  .tabbed .svc .tag { display: none; }
+  .tabbed ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px; }
+  .tabbed .svc:hover { transform: none; }
+  @keyframes show { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .tabbed .svc.on { animation: none; } }
+  @media (max-width: 720px) { .grid, .tabbed ul { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -52,7 +52,7 @@ export const en: Content = {
   },
   services: {
     title: 'Business process automation: what I do',
-    lead: 'Four areas. Take one, or get a complete system end to end.',
+    lead: 'Four areas. Pick the one you need: take one, or get a complete system end to end.',
     blocks: [
       {
         tag: 'AI in processes',
