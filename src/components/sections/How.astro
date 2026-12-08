@@ -8,7 +8,7 @@ const { t } = Astro.props;
   <div class="w">
     <h2>{t.how.title}</h2>
     <ol class="steps">
-      {t.how.steps.map(([title, text], i) => <li><b>{i + 1}. {title}</b><p class="mu">{text}</p></li>)}
+      {t.how.steps.map(([title, text], i) => <li style={`--i: ${i}`}><b>{i + 1}. {title}</b><p class="mu">{text}</p></li>)}
     </ol>
     <h3 class="wt">{t.how.whyTitle}</h3>
     <div class="why">
@@ -19,9 +19,14 @@ const { t } = Astro.props;
 
 <style>
   .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 32px 0 0; }
-  .steps li { border-top: 2px solid var(--ln); padding-top: 16px; }
-  .steps li:first-child { border-color: var(--ac); }
-  .steps b { display: block; font-size: 18px; margin-bottom: 6px; }
+  .steps li { position: relative; border-top: 2px solid var(--ln); padding-top: 16px; }
+  /* The accent bar fills each step in turn when the steps scroll into view. */
+  .steps li::before { content: ''; position: absolute; left: 0; top: -2px; height: 2px; width: 100%; background: var(--ac); box-shadow: 0 0 10px var(--glow); transform-origin: left; }
+  .steps b { display: block; font-size: 18px; margin-bottom: 6px; transition: color 0.4s ease; }
+  :global(.anim) .steps li::before { transform: scaleX(0); transition: transform 0.7s ease calc(0.3s + var(--i) * 0.55s); }
+  :global(.anim) .steps b { color: var(--mu); transition-delay: calc(0.5s + var(--i) * 0.55s); }
+  :global(.anim) .steps:global(.in) li::before { transform: scaleX(1); }
+  :global(.anim) .steps:global(.in) b { color: var(--ink); }
   .wt { margin-top: 48px; font-size: 22px; }
   .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; margin-top: 20px; }
   .why h3 { margin-bottom: 6px; }
