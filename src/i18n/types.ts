@@ -27,7 +27,16 @@ export interface Content {
     };
   };
   proof: { value: string; text: string }[];
-  pain: { title: string; lead: string; items: string[]; cta: string };
+  pain: {
+    title: string;
+    lead: string;
+    cta: string;
+    /** Problem groups; `tab` is the index of the matching services tab. */
+    groups: { title: string; tab: number; items: [string, string][] }[];
+    /** Plural forms for the item count: one, few, many. */
+    count: [string, string, string];
+    how: string;
+  };
   services: {
     title: string;
     lead: string;
