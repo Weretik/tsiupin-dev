@@ -68,7 +68,7 @@ const p = t.hero.picture;
   .proof > div { background: var(--bg); padding: 20px 22px; }
   .big { font-size: clamp(22px, 2.1vw, 28px); font-weight: 800; color: var(--ac); line-height: 1.1; white-space: nowrap; }
   .proof p { color: var(--mu); font-size: 14px; margin-top: 6px; }
-  @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); } .proof { order: 2; margin-top: 0; } .proc { order: 3; } }
   @media (max-width: 640px) {
     h1 { font-size: 34px; }
     .proc { grid-template-columns: minmax(0, 1fr); gap: 28px; }
