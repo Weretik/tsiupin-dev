@@ -105,10 +105,16 @@ const jsonLd = {
         const s = localStorage.getItem('theme');
         if (s === 'light' || s === 'dark') document.documentElement.dataset.theme = s;
       } catch {}
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anim');
+      }
     </script>
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <slot />
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>

@@ -69,16 +69,22 @@ p { margin: 0; }
 .alt { background: var(--bg2); border-block: 1px solid var(--ln); }
 .lead { color: var(--mu); font-size: 18px; max-width: 62ch; }
 .mu { color: var(--mu); }
-.card { background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 20px; }
+.card { background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 20px; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+.card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--ac) 55%, var(--ln)); box-shadow: 0 10px 30px -18px var(--glow); }
 .tag { display: inline-block; align-self: flex-start; font-size: 13px; color: var(--act); background: var(--acs); border-radius: 6px; padding: 2px 10px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 1px solid var(--ac); transition: background 0.2s, color 0.2s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 1px solid var(--ac); transition: background 0.2s, color 0.2s, box-shadow 0.25s, transform 0.25s; }
 .b1 { background: var(--ac); color: var(--on-ac); }
-.b1:hover { background: var(--ac-hover); border-color: var(--ac-hover); }
+.b1:hover { background: var(--ac-hover); border-color: var(--ac-hover); box-shadow: 0 0 24px -4px var(--glow); transform: translateY(-1px); }
+
+/* Scroll reveal: only with `.anim` (set in <head> when motion is allowed); opacity and transform only, so no layout shift. */
+.anim main section:not(#top) .w > * { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.anim main section:not(#top) .w > .in { opacity: 1; transform: none; }
 .b2 { color: var(--act); background: transparent; }
 .b2:hover { background: var(--acs); }
 :focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn { transition: none; }
+  .btn, .card { transition: none; }
+  .card:hover, .b1:hover { transform: none; }
 }
