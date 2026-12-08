@@ -140,6 +140,7 @@ export const en: Content = {
           ['Offer, invoice and workshop task separately: 4 hours', 'one action, 5–10 minutes'],
           ['Orders with the same team of 2 managers', '≈ +20 %'],
           ['Supplier invoices by hand', 'read by AI, checked by a manager'],
+          ['SEO specialist kept flagging site speed: PageSpeed 81 / 83', 'new catalog: PageSpeed 100'],
         ],
         shots: [
           { file: 'brevi-ai-invoice', alt: 'Brevi admin: a supplier invoice read by AI, with lines, VAT and the amount to pay' },
