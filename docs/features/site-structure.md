@@ -85,7 +85,8 @@ JSON-LD, or an internal link to a file that does not exist, or when a required p
 
 - **Latin slugs, same in both languages** (`/services/catalog-site/`): short and easy to pair with `hreflang`. The query
   words go to the title, H1 and text.
-- **Prices in hryvnias on Ukrainian pages and dollars on English ones**; the numbers match `/formats`.
+- **One currency per language:** every price on Ukrainian pages (including `/formats`) is in hryvnias, every price on
+  English pages in US dollars, at about 40 грн per dollar; the service pages, the prices page and `/formats` match.
 - **Text dictionaries are the one size exception.** `uk.ts`, `en.ts` and `formats.ts` are static dictionaries of
   about 250 lines: one language's texts in one place, nothing to split by responsibility. New page texts go to their
   own files (`page-meta.ts`, `services/texts/`) so the dictionaries do not grow.
