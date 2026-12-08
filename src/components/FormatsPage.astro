@@ -67,16 +67,28 @@ const other = t.lang === 'uk' ? '/en/formats/' : '/formats/';
     </section>
 
     <section class="band">
-      <div class="w two">
-        <div>
-          <h2>{f.ranges.title}</h2>
-          <p class="mu">{f.ranges.lead}</p>
-          <dl class="ranges">{f.ranges.rows.map(([n, p]) => <div><dt>{n}</dt><dd>{p}</dd></div>)}</dl>
+      <div class="w">
+        <h2>{f.list.title}</h2>
+        <p class="lead mu">{f.list.lead}</p>
+        <div class="list3">
+          {f.list.groups.map((g) => (
+            <div>
+              <h3>{g.title}</h3>
+              <dl class="ranges">{g.rows.map(([n, p]) => <div><dt>{n}</dt><dd>{p}</dd></div>)}</dl>
+            </div>
+          ))}
         </div>
+      </div>
+    </section>
+
+    <section class="band alt">
+      <div class="w two">
         <div>
           <h2>{f.payment.title}</h2>
           <ul class="list">{f.payment.items.map((i) => <li>{i}</li>)}</ul>
-          <h2 class="mt">{f.notIncluded.title}</h2>
+        </div>
+        <div>
+          <h2>{f.notIncluded.title}</h2>
           <ul class="list">{f.notIncluded.items.map((i) => <li>{i}</li>)}</ul>
           <a class="btn b1 cta" href={telegramUrl} rel="noopener">{f.cta}</a>
         </div>
@@ -113,12 +125,14 @@ const other = t.lang === 'uk' ? '/en/formats/' : '/formats/';
   .note { max-width: 80ch; margin-top: 18px; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
   .two h2 { margin-top: 0; }
-  .mt { margin-top: 28px !important; }
+  .list3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: 24px; }
+  .list3 h3 { margin: 0 0 4px; font-size: 18px; color: var(--act); }
   .ranges { margin: 16px 0 0; display: grid; gap: 0; }
   .ranges div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ln); }
   .ranges dd { margin: 0; font-weight: 800; color: var(--ac); white-space: nowrap; }
   .list { margin-top: 12px; }
   .cta { margin-top: 24px; }
   @media (max-width: 1100px) { .fmts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .list3 { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 760px) { .fmts, .plans, .two { grid-template-columns: minmax(0, 1fr); } }
 </style>

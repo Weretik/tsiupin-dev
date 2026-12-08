@@ -17,7 +17,8 @@ export interface FormatsContent {
   updated: string;
   formats: Format[];
   plans: { title: string; lead: string; rows: { name: string; price: string; hours: string; reply: string; extra: string }[]; cols: [string, string, string, string]; note: string };
-  ranges: { title: string; lead: string; rows: [string, string][] };
+  /** The full price list by direction: [service, price]. */
+  list: { title: string; lead: string; groups: { title: string; rows: [string, string][] }[] };
   payment: { title: string; items: string[] };
   notIncluded: { title: string; items: string[] };
   cta: string;
@@ -77,15 +78,46 @@ export const formatsUk: FormatsContent = {
     ],
     note: 'У кожен план входять: моніторинг роботи системи, виправлення помилок, оновлення залежностей і щомісячний звіт. Невикористані години переносяться на 1 наступний місяць. Підписку можна зупинити з наступного місяця.',
   },
-  ranges: {
-    title: 'Орієнтири цін на проєкти',
-    lead: 'Точну ціну називаю після консультації або аудиту, коли видно обсяг.',
-    rows: [
-      ['Перша автоматизація одного процесу', 'від $600'],
-      ['ШІ-бот або асистент для сайту чи Telegram', '$500–1 000'],
-      ['ШІ-функція в систему: читання документів, класифікація, описи товарів', '$1 000–2 500'],
-      ['CRM або адмінка під ваш процес, 1–2 модулі', '$3 000–6 000'],
-      ['Сайт-каталог з технічним SEO', '$2 000–4 000'],
+  list: {
+    title: 'Повний прайс',
+    lead: 'Ціни на типові задачі. Точну суму фіксую після консультації або аудиту, коли видно обсяг; «від» означає найменший типовий обсяг.',
+    groups: [
+      {
+        title: 'ШІ в бізнес-процесах',
+        rows: [
+          ['Перша автоматизація одного процесу', 'від $600'],
+          ['ШІ-бот або асистент для сайту чи Telegram', '$500–1 000'],
+          ['ШІ-функція в існуючу систему: читання документів, класифікація, описи товарів і SEO-тексти', '$1 000–2 500'],
+          ['Замовлення з повідомлення або голосового: ШІ готує чернетку, менеджер підтверджує', 'від $1 500'],
+          ['Пошук відповідей по документах компанії з посиланням на джерело', 'від $1 500'],
+          ['MCP-сервер: ваша система в Claude чи ChatGPT, люди працюють з даними через чат', 'від $1 200'],
+          ['Інтерактивні екрани в чаті: перегляд, кнопки підтвердження (до MCP-сервера)', 'від $800'],
+          ['Перевірка якості і безпеки ШІ: тести відповідей, захист від prompt injection, контроль витрат', 'від $600'],
+        ],
+      },
+      {
+        title: 'Системи, сайти, застосунки',
+        rows: [
+          ['CRM або адмінка під ваш процес, 1–2 модулі', '$3 000–6 000'],
+          ['Система обліку: замовлення, склад, виробництво, права доступу; поетапно', 'від $10 000'],
+          ['Сайт-каталог або інтернет-магазин з технічним SEO', '$2 000–4 000'],
+          ['Мобільний застосунок React Native до вашої системи', 'від $3 000'],
+          ['Інтеграція: 1С, Google Sheets, Telegram-бот, банківські виписки (одна)', 'від $400'],
+          ['Розгортання в хмарі і автоматичний CI/CD', 'від $300'],
+          ['Backend і API (.NET, PostgreSQL), доробки існуючої системи', '$30/год'],
+        ],
+      },
+      {
+        title: 'Аналіз і консультації',
+        rows: [
+          ['Консультація, 30 хвилин', '$0'],
+          ['Аудит процесів з планом і окупністю', '$120'],
+          ['Збір вимог з власником і менеджерами, проєктування рішення', '$40/год'],
+          ['Проєктування ШІ-функції: модель, підхід, вартість на місяць', 'від $300'],
+          ['Архітектурний аудит системи зі звітом і планом виправлень', 'від $600'],
+          ['Консультація з архітектури або ревʼю коду', '$40/год'],
+        ],
+      },
     ],
   },
   payment: {
@@ -162,15 +194,46 @@ export const formatsEn: FormatsContent = {
     ],
     note: 'Every plan includes system monitoring, bug fixes, dependency updates and a monthly report. Unused hours carry over to the next month only. You can stop the subscription from the next month.',
   },
-  ranges: {
-    title: 'Project price guide',
-    lead: 'I give the exact price after the call or the audit, once the scope is clear.',
-    rows: [
-      ['First automation of one process', 'from $600'],
-      ['AI bot or assistant for a website or Telegram', '$500–1,000'],
-      ['AI feature in a system: reading documents, classification, product descriptions', '$1,000–2,500'],
-      ['CRM or admin panel for your process, 1–2 modules', '$3,000–6,000'],
-      ['Catalog website with technical SEO', '$2,000–4,000'],
+  list: {
+    title: 'Full price list',
+    lead: 'Prices for typical tasks. I fix the exact amount after the call or the audit, once the scope is clear; "from" means the smallest typical scope.',
+    groups: [
+      {
+        title: 'AI in business processes',
+        rows: [
+          ['First automation of one process', 'from $600'],
+          ['AI bot or assistant for a website or Telegram', '$500–1,000'],
+          ['AI feature in an existing system: reading documents, classification, product descriptions and SEO texts', '$1,000–2,500'],
+          ['Orders from a message or a voice note: AI drafts, a manager confirms', 'from $1,500'],
+          ['Answers from company documents with a link to the source', 'from $1,500'],
+          ['MCP server: your system in Claude or ChatGPT, people work with data through chat', 'from $1,200'],
+          ['Interactive screens in chat: previews, confirm buttons (on top of an MCP server)', 'from $800'],
+          ['AI quality and safety: answer tests, prompt injection protection, cost control', 'from $600'],
+        ],
+      },
+      {
+        title: 'Systems, websites, apps',
+        rows: [
+          ['CRM or admin panel for your process, 1–2 modules', '$3,000–6,000'],
+          ['Business system: orders, warehouse, production, access rights; in stages', 'from $10,000'],
+          ['Catalog website or online store with technical SEO', '$2,000–4,000'],
+          ['React Native mobile app for your system', 'from $3,000'],
+          ['Integration: 1C, Google Sheets, Telegram bot, bank statements (one)', 'from $400'],
+          ['Cloud deployment and automatic CI/CD', 'from $300'],
+          ['Backend and API (.NET, PostgreSQL), improvements to an existing system', '$30/h'],
+        ],
+      },
+      {
+        title: 'Analysis and consulting',
+        rows: [
+          ['Call, 30 minutes', '$0'],
+          ['Process audit with a plan and payback', '$120'],
+          ['Requirements with the owner and managers, solution design', '$40/h'],
+          ['AI feature design: model, approach, monthly cost', 'from $300'],
+          ['Architecture audit of a system with a report and a fix plan', 'from $600'],
+          ['Architecture consulting or code review', '$40/h'],
+        ],
+      },
     ],
   },
   payment: {
