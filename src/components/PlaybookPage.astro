@@ -1,0 +1,122 @@
+---
+/*
+  Hidden working cheat sheet for Vitaliy: how to run the free call, the audit, a consultation and the first
+  automation. noindex, not in the menu or the sitemap. Text lives in src/data/playbook.md (Russian, with Ukrainian
+  client templates); only public facts and approved numbers go there, because the repository is public.
+*/
+import Base from '../layouts/Base.astro';
+import ThemeSwitch from './layout/ThemeSwitch.astro';
+import { uk } from '../i18n/uk';
+import { Content, getHeadings } from '../data/playbook.md';
+
+const nav = getHeadings().filter((h) => h.depth === 2);
+---
+
+<Base t={uk} noindex title="Плейбук аудиту — tsiupin.dev" description="Робоча шпаргалка: розмова, аудит, окупність.">
+  <header class="top">
+    <div class="w bar">
+      <a class="logo" href="/">← tsiupin.dev</a>
+      <div class="tools"><ThemeSwitch t={uk} /></div>
+    </div>
+  </header>
+  <nav class="toc" aria-label="Розділи">
+    <div class="w scroll">
+      {nav.map((h) => <a href={`#${h.slug}`}>{h.text.replace(/\s*\(.*$/, "")}</a>)}
+      <a href="#calc">Калькулятор</a>
+    </div>
+  </nav>
+  <main class="band">
+    <article class="w md"><Content /></article>
+
+    <section id="calc" class="w calc card" aria-labelledby="calc-h">
+      <h2 id="calc-h">Калькулятор окупаемости</h2>
+      <form class="grid" id="calc-form">
+        <label>Зарплата сотрудника, ₴/мес<input name="salary" type="number" inputmode="numeric" min="0" value="25000" /></label>
+        <label>Часов в месяц<input name="hours" type="number" inputmode="numeric" min="1" value="170" /></label>
+        <label>Сэкономлено часов в неделю (на всех)<input name="saved" type="number" inputmode="decimal" min="0" step="0.5" value="12" /></label>
+        <label>Цена внедрения, ₴<input name="price" type="number" inputmode="numeric" min="0" value="25000" /></label>
+        <label>ИИ, сервер, поддержка, ₴/мес<input name="monthly" type="number" inputmode="numeric" min="0" value="800" /></label>
+        <label class="chk"><input name="esv" type="checkbox" /> Учесть ЄСВ работодателя (×1,22)</label>
+      </form>
+      <dl class="out" aria-live="polite">
+        <div><dt>Стоимость часа</dt><dd id="o-rate">—</dd></div>
+        <div><dt>Экономия в месяц</dt><dd id="o-save">—</dd></div>
+        <div><dt>Чистая экономия в месяц</dt><dd id="o-net">—</dd></div>
+        <div class="big"><dt>Окупаемость</dt><dd id="o-pay">—</dd></div>
+        <div><dt>Итог за первый год</dt><dd id="o-year">—</dd></div>
+      </dl>
+      <p class="mu small" id="o-verdict"></p>
+    </section>
+  </main>
+</Base>
+
+<script>
+  const form = document.getElementById('calc-form') as HTMLFormElement | null;
+  const fmt = (n: number) => `${Math.round(n).toLocaleString('uk-UA')} ₴`;
+  const set = (id: string, text: string) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+  const calc = () => {
+    if (!form) return;
+    const v = (name: string) => Math.max(0, Number((form.elements.namedItem(name) as HTMLInputElement).value) || 0);
+    const esv = (form.elements.namedItem('esv') as HTMLInputElement).checked ? 1.22 : 1;
+    const rate = (v('salary') * esv) / Math.max(1, v('hours'));
+    const save = v('saved') * rate * 4.3;
+    const net = save - v('monthly');
+    set('o-rate', fmt(rate));
+    set('o-save', fmt(save));
+    set('o-net', fmt(net));
+    if (net <= 0) {
+      set('o-pay', 'не окупается');
+      set('o-year', fmt(net * 12 - v('price')));
+      set('o-verdict', 'Расходы в месяц больше экономии: уменьшить объём или не делать.');
+      return;
+    }
+    const months = v('price') / net;
+    set('o-pay', `${months.toLocaleString('uk-UA', { maximumFractionDigits: 1 })} мес`);
+    set('o-year', fmt(net * 12 - v('price')));
+    set('o-verdict', months <= 6 ? 'До 6 месяцев: советовать делать первым.'
+      : months <= 12 ? '6–12 месяцев: делать вторым шагом.'
+      : 'Больше 12 месяцев: уменьшить объём или честно отказаться.');
+  };
+  form?.addEventListener('input', calc);
+  calc();
+</script>
+
+<style>
+  .top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ln); padding: 0 max(5vw, 16px); }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+  .logo { font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .tools { margin-left: auto; }
+  .toc { border-bottom: 1px solid var(--ln); padding: 0 max(5vw, 16px); background: var(--bg2); }
+  .toc .scroll { display: flex; gap: 18px; overflow-x: auto; padding: 12px 0; }
+  .toc a { flex: none; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--mu); }
+  .toc a:hover { color: var(--ac); }
+  .md { max-width: 980px; }
+  .md :global(h1) { margin: 0 0 8px; }
+  .md :global(h2) { margin: 48px 0 12px; scroll-margin-top: 80px; }
+  .md :global(h3) { margin: 28px 0 8px; font-size: 19px; color: var(--act); scroll-margin-top: 80px; }
+  .md :global(p), .md :global(li) { max-width: 75ch; }
+  .md :global(table) { display: block; overflow-x: auto; border-collapse: collapse; margin: 12px 0 20px; font-size: 15px; }
+  .md :global(th), .md :global(td) { border: 1px solid var(--ln); padding: 8px 10px; text-align: left; vertical-align: top; min-width: 120px; }
+  .md :global(th) { background: var(--bg2); }
+  .md :global(pre) { overflow-x: auto; padding: 16px; border-radius: 12px; background: var(--bg2) !important; border: 1px solid var(--ln); font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+  .md :global(pre code) { color: var(--ink); }
+  .md :global(blockquote) { margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--ac); background: var(--acs); border-radius: 0 12px 12px 0; }
+  .md :global(blockquote p) { margin: 4px 0; }
+  .md :global(hr) { border: 0; border-top: 1px solid var(--ln); margin: 40px 0; }
+  .calc { max-width: 980px; margin-top: 48px; scroll-margin-top: 80px; }
+  .calc h2 { margin-top: 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .grid label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  .grid input[type='number'] { font: inherit; font-size: 16px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--ln); border-radius: 10px; background: var(--bg); color: var(--ink); }
+  .grid input:focus-visible { outline: 2px solid var(--ac); outline-offset: 1px; }
+  .chk { display: flex !important; align-items: center; gap: 10px; align-self: end; min-height: 44px; }
+  .chk input { width: 20px; height: 20px; accent-color: var(--ac); }
+  .out { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 20px 0 8px; }
+  .out div { display: grid; gap: 4px; }
+  .out dt { color: var(--mu); font-size: 14px; }
+  .out dd { margin: 0; font-weight: 800; font-size: 20px; white-space: nowrap; }
+  .out .big dd { color: var(--ac); font-size: 26px; }
+  .small { font-size: 14px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .out { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .grid, .out { grid-template-columns: minmax(0, 1fr); } }
+</style>
