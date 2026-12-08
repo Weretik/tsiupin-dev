@@ -1,0 +1,19 @@
+---
+import PlaybookLayout from '../../components/playbook/PlaybookLayout.astro';
+import PaybackCalc from '../../components/playbook/PaybackCalc.astro';
+import { allPages } from '../../data/playbook-pages';
+
+export function getStaticPaths() {
+  return allPages.map((p) => ({ params: { slug: p.slug } }));
+}
+
+const texts = import.meta.glob<{ Content: any }>('../../data/playbook/*.md', { eager: true });
+const { slug } = Astro.params;
+const page = allPages.find((p) => p.slug === slug)!;
+const { Content } = texts[`../../data/playbook/${slug}.md`];
+---
+
+<PlaybookLayout current={slug} title={page.title}>
+  {slug === 'payback' && <PaybackCalc />}
+  <article class="md"><Content /></article>
+</PlaybookLayout>
