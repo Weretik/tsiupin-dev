@@ -37,7 +37,7 @@ companies in Ukraine. Live at **[tsiupin.dev](https://tsiupin.dev)**.
 | --- | --- |
 | Site generator | Astro (static output, i18n routing) |
 | Language | TypeScript |
-| Sitemap | `@astrojs/sitemap` with hreflang |
+| Sitemap | `@astrojs/sitemap` with hreflang and `lastmod` |
 | Font | Manrope, self-hosted variable font |
 | Hosting | Cloudflare Workers static assets, deployed by Workers Builds |
 | CI | GitHub Actions: `npm ci && npm run build` on every pull request and push to `main` |
@@ -66,7 +66,7 @@ npm run preview   # serve dist/ locally
 | `src/components/service/` | Service page template and its sections |
 | `src/pages/` | Routes; `[...service].astro` and `[...page].astro` build the service and inner pages in both languages |
 | `src/seo/` | JSON-LD graphs per page kind |
-| `scripts/check-pages.mjs` | SEO check of `dist/`: one H1, title, description, canonical, hreflang, JSON-LD, links, sitemap |
+| `scripts/check-pages.mjs` | SEO check of `dist/`: one H1, title and description (with length limits), canonical, hreflang, JSON-LD, links, sitemap |
 | `docs/features/`, `docs/adr/` | Site structure and architecture decisions |
 | `src/styles/global.css` | Colours for both themes and shared styles |
 | `public/` | Photo, favicons and web manifest, Open Graph image, robots.txt |

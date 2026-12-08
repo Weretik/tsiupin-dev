@@ -1,14 +1,14 @@
 ---
-/* Inner pages of the main menu in both languages: /cases/, /prices/, /about/, /contact/ and the same under /en/. */
+/* Inner pages in both languages: /services/, /cases/, /prices/, /about/, /contact/ and the same under /en/. */
 import type { GetStaticPaths } from 'astro';
 import InnerPage from '../components/pages/InnerPage.astro';
 import { uk } from '../i18n/uk';
 import { en } from '../i18n/en';
-import { pageKeys, pagePath } from '../i18n/pages';
+import { innerKeys, pagePath } from '../i18n/pages';
 
 export const getStaticPaths = (() =>
   [uk, en].flatMap((t) =>
-    pageKeys.map((page) => ({
+    innerKeys.map((page) => ({
       params: { page: pagePath(t.lang, page).replace(/^\/|\/$/g, '') },
       props: { t, page },
     })),

@@ -4,9 +4,9 @@ import type { ServiceContent } from '../model/types';
 const uk: ServiceContent = {
   slug: 'crm-system',
   meta: {
-    title: 'Система обліку і CRM на замовлення для виробництва й торгівлі — Віталій Цюпін',
+    title: 'Система обліку і CRM на замовлення для виробництва',
     description:
-      'Розробляю систему обліку і CRM під ваш процес: замовлення, клієнти, склад, виробництво, ціни і КП. Виробник спецодягу перейшов з Google-таблиць за 2 місяці. Від 120 000 грн.',
+      'Розробка системи обліку і CRM під ваш процес: замовлення, клієнти, склад, виробництво, ціни і КП. Виробник спецодягу перейшов з Google-таблиць. Від 120 000 грн.',
   },
   name: 'Система обліку й CRM',
   serviceType: 'Розробка системи обліку і CRM на замовлення',
@@ -23,7 +23,7 @@ const uk: ServiceContent = {
     ],
   },
   how: {
-    title: 'Як я будую систему',
+    title: 'Як я розробляю систему обліку і CRM',
     steps: [
       ['Розбираю процес з власником і командою', 'Автоматизуємо те, що реально болить, а не все підряд.'],
       ['Облік замовлень, клієнтів, складу і виробництва', 'Усі дані в одному місці, з правами доступу для кожної ролі.'],
@@ -52,7 +52,7 @@ const uk: ServiceContent = {
     ],
   },
   price: {
-    title: 'Вартість',
+    title: 'Скільки коштує CRM на замовлення',
     from: 'від 120 000 грн',
     amount: 120000,
     currency: 'UAH',
@@ -82,9 +82,9 @@ const uk: ServiceContent = {
 const en: ServiceContent = {
   slug: 'crm-system',
   meta: {
-    title: 'Custom accounting system and CRM for manufacturing and trade — Vitaliy Tsiupin',
+    title: 'Custom accounting system and CRM for manufacturers',
     description:
-      'I build an accounting system and CRM around your process: orders, clients, stock, production, prices and quotes. A workwear manufacturer moved off Google Sheets in 2 months. From $3,000.',
+      'A custom accounting system and CRM for your process: orders, clients, stock, production, prices and quotes. A workwear manufacturer left Google Sheets. From $3,000.',
   },
   name: 'Accounting system and CRM',
   serviceType: 'Custom accounting system and CRM development',
@@ -101,7 +101,7 @@ const en: ServiceContent = {
     ],
   },
   how: {
-    title: 'How I build the system',
+    title: 'How I build an accounting system and CRM',
     steps: [
       ['I go through the process with the owner and the team', 'We automate what really hurts, not everything at once.'],
       ['Orders, clients, stock and production', 'All data in one place, with access rights for every role.'],
@@ -130,7 +130,7 @@ const en: ServiceContent = {
     ],
   },
   price: {
-    title: 'Price',
+    title: 'How much a custom CRM costs',
     from: 'from $3,000',
     amount: 3000,
     currency: 'USD',

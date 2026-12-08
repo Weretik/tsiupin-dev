@@ -1,5 +1,6 @@
 import type { Content } from '../i18n/types';
 import { contacts } from '../data/contacts';
+import { servicesFor, servicePath } from '../i18n/services/model/list';
 import { personNode, personId, site, ukHome } from './person';
 
 /** JSON-LD graph of the home page: the owner, his service with the audit offer, the FAQ and the website. */
@@ -19,6 +20,14 @@ export const homeGraph = (t: Content): object[] => {
       areaServed: { '@type': 'Country', name: 'Ukraine' },
       availableLanguage: ['uk', 'en'],
       founder: { '@id': personId },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: t.nav.services,
+        itemListElement: servicesFor(t.lang).map((s) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: s.name, url: site + servicePath(t.lang, s.slug) },
+        })),
+      },
       makesOffer: {
         '@type': 'Offer',
         name: t.offer.title,

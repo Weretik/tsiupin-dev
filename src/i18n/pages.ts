@@ -8,7 +8,11 @@ export type PageKey = (typeof pageKeys)[number];
 
 export const homePath = (lang: Lang): string => (lang === 'uk' ? '/' : '/en/');
 
-export const pagePath = (lang: Lang, key: PageKey): string => `${homePath(lang)}${key}/`;
+/** Every inner page: the services hub (/services/, reached from the «Послуги» menu) and the menu pages. */
+export const innerKeys = ['services', ...pageKeys] as const;
+export type InnerKey = (typeof innerKeys)[number];
+
+export const pagePath = (lang: Lang, key: InnerKey): string => `${homePath(lang)}${key}/`;
 
 /** The same page in the other language: swaps the /en/ prefix. */
 export const otherLangPath = (path: string): string => (path.startsWith('/en/') ? path.slice(3) : `/en${path}`);

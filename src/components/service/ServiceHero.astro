@@ -2,6 +2,7 @@
 import type { Content } from '../../i18n/types';
 import type { ServiceContent, ServiceLabels } from '../../i18n/services/model/types';
 import { telegramUrl } from '../../data/contacts';
+import { pagePath } from '../../i18n/pages';
 
 interface Props { t: Content; s: ServiceContent; l: ServiceLabels }
 const { t, s, l } = Astro.props;
@@ -12,7 +13,7 @@ const home = t.lang === 'uk' ? '/' : '/en/';
   <div class="w">
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href={home}>{l.home}</a><span aria-hidden="true">/</span>
-      <a href={`${home}#services`}>{l.services}</a><span aria-hidden="true">/</span>
+      <a href={pagePath(t.lang, 'services')}>{l.services}</a><span aria-hidden="true">/</span>
       <span aria-current="page">{s.name}</span>
     </nav>
     <p class="aud">{s.audience}</p>
