@@ -11,8 +11,8 @@ must stay static, free on Cloudflare, bilingual and fast (PageSpeed 100).
 ## Decision
 
 Each main service gets its own page at `/services/<slug>/` and `/en/services/<slug>/`. All service pages use one
-template (`src/components/service/`) and differ only in data (`src/i18n/services/<service>.ts`, both languages in one
-file). Astro builds the routes from the service list with `getStaticPaths`. The layout takes the page path and its
+template (`src/components/service/`) and differ only in data (`src/i18n/services/texts/<service>.ts`, both languages in
+one file). Astro builds the routes from the service list with `getStaticPaths`. The layout takes the page path and its
 JSON-LD from the page, and JSON-LD is built in `src/seo/`.
 
 ## Options considered
@@ -25,7 +25,7 @@ JSON-LD from the page, and JSON-LD is built in `src/seo/`.
 
 ## Consequences
 
-- A new service is one data file plus one line in `src/i18n/services/index.ts`; the route, sitemap entry, footer link
+- A new service is one data file plus one line in `src/i18n/services/model/list.ts`; the route, sitemap entry, footer link
   and JSON-LD follow.
 - `npm run check:pages` checks every built page's SEO basics, so a broken canonical or a missing `hreflang` pair
   fails CI.

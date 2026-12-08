@@ -1,6 +1,7 @@
 ---
-import type { Content } from '../../i18n/types';
-import { telegramUrl } from '../../data/contacts';
+import type { Content } from '../../../i18n/types';
+import { telegramUrl } from '../../../data/contacts';
+import { pagePath } from '../../../i18n/pages';
 
 interface Props { t: Content }
 const { t } = Astro.props;
@@ -16,7 +17,7 @@ const p = t.hero.picture;
       <p class="lead">{t.hero.lead}</p>
       <div class="cta">
         <a class="btn b1" href={telegramUrl} rel="noopener">{t.hero.ctaMain}</a>
-        <a class="more" href="#how">{t.hero.ctaSecond} →</a>
+        <a class="more" href={`${pagePath(t.lang, 'about')}#how`}>{t.hero.ctaSecond} →</a>
       </div>
       <p class="note">{t.hero.note}</p>
     </div>

@@ -1,4 +1,4 @@
-import type { ServiceContent } from './types';
+import type { ServiceContent } from '../model/types';
 
 // Figures are the Kedr and Brevi cases on the home page; prices match /formats («Сайт-каталог»).
 const uk: ServiceContent = {

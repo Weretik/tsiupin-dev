@@ -1,16 +1,14 @@
 ---
 /*
-  Template of a service landing page (docs/features/service-pages.md). Every service page has the same order:
+  Template of a service landing page (docs/features/site-structure.md). Every service page has the same order:
   hero with the search-query H1, the problem and the steps, the case, the price with the contact button, questions.
 */
 import type { Content } from '../../i18n/types';
-import type { ServiceContent } from '../../i18n/services/types';
-import { servicesFor, servicePath } from '../../i18n/services';
-import { labels } from '../../i18n/services/labels';
+import type { ServiceContent } from '../../i18n/services/model/types';
+import { servicesFor, servicePath } from '../../i18n/services/model/list';
+import { labels } from '../../i18n/services/model/labels';
 import { serviceGraph } from '../../seo/service-graph';
-import Base from '../../layouts/Base.astro';
-import Header from '../layout/Header.astro';
-import Footer from '../layout/Footer.astro';
+import PageShell from '../layout/PageShell.astro';
 import ServiceHero from './ServiceHero.astro';
 import ServiceSteps from './ServiceSteps.astro';
 import ServiceCase from './ServiceCase.astro';
@@ -21,18 +19,13 @@ interface Props { t: Content; s: ServiceContent }
 const { t, s } = Astro.props;
 const l = labels[t.lang];
 const paths = { uk: servicePath('uk', s.slug), en: servicePath('en', s.slug) };
-const alt = t.lang === 'uk' ? paths.en : paths.uk;
 const others = servicesFor(t.lang).filter((x) => x.slug !== s.slug);
 ---
 
-<Base t={t} title={s.meta.title} description={s.meta.description} paths={paths} graph={serviceGraph(t, s, l)}>
-  <Header t={t} alt={alt} />
-  <main>
-    <ServiceHero t={t} s={s} l={l} />
-    <ServiceSteps s={s} />
-    <ServiceCase t={t} s={s} l={l} />
-    <ServicePrice t={t} s={s} l={l} others={others} />
-    <ServiceFaq s={s} />
-  </main>
-  <Footer t={t} alt={alt} />
-</Base>
+<PageShell t={t} title={s.meta.title} description={s.meta.description} paths={paths} graph={serviceGraph(t, s, l)}>
+  <ServiceHero t={t} s={s} l={l} />
+  <ServiceSteps s={s} />
+  <ServiceCase t={t} s={s} l={l} />
+  <ServicePrice t={t} s={s} l={l} others={others} />
+  <ServiceFaq s={s} />
+</PageShell>

@@ -1,6 +1,6 @@
 import type { Content } from '../i18n/types';
-import type { ServiceContent, ServiceLabels } from '../i18n/services/types';
-import { servicePath } from '../i18n/services';
+import type { ServiceContent, ServiceLabels } from '../i18n/services/model/types';
+import { servicePath } from '../i18n/services/model/list';
 import { personNode, personId, site } from './person';
 
 /** JSON-LD graph of a service page: the service with its minimum price, breadcrumbs, the FAQ and the owner. */

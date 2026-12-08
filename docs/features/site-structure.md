@@ -1,0 +1,93 @@
+# Site structure, menu and service pages
+
+**Status:** implemented. Ukrainian pages have no prefix (default); English pages live under `/en/`.
+
+## Why
+
+The site started as one long page. A client searches for a task («автоматизація бізнес-процесів з ШІ», «система
+обліку на замовлення», «сайт-каталог для виробника»), and Google ranks a page about one task above a section of a long
+page. So each service level has its own landing page, the supporting content (cases, prices, about, contact) has its
+own page, and one main menu connects them ([ADR-0001](../adr/0001-service-landing-pages.md),
+[ADR-0002](../adr/0002-multipage-site-with-main-menu.md)).
+
+## Pages
+
+| Page | Path | Target query (uk) | Content |
+| --- | --- | --- | --- |
+| Home | `/` | автоматизація бізнесу, Віталій Цюпін | Hero with the proof numbers, problems by direction, services, short cases, FAQ, contact |
+| AI automation | `/services/ai-automation/` | автоматизація бізнес-процесів з ШІ | Brevi: 4 h → 5–10 min, ≈ +20 % orders |
+| Accounting system and CRM | `/services/crm-system/` | система обліку і CRM на замовлення | Brevi in 2 months; Class Kedr platform |
+| SEO catalog site | `/services/catalog-site/` | сайт-каталог для виробника, швидкий сайт з SEO | Kedr 85 → 417 pages, PageSpeed 100; Brevi 81 / 83 → 100 |
+| Process audit | `/services/process-audit/` | аудит бізнес-процесів | 5 000 грн, plan in 5 working days |
+| Cases | `/cases/` | кейси автоматизації бізнесу | Both cases with every row and screenshot |
+| Prices | `/prices/` | ціни на автоматизацію | Price «від» of each service, the audit offer, the price table |
+| About | `/about/` | розробник бізнес-систем | About me, how we work, why it is simpler |
+| Contact | `/contact/` | — | Telegram, phone, e-mail, profiles |
+
+`/formats` stays hidden: `noindex`, out of the menu and the sitemap, sent to clients by link.
+
+## Requirements
+
+| ID | Requirement |
+| --- | --- |
+| R-01 | Every number that was on the one-page site stays on the site (checked by comparing the built text before and after). |
+| R-02 | Every page exists in Ukrainian and English at the same path; the language button leads to the same page in the other language. |
+| R-03 | The main menu on every page: «Послуги» (a dropdown with the four service pages), «Кейси», «Ціни», «Про мене», «Контакти»; the current page is marked with `aria-current="page"`. |
+| R-04 | Below 960px the menu opens from a menu button; it works without JavaScript (native `<details>`). |
+| R-05 | A service page: H1 for the query, the problem, the steps, a case with real numbers, the price «від», questions, a contact button. |
+| R-06 | Only real figures: case numbers come from the home page cases (`src/i18n/*.ts`); prices come from the owner and match `/formats`. |
+| R-07 | Each indexable page has its own title, description, canonical, `hreflang` `uk` / `en` / `x-default`, one H1 and JSON-LD: service pages `Service` with the minimum price, `BreadcrumbList`, `FAQPage`; inner pages `WebPage` / `AboutPage` / `ContactPage` with `BreadcrumbList`; every page `Person`. |
+| R-08 | All public pages are in the sitemap with `hreflang`. |
+| R-09 | The footer on every page lists the service pages and the inner pages. |
+
+## Structure
+
+```text
+src/
+├── i18n/
+│   ├── uk.ts, en.ts           # texts of the home and inner pages, menu labels, page meta
+│   ├── pages.ts               # page keys and paths in both languages
+│   ├── page-meta.ts           # search title and description of the inner pages
+│   └── services/
+│       ├── model/             # types.ts (shapes), labels.ts (template words), list.ts (order, lookup, paths)
+│       └── texts/             # one file per service with uk and en texts
+├── seo/                       # person.ts, home-graph.ts, service-graph.ts, page-graph.ts: JSON-LD per page kind
+├── components/
+│   ├── layout/                # PageShell (head, header, main, footer), Header, NavMenu, Footer, ThemeSwitch
+│   ├── pages/                 # HomePage, InnerPage (cases, prices, about, contact), FormatsPage
+│   ├── sections/home/         # Hero, Pain, Services, CasesTeaser: home page only
+│   ├── sections/blocks/       # Cases, Offer, How, About, Faq, Contact: used on several pages
+│   └── service/               # ServicePage template and its sections
+└── pages/
+    ├── index.astro, en/index.astro
+    ├── [...service].astro     # every service page in both languages
+    ├── [...page].astro        # every inner page in both languages
+    └── formats.astro, en/formats.astro, 404.astro
+scripts/check-pages.mjs        # SEO check of the built site (see Checks)
+```
+
+- Two rest routes build all service and inner pages of both languages from `servicesFor` and `pageKeys`, so a new
+  page needs data, not a new route file.
+- A section that is the main block of its own page (`Cases`, `About`, `Contact`) takes `h1` and then renders its
+  title as the page's H1.
+- A case on a service page takes the company link and screenshots from the home page case with the same name; the
+  before/after rows are written for the service.
+- `NavMenu` renders the same items twice: as a bar with a dropdown on wide screens and as a list in the mobile panel.
+  One small script closes open menus on an outside click, Escape or a followed link.
+
+## Checks
+
+`npm run check:pages` runs after `npm run build` (locally and in CI) and fails when an indexable page has no or
+several H1, no title or description, a canonical that is not its own address, a missing `hreflang` pair, broken
+JSON-LD, or an internal link to a file that does not exist, or when a required page is missing from the sitemap.
+
+## Decisions
+
+- **Latin slugs, same in both languages** (`/services/catalog-site/`): short and easy to pair with `hreflang`. The query
+  words go to the title, H1 and text.
+- **Prices in hryvnias on Ukrainian pages and dollars on English ones**; the numbers match `/formats`.
+- **Text dictionaries are the one size exception.** `uk.ts`, `en.ts` and `formats.ts` are static dictionaries of
+  about 250 lines: one language's texts in one place, nothing to split by responsibility. New page texts go to their
+  own files (`page-meta.ts`, `services/texts/`) so the dictionaries do not grow.
+- **The home page stays a summary**: it keeps the proof numbers and leads to the detailed pages instead of repeating
+  them; the full cases, prices and about text live on their own pages.

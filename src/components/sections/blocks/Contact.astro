@@ -1,14 +1,19 @@
 ---
-import type { Content } from '../../i18n/types';
-import { contacts, telegramUrl, viberUrl } from '../../data/contacts';
-interface Props { t: Content }
-const { t } = Astro.props;
+import type { Content } from '../../../i18n/types';
+import { contacts, telegramUrl, viberUrl } from '../../../data/contacts';
+interface Props {
+  t: Content;
+  /** True on the section's own page, where its title is the page's H1. */
+  h1?: boolean;
+}
+const { t, h1 = false } = Astro.props;
+const Title = h1 ? 'h1' : 'h2';
 ---
 
 <section class="band" id="contact">
   <div class="w contact">
     <div>
-      <h2>{t.contact.title}</h2>
+      <Title>{t.contact.title}</Title>
       <p class="lead">{t.contact.lead}</p>
     </div>
     <div class="ways">

@@ -1,12 +1,12 @@
 ---
 import type { Content } from '../../i18n/types';
-import type { ServiceContent, ServiceLabels } from '../../i18n/services/types';
-import { servicePath } from '../../i18n/services';
+import type { ServiceContent, ServiceLabels } from '../../i18n/services/model/types';
+import { servicePath } from '../../i18n/services/model/list';
 import { telegramUrl } from '../../data/contacts';
+import { pagePath } from '../../i18n/pages';
 
 interface Props { t: Content; s: ServiceContent; l: ServiceLabels; others: ServiceContent[] }
 const { t, s, l, others } = Astro.props;
-const home = t.lang === 'uk' ? '/' : '/en/';
 ---
 
 <section class="band" id="price">
@@ -24,7 +24,7 @@ const home = t.lang === 'uk' ? '/' : '/en/';
       <nav aria-label={l.others}>
         <h3>{l.others}</h3>
         {others.map((o) => <a href={servicePath(t.lang, o.slug)}>{o.name} →</a>)}
-        <a class="mu" href={`${home}#start`}>{l.allPrices} →</a>
+        <a class="mu" href={pagePath(t.lang, 'prices')}>{l.allPrices} →</a>
       </nav>
     </div>
   </div>

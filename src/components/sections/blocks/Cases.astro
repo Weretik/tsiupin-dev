@@ -4,18 +4,23 @@
   lazy loading (no layout shift, nothing loaded before the section is near). A click opens the full screenshot in a
   native <dialog>; without JavaScript the link opens the image itself.
 */
-import type { Content } from '../../i18n/types';
-interface Props { t: Content }
-const { t } = Astro.props;
+import type { Content } from '../../../i18n/types';
+interface Props {
+  t: Content;
+  /** True on the section's own page, where its title is the page's H1. */
+  h1?: boolean;
+}
+const { t, h1 = false } = Astro.props;
+const Title = h1 ? 'h1' : 'h2';
 ---
 
 <section class="band alt" id="cases">
   <div class="w">
-    <h2>{t.cases.title}</h2>
+    <Title>{t.cases.title}</Title>
     <p class="lead">{t.cases.lead}</p>
     <div class="grid">
       {t.cases.items.map((c) => (
-        <article class="card">
+        <article class="card" id={`case-${c.name.toLowerCase().replace(/\s+/g, '-')}`}>
           <span class="tag">{c.tag} · {c.name}</span>
           <h3>{c.title}</h3>
           <p class="mu">{c.text}</p>

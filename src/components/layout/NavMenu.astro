@@ -1,0 +1,61 @@
+---
+/*
+  Main menu items: «Послуги» with the service pages, then the inner pages. Rendered twice by the header: as a bar on
+  wide screens (services open in a dropdown) and as a list inside the mobile menu (services listed under their heading).
+  The current page gets aria-current="page".
+*/
+import type { Content } from '../../i18n/types';
+import { pageKeys, pagePath } from '../../i18n/pages';
+import { servicesFor, servicePath } from '../../i18n/services/model/list';
+
+interface Props { t: Content; variant: 'bar' | 'panel' }
+const { t, variant } = Astro.props;
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const services = servicesFor(t.lang).map((s) => ({ href: servicePath(t.lang, s.slug), name: s.name }));
+const pages = pageKeys.map((key) => ({ href: pagePath(t.lang, key), name: t.nav[key] }));
+const inServices = services.some((s) => s.href === here);
+const current = (href: string) => (href === here ? 'page' : undefined);
+---
+
+<ul class:list={['menu', variant]}>
+  <li class="svc">
+    {variant === 'bar' ? (
+      <details class="sub" data-sub>
+        <summary class:list={{ on: inServices }}>{t.nav.services}</summary>
+        <ul>{services.map((s) => <li><a href={s.href} aria-current={current(s.href)}>{s.name}</a></li>)}</ul>
+      </details>
+    ) : (
+      <>
+        <span class="head">{t.nav.services}</span>
+        <ul>{services.map((s) => <li><a href={s.href} aria-current={current(s.href)}>{s.name}</a></li>)}</ul>
+      </>
+    )}
+  </li>
+  {pages.map((p) => <li><a href={p.href} aria-current={current(p.href)}>{p.name}</a></li>)}
+</ul>
+
+<style>
+  .menu, .menu ul { list-style: none; margin: 0; padding: 0; }
+  a, summary { color: var(--mu); font-weight: 600; text-decoration: none; }
+  a:hover, summary:hover { color: var(--ink); }
+  a[aria-current='page'], summary.on { color: var(--act); }
+
+  .bar { display: flex; align-items: center; gap: 22px; }
+  .bar > li > a, .bar summary { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; border-bottom: 2px solid transparent; }
+  .bar a[aria-current='page'], .bar summary.on { border-bottom-color: var(--ac); }
+  .sub { position: relative; }
+  summary { cursor: pointer; list-style: none; gap: 6px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+  .sub[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  .sub ul { position: absolute; top: calc(100% + 8px); left: -14px; min-width: 260px; padding: 8px; display: grid; gap: 2px; background: var(--sf); border: 1px solid var(--ln); border-radius: 12px; box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.45); }
+  .sub ul a { display: block; padding: 10px 12px; border-radius: 8px; color: var(--ink); }
+  .sub ul a:hover, .sub ul a[aria-current='page'] { background: var(--acs); color: var(--act); }
+
+  .panel { display: grid; }
+  .panel > li { border-bottom: 1px solid var(--ln); }
+  .panel a, .panel .head { display: flex; align-items: center; min-height: 48px; font-size: 17px; color: var(--ink); }
+  .panel .head { color: var(--mu); font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; min-height: 40px; }
+  .panel .svc ul a { padding-left: 14px; }
+  .panel a[aria-current='page'] { color: var(--act); }
+</style>

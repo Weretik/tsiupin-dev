@@ -1,0 +1,56 @@
+---
+/*
+  The four inner pages of the main menu (/cases, /prices, /about, /contact) in one template: each key picks its
+  sections; the page's own block carries the H1.
+*/
+import type { Content } from '../../i18n/types';
+import { pagePath, type PageKey } from '../../i18n/pages';
+import { pageMeta } from '../../i18n/page-meta';
+import { servicesFor, servicePath } from '../../i18n/services/model/list';
+import { pageGraph } from '../../seo/page-graph';
+import PageShell from '../layout/PageShell.astro';
+import Cases from '../sections/blocks/Cases.astro';
+import Offer from '../sections/blocks/Offer.astro';
+import How from '../sections/blocks/How.astro';
+import About from '../sections/blocks/About.astro';
+import Contact from '../sections/blocks/Contact.astro';
+
+interface Props { t: Content; page: PageKey }
+const { t, page } = Astro.props;
+const meta = pageMeta[t.lang][page];
+const paths = { uk: pagePath('uk', page), en: pagePath('en', page) };
+---
+
+<PageShell t={t} title={meta.title} description={meta.description} paths={paths} graph={pageGraph(t, meta, t.nav[page], paths[t.lang])}>
+  {page === 'cases' && <Cases t={t} h1 />}
+  {page === 'prices' && (
+    <>
+      <section class="band intro">
+        <div class="w">
+          <h1>{pageMeta[t.lang].prices.h1}</h1>
+          <p class="lead">{pageMeta[t.lang].prices.lead}</p>
+          <ul class="svc">
+            {servicesFor(t.lang).map((s) => (
+              <li class="card"><a href={servicePath(t.lang, s.slug)}>{s.name}</a><b>{s.price.from}</b></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <Offer t={t} />
+    </>
+  )}
+  {page === 'about' && <><About t={t} h1 /><How t={t} /></>}
+  {page !== 'contact' && <Contact t={t} />}
+  {page === 'contact' && <Contact t={t} h1 />}
+</PageShell>
+
+<style>
+  .intro { padding-bottom: clamp(24px, 3vw, 40px); }
+  .intro .lead { margin-top: 14px; }
+  .svc { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .svc li { display: grid; gap: 8px; align-content: space-between; }
+  .svc a { font-weight: 700; color: var(--act); }
+  .svc b { font-size: 22px; color: var(--ac); }
+  @media (max-width: 960px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .svc { grid-template-columns: minmax(0, 1fr); } }
+</style>

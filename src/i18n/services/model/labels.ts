@@ -9,7 +9,7 @@ export const labels: Record<'uk' | 'en', ServiceLabels> = {
     demo: 'Скріншоти адмінки з вигаданими демо-даними. Натисніть, щоб відкрити більший.',
     visit: 'Сайт компанії',
     others: 'Інші послуги',
-    allPrices: 'Як я працюю і ціни на головній',
+    allPrices: 'Усі ціни',
   },
   en: {
     home: 'Home',
@@ -18,6 +18,6 @@ export const labels: Record<'uk' | 'en', ServiceLabels> = {
     demo: 'Admin screenshots with invented demo data. Click to open a larger one.',
     visit: 'Company website',
     others: 'Other services',
-    allPrices: 'How I work and prices on the home page',
+    allPrices: 'All prices',
   },
 };
