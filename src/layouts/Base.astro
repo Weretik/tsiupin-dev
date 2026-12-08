@@ -55,6 +55,16 @@ const jsonLd = {
       },
     },
     {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      inLanguage: t.lang,
+      mainEntity: t.faq.items.map(([q, a]) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    },
+    {
       '@type': 'WebSite',
       '@id': `${ukUrl}#website`,
       url: ukUrl,
