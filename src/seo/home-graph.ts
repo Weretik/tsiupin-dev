@@ -1,11 +1,13 @@
 import type { Content } from '../i18n/types';
 import { contacts } from '../data/contacts';
-import { servicesFor, servicePath } from '../i18n/services/model/list';
+import { serviceFor, servicesFor, servicePath } from '../i18n/services/model/list';
+import { homePath, langs } from '../i18n/pages';
 import { personNode, personId, site, ukHome } from './person';
 
 /** JSON-LD graph of the home page: the owner, his service with the audit offer, the FAQ and the website. */
 export const homeGraph = (t: Content): object[] => {
-  const canonical = t.lang === 'uk' ? ukHome : `${site}/en/`;
+  const canonical = site + homePath(t.lang);
+  const audit = serviceFor(t.lang, 'process-audit').price;
   return [
     personNode(t, canonical),
     {
@@ -18,7 +20,7 @@ export const homeGraph = (t: Content): object[] => {
       telephone: contacts.phone,
       email: contacts.email,
       areaServed: { '@type': 'Country', name: 'Ukraine' },
-      availableLanguage: ['uk', 'en'],
+      availableLanguage: [...langs],
       founder: { '@id': personId },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -31,8 +33,8 @@ export const homeGraph = (t: Content): object[] => {
       makesOffer: {
         '@type': 'Offer',
         name: t.offer.title,
-        price: t.lang === 'uk' ? '5000' : '120',
-        priceCurrency: t.lang === 'uk' ? 'UAH' : 'USD',
+        price: String(audit.amount),
+        priceCurrency: audit.currency,
       },
     },
     {
@@ -50,7 +52,7 @@ export const homeGraph = (t: Content): object[] => {
       '@id': `${ukHome}#website`,
       url: ukHome,
       name: 'tsiupin.dev',
-      inLanguage: ['uk', 'en'],
+      inLanguage: [...langs],
     },
   ];
 };

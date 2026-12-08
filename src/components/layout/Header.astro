@@ -1,21 +1,22 @@
 ---
 /*
-  Site header: logo, the main menu (NavMenu) and tools. Below 960px the menu moves into a native <details> panel
-  opened by the menu button, so it works without JavaScript; the script only closes open menus on an outside click,
-  on Escape and after following a link.
+  Site header: logo, the main menu (NavMenu) and tools (theme, language, contact). Below 960px the menu moves into a
+  native <details> panel opened by the menu button, so it works without JavaScript; scripts/menus.ts only closes open
+  menus on an outside click, on Escape and after following a link.
 */
 import type { Content } from '../../i18n/types';
-import { homePath } from '../../i18n/pages';
+import { homePath, type LangPaths } from '../../i18n/pages';
 import { telegramUrl } from '../../data/contacts';
 import ThemeSwitch from './ThemeSwitch.astro';
 import NavMenu from './NavMenu.astro';
+import LangSwitch from './LangSwitch.astro';
 
 interface Props {
   t: Content;
-  /** Address of this page in the other language; the other home page by default. */
-  alt?: string;
+  /** Address of this page in every language. */
+  paths: LangPaths;
 }
-const { t, alt = t.langSwitch.href } = Astro.props;
+const { t, paths } = Astro.props;
 ---
 
 <header class="top">
@@ -24,7 +25,7 @@ const { t, alt = t.langSwitch.href } = Astro.props;
     <nav class="wide" aria-label={t.nav.menu}><NavMenu t={t} variant="bar" /></nav>
     <div class="tools">
       <ThemeSwitch t={t} />
-      <a class="lang" href={alt} hreflang={t.lang === 'uk' ? 'en' : 'uk'}>{t.lang === 'uk' ? 'EN' : 'UA'}<span class="sr"> {t.langSwitch.label}</span></a>
+      <LangSwitch t={t} paths={paths} />
       <a class="btn b1 cta" href={telegramUrl} rel="noopener">{t.nav.cta}</a>
       <details class="mob" data-sub>
         <summary aria-label={t.nav.menu}><span class="ico" aria-hidden="true"></span></summary>
@@ -38,15 +39,7 @@ const { t, alt = t.langSwitch.href } = Astro.props;
 </header>
 
 <script>
-  const subs = [...document.querySelectorAll<HTMLDetailsElement>('[data-sub]')];
-  const closeAll = (except?: Element) => subs.forEach((d) => { if (d !== except) d.open = false; });
-  document.addEventListener('click', (e) => {
-    const target = e.target as Element;
-    const inside = subs.find((d) => d.contains(target));
-    closeAll(inside);
-    if (inside && target.closest('a')) inside.open = false;
-  });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  import '../../scripts/menus';
 </script>
 
 <style>
@@ -55,8 +48,6 @@ const { t, alt = t.langSwitch.href } = Astro.props;
   .logo { font-weight: 800; text-decoration: none; white-space: nowrap; }
   .wide { margin-left: auto; }
   .tools { display: flex; align-items: center; gap: 10px; }
-  .lang { display: inline-grid; place-items: center; min-width: 44px; min-height: 40px; border: 1px solid var(--ln); border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; }
-  .lang:hover { border-color: var(--ac); }
   .cta { min-height: 40px; padding: 0 16px; font-size: 15px; }
   .mob { display: none; }
   .mob summary { list-style: none; display: grid; place-items: center; width: 44px; height: 40px; border: 1px solid var(--ln); border-radius: 10px; cursor: pointer; }

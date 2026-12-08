@@ -7,6 +7,7 @@ import type { Content } from '../../i18n/types';
 import type { ServiceContent } from '../../i18n/services/model/types';
 import { servicesFor, servicePath } from '../../i18n/services/model/list';
 import { labels } from '../../i18n/services/model/labels';
+import { langPaths } from '../../i18n/pages';
 import { serviceGraph } from '../../seo/service-graph';
 import PageShell from '../layout/PageShell.astro';
 import ServiceHero from './ServiceHero.astro';
@@ -18,7 +19,7 @@ import ServiceFaq from './ServiceFaq.astro';
 interface Props { t: Content; s: ServiceContent }
 const { t, s } = Astro.props;
 const l = labels[t.lang];
-const paths = { uk: servicePath('uk', s.slug), en: servicePath('en', s.slug) };
+const paths = langPaths((lang) => servicePath(lang, s.slug));
 const others = servicesFor(t.lang).filter((x) => x.slug !== s.slug);
 ---
 

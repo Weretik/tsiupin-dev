@@ -5,6 +5,7 @@ import fontCyrillic from '@fontsource-variable/manrope/files/manrope-cyrillic-wg
 import fontLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import type { Content } from '../i18n/types';
 import { homeGraph } from '../seo/home-graph';
+import { homePath, langPaths, langs, locales, type LangPaths } from '../i18n/pages';
 
 interface Props {
   t: Content;
@@ -13,16 +14,15 @@ interface Props {
   title?: string;
   description?: string;
   /** Path of this page in each language (with a trailing slash); the home page by default. */
-  paths?: { uk: string; en: string };
+  paths?: LangPaths;
   /** JSON-LD nodes of this page; the home page graph by default. */
   graph?: object[];
 }
 
-const { t, noindex = false, title = t.meta.title, description = t.meta.description, paths = { uk: '/', en: '/en/' } } = Astro.props;
+const { t, noindex = false, title = t.meta.title, description = t.meta.description, paths = langPaths(homePath) } = Astro.props;
 const site = Astro.site ?? new URL('https://tsiupin.dev');
 const canonical = new URL(paths[t.lang], site).href;
-const ukUrl = new URL(paths.uk, site).href;
-const enUrl = new URL(paths.en, site).href;
+const url = (path: string) => new URL(path, site).href;
 const ogImage = new URL('/og.jpg', site).href;
 const jsonLd = { '@context': 'https://schema.org', '@graph': Astro.props.graph ?? homeGraph(t) };
 ---
@@ -38,12 +38,11 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': Astro.props.graph ?
     {!noindex && (
       <>
         <link rel="canonical" href={canonical} />
-        <link rel="alternate" hreflang="uk" href={ukUrl} />
-        <link rel="alternate" hreflang="en" href={enUrl} />
-        <link rel="alternate" hreflang="x-default" href={ukUrl} />
+        {langs.map((l) => <link rel="alternate" hreflang={locales[l].hreflang} href={url(paths[l])} />)}
+        <link rel="alternate" hreflang="x-default" href={url(paths.uk)} />
       </>
     )}
-    <link rel="preload" href={t.lang === 'uk' ? fontCyrillic : fontLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={t.lang === 'en' ? fontLatin : fontCyrillic} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -58,8 +57,8 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': Astro.props.graph ?
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t.hero.title.replace(/\u00A0/g, ' ')} />
     <meta property="og:site_name" content="tsiupin.dev" />
-    <meta property="og:locale" content={t.lang === 'uk' ? 'uk_UA' : 'en_US'} />
-    <meta property="og:locale:alternate" content={t.lang === 'uk' ? 'en_US' : 'uk_UA'} />
+    <meta property="og:locale" content={locales[t.lang].og} />
+    {langs.filter((l) => l !== t.lang).map((l) => <meta property="og:locale:alternate" content={locales[l].og} />)}
     <meta name="author" content={t.about.photoAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>

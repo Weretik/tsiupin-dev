@@ -1,6 +1,7 @@
 # Site structure, menu and service pages
 
-**Status:** implemented. Ukrainian pages have no prefix (default); English pages live under `/en/`.
+**Status:** implemented. Ukrainian pages have no prefix (default); English pages live under `/en/`, Russian under
+`/ru/` ([ADR-0003](../adr/0003-russian-version.md)).
 
 ## Why
 
@@ -32,12 +33,12 @@ own page, and one main menu connects them ([ADR-0001](../adr/0001-service-landin
 | ID | Requirement |
 | --- | --- |
 | R-01 | Every number that was on the one-page site stays on the site (checked by comparing the built text before and after). |
-| R-02 | Every page exists in Ukrainian and English at the same path; the language button leads to the same page in the other language. |
+| R-02 | Every page exists in Ukrainian, English and Russian at the same path; the language dropdown in the header and the links in the footer lead to the same page in another language. |
 | R-03 | The main menu on every page: «Послуги» (a dropdown with the four service pages), «Кейси», «Ціни», «Про мене», «Контакти»; the current page is marked with `aria-current="page"`. |
 | R-04 | Below 960px the menu opens from a menu button; it works without JavaScript (native `<details>`). |
 | R-05 | A service page: H1 for the query, the problem, the steps, a case with real numbers, the price «від», questions, a contact button. |
 | R-06 | Only real figures: case numbers come from the home page cases (`src/i18n/*.ts`); prices come from the owner and match `/formats`. |
-| R-07 | Each indexable page has its own title, description, canonical, `hreflang` `uk` / `en` / `x-default`, one H1 and JSON-LD: service pages `Service` with the minimum price, `BreadcrumbList`, `FAQPage`; inner pages `WebPage` / `AboutPage` / `ContactPage` with `BreadcrumbList`; every page `Person`. |
+| R-07 | Each indexable page has its own title, description, canonical, `hreflang` `uk` / `en` / `ru` / `x-default`, one H1 and JSON-LD: service pages `Service` with the minimum price, `BreadcrumbList`, `FAQPage`; inner pages `WebPage` / `AboutPage` / `ContactPage` with `BreadcrumbList`; every page `Person`. |
 | R-08 | All public pages are in the sitemap with `hreflang`. |
 | R-09 | The footer on every page lists the service pages and the inner pages. |
 | R-10 | Search title 10–65 characters and description 70–165 characters on every indexable page; the title leads with the query words, the name goes last. |
@@ -49,28 +50,29 @@ own page, and one main menu connects them ([ADR-0001](../adr/0001-service-landin
 ```text
 src/
 ├── i18n/
-│   ├── uk.ts, en.ts           # texts of the home and inner pages, menu labels, page meta
-│   ├── pages.ts               # page keys and paths in both languages
+│   ├── content/               # uk.ts, en.ts, ru.ts: texts of the home and inner pages, menu labels; index.ts
+│   ├── formats/               # texts of the hidden /formats page: types.ts, one file per language, index.ts
+│   ├── pages.ts               # languages, page keys and paths in every language
 │   ├── page-meta.ts           # search title and description of the inner pages
 │   └── services/
 │       ├── model/             # types.ts (shapes), labels.ts (template words), list.ts (order, lookup, paths)
-│       └── texts/             # one file per service with uk and en texts
+│       └── texts/<service>/   # uk.ts, en.ts, ru.ts and index.ts of one service
 ├── seo/                       # person.ts, home-graph.ts, service-graph.ts, page-graph.ts: JSON-LD per page kind
 ├── components/
-│   ├── layout/                # PageShell (head, header, main, footer), Header, NavMenu, Footer, ThemeSwitch
+│   ├── layout/                # PageShell (head, header, main, footer), Header, NavMenu, Footer, ThemeSwitch, LangSwitch
 │   ├── pages/                 # HomePage, InnerPage (services hub, cases, prices, about, contact), FormatsPage
 │   ├── sections/home/         # Hero, Pain, Services, CasesTeaser: home page only
 │   ├── sections/blocks/       # Cases, Offer, How, About, Faq, Contact: used on several pages
 │   └── service/               # ServicePage template and its sections
 └── pages/
     ├── index.astro, en/index.astro
-    ├── [...service].astro     # every service page in both languages
-    ├── [...page].astro        # every inner page in both languages
-    └── formats.astro, en/formats.astro, 404.astro
+    ├── [...service].astro     # every service page in every language
+    ├── [...page].astro        # every inner page in every language
+    └── formats.astro, en/, ru/ (index, formats), 404.astro
 scripts/check-pages.mjs        # SEO check of the built site (see Checks)
 ```
 
-- Two rest routes build all service and inner pages of both languages from `servicesFor` and `pageKeys`, so a new
+- Two rest routes build all service and inner pages of every language from `servicesFor` and `pageKeys`, so a new
   page needs data, not a new route file.
 - A section that is the main block of its own page (`Cases`, `About`, `Contact`) takes `h1` and then renders its
   title as the page's H1.
@@ -82,18 +84,18 @@ scripts/check-pages.mjs        # SEO check of the built site (see Checks)
 ## Checks
 
 `npm run check:pages` runs after `npm run build` (locally and in CI) and fails when an indexable page has no or
-several H1, no title or description, a canonical that is not its own address, a missing `hreflang` pair, broken
+several H1, no title or description, a canonical that is not its own address, a missing `hreflang` alternate, a wrong `<html lang>`, broken
 JSON-LD, a title or description outside the length range (R-10), or an internal link to a file that does not exist,
 or when a required page (the services hub included) is missing from the sitemap.
 
 ## Decisions
 
-- **Latin slugs, same in both languages** (`/services/catalog-site/`): short and easy to pair with `hreflang`. The query
+- **Latin slugs, same in every language** (`/services/catalog-site/`): short and easy to pair with `hreflang`. The query
   words go to the title, H1 and text.
-- **One currency per language:** every price on Ukrainian pages (including `/formats`) is in hryvnias, every price on
-  English pages in US dollars, at about 40 грн per dollar; the service pages, the prices page and `/formats` match.
-- **Text dictionaries are the one size exception.** `uk.ts`, `en.ts` and `formats.ts` are static dictionaries of
-  about 250 lines: one language's texts in one place, nothing to split by responsibility. New page texts go to their
+- **One currency per language:** every price on Ukrainian and Russian pages (including `/formats`) is in hryvnias,
+  every price on English pages in US dollars, at about 40 грн per dollar; the service pages, the prices page and `/formats` match.
+- **Text dictionaries are the one size exception.** `content/<lang>.ts` are static dictionaries of about 250
+  lines: one language's texts in one place, nothing to split by responsibility. New page texts go to their
   own files (`page-meta.ts`, `services/texts/`) so the dictionaries do not grow.
 - **The home page stays a summary**: it keeps the proof numbers and leads to the detailed pages instead of repeating
   them; the full cases, prices and about text live on their own pages.

@@ -1,4 +1,4 @@
-import type { Content } from './types';
+import type { Content } from '../types';
 
 export const en: Content = {
   lang: 'en',
@@ -9,7 +9,8 @@ export const en: Content = {
   },
   nav: { services: 'Services', allServices: 'All services', cases: 'Cases', prices: 'Prices', about: 'About', contact: 'Contact', cta: 'Contact me', menu: 'Menu' },
   theme: { toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
-  langSwitch: { label: 'Українська', href: '/' },
+  langSwitch: { label: 'Site language' },
+  person: { jobTitle: 'AI Automation & Integration Engineer' },
   hero: {
     audience: 'For manufacturers and trading companies',
     title: 'What took 4\u00A0hours now takes 5–10\u00A0minutes',

@@ -2,11 +2,11 @@
 import type { Content } from '../../i18n/types';
 import type { ServiceContent, ServiceLabels } from '../../i18n/services/model/types';
 import { telegramUrl } from '../../data/contacts';
-import { pagePath } from '../../i18n/pages';
+import { homePath, pagePath } from '../../i18n/pages';
 
 interface Props { t: Content; s: ServiceContent; l: ServiceLabels }
 const { t, s, l } = Astro.props;
-const home = t.lang === 'uk' ? '/' : '/en/';
+const home = homePath(t.lang);
 ---
 
 <section class="band hero" id="top">

@@ -1,19 +1,21 @@
 ---
 /*
   Hidden page with work formats and prices, sent to clients by link. noindex, not in the menu or the sitemap.
-  Prices are in hryvnias on the Ukrainian page and in US dollars on the English one.
+  Prices are in hryvnias on the Ukrainian and Russian pages and in US dollars on the English one.
 */
 import Base from '../../layouts/Base.astro';
 import ThemeSwitch from '../layout/ThemeSwitch.astro';
+import LangSwitch from '../layout/LangSwitch.astro';
 import type { Content } from '../../i18n/types';
-import type { FormatsContent } from '../../i18n/formats';
+import type { FormatsContent } from '../../i18n/formats/types';
+import { homePath, langPaths } from '../../i18n/pages';
 import { telegramUrl } from '../../data/contacts';
 import { servicesFor, servicePath } from '../../i18n/services/model/list';
 
 interface Props { t: Content; f: FormatsContent }
 const { t, f } = Astro.props;
-const home = t.lang === 'uk' ? '/' : '/en/';
-const other = t.lang === 'uk' ? '/en/formats/' : '/formats/';
+const home = homePath(t.lang);
+const paths = langPaths((lang) => `${homePath(lang)}formats/`);
 ---
 
 <Base t={t} noindex title={f.meta.title} description={f.meta.description}>
@@ -22,7 +24,7 @@ const other = t.lang === 'uk' ? '/en/formats/' : '/formats/';
       <a class="logo" href={home}>← {f.back}</a>
       <div class="tools">
         <ThemeSwitch t={t} />
-        <a class="lang" href={other} hreflang={t.lang === 'uk' ? 'en' : 'uk'}>{t.lang === 'uk' ? 'EN' : 'UA'}<span class="sr"> {t.langSwitch.label}</span></a>
+        <LangSwitch t={t} paths={paths} />
       </div>
     </div>
   </header>
@@ -107,8 +109,6 @@ const other = t.lang === 'uk' ? '/en/formats/' : '/formats/';
   .bar { display: flex; align-items: center; gap: 24px; min-height: 64px; }
   .logo { font-weight: 800; text-decoration: none; white-space: nowrap; }
   .tools { display: flex; align-items: center; gap: 10px; margin-left: auto; }
-  .lang { display: inline-grid; place-items: center; min-width: 44px; min-height: 40px; border: 1px solid var(--ln); border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; }
-  .lang:hover { border-color: var(--ac); }
   h1 { margin: 0; }
   .lead { max-width: 62ch; margin: 12px 0 4px; }
   .small { font-size: 14px; }
