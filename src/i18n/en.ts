@@ -158,9 +158,9 @@ export const en: Content = {
       'A written plan in 5 working days: 3–5 processes, hours saved per week, cost, timeline and payback in months.',
       'The audit fee is credited to the project.',
     ],
-    priceLabel: 'Fixed price',
+    priceLabel: 'Paid audit, fixed price',
     price: '5,000 UAH',
-    launch: 'First 5 audits: 2,500 UAH',
+    free: 'Only the first 30-minute call is free. The audit fee is credited to the project.',
     term: 'Plan in 5 working days',
     payment: 'Payment after we agree on the scope.',
     payback: 'Before we start, I calculate how many months the automation takes to pay off.',
@@ -170,7 +170,7 @@ export const en: Content = {
     title: 'How we work',
     steps: [
       ['Free call, 30 min', 'I name 2–3 processes worth automating first.'],
-      ['Audit, 5,000 UAH', '2 one-hour meetings and a written plan in 5 working days: hours saved, cost, timeline, payback in months.'],
+      ['Paid audit, 5,000 UAH', '2 one-hour meetings and a written plan in 5 working days: hours saved, cost, timeline, payback in months.'],
       ['First working version in 3–5 working days', 'One automation your team already uses. Then I add the rest piece by piece.'],
       ['Support', 'Once a month, a short report: how many hours were saved.'],
     ],
@@ -195,7 +195,7 @@ export const en: Content = {
   faq: {
     title: 'FAQ',
     items: [
-      ['How much does it cost?', 'It depends on the task, so we start with a free call or an audit. The price is fixed per stage, with no hourly meter.'],
+      ['How much does it cost?', 'The first 30-minute call is free. The audit costs 5,000 UAH, and that amount is credited to the project. The implementation price is fixed per stage, with no hourly meter.'],
       ['Will AI make up data?', 'AI prepares a draft, a person confirms it. We test quality on your real documents before launch.'],
       ['We already have 1C or a CRM. Do we have to replace it?', 'No. More often the new part connects to what already works.'],
       ['What if you disappear?', 'The code, access and documentation belong to you. Another developer can support the system.'],

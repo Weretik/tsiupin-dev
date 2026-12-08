@@ -15,7 +15,7 @@ const { t } = Astro.props;
     <div>
       <p class="mu">{t.offer.priceLabel}</p>
       <p class="price">{t.offer.price}</p>
-      <p class="launch">{t.offer.launch}</p>
+      <p class="mu small free">{t.offer.free}</p>
       <p class="mu term">{t.offer.term}</p>
       <p class="mu small">{t.offer.payment}</p>
       <p class="payback">{t.offer.payback}</p>
@@ -29,7 +29,7 @@ const { t } = Astro.props;
   h2 { margin-top: 14px; }
   ol { margin: 16px 0 0; padding-left: 20px; color: var(--mu); display: grid; gap: 6px; }
   .price { font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; white-space: nowrap; }
-  .launch { color: var(--ac); font-weight: 700; margin-top: 4px; }
+  .free { margin-top: 6px; max-width: 34ch; }
   .term { margin: 8px 0 4px; }
   .small { font-size: 14px; }
   .payback { margin: 14px 0 20px; font-weight: 600; max-width: 34ch; }
