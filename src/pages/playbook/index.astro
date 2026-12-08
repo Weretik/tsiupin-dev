@@ -1,0 +1,57 @@
+---
+import PlaybookLayout from '../../components/playbook/PlaybookLayout.astro';
+import { steps, reference } from '../../data/playbook-pages';
+import { Content as Overview } from '../../data/playbook/overview.md';
+---
+
+<PlaybookLayout title="Обзор">
+  <div class="hero">
+    <p class="kick">Личная шпаргалка · обновлено 08.12.2026</p>
+    <h1>От созвона до первой автоматизации</h1>
+    <p class="lead">7 шагов: что говорить, что спрашивать, что собрать и как посчитать окупаемость. Для себя — по-русски, шаблоны для клиента — по-украински, с кнопкой «Копировать».</p>
+  </div>
+  <ol class="route">
+    {steps.map((s, i) => (
+      <li>
+        <a class="step" href={`/playbook/${s.slug}/`}>
+          <span class="num">{i + 1}</span>
+          <span class="when">{s.when}</span>
+          <strong>{s.title}</strong>
+          <span class="goal">{s.goal}</span>
+          {s.templates && <span class="tags">{s.templates.map((t) => <em>{t}</em>)}</span>}
+        </a>
+      </li>
+    ))}
+  </ol>
+  <h2 class="sub">Справочник</h2>
+  <ul class="refs">
+    {reference.map((s) => (
+      <li><a href={`/playbook/${s.slug}/`}><strong>{s.title}</strong><span>{s.goal}</span></a></li>
+    ))}
+  </ul>
+  <article class="md ov"><Overview /></article>
+</PlaybookLayout>
+
+<style>
+  .hero { margin-bottom: 28px; }
+  .kick { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--ac); }
+  h1 { margin: 0; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.05; text-wrap: balance; }
+  .lead { margin: 14px 0 0; max-width: 64ch; color: var(--mu); }
+  .route { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; counter-reset: s; }
+  .step { position: relative; display: grid; gap: 6px; align-content: start; height: 100%; padding: 18px 18px 18px 64px; border: 1px solid var(--ln); border-radius: 16px; background: var(--sf); text-decoration: none; color: var(--ink); transition: border-color 0.2s; }
+  .step:hover { border-color: var(--ac); }
+  .step:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+  .num { position: absolute; left: 18px; top: 18px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ac); color: var(--on-ac); font-weight: 800; font-size: 15px; }
+  .when { font-size: 13px; font-weight: 700; color: var(--mu); }
+  .step strong { font-size: 19px; line-height: 1.2; }
+  .goal { font-size: 15px; color: var(--mu); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tags em { font-style: normal; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--acs); color: var(--act); }
+  .sub { margin: 40px 0 12px; font-size: 24px; }
+  .refs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .refs a { display: grid; gap: 4px; height: 100%; padding: 16px 18px; border: 1px solid var(--ln); border-radius: 14px; text-decoration: none; color: var(--ink); }
+  .refs a:hover { border-color: var(--ac); }
+  .refs span { font-size: 14px; color: var(--mu); }
+  .ov { margin-top: 16px; }
+  @media (max-width: 760px) { .route, .refs { grid-template-columns: minmax(0, 1fr); } }
+</style>

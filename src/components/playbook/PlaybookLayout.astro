@@ -1,0 +1,124 @@
+---
+/*
+  Shell of the hidden /playbook section (owner cheat sheet): sticky side menu on desktop, a compact menu on phones,
+  previous/next links and copy buttons on templates. noindex, not in the menu or the sitemap. The repository is
+  public, so the texts hold only public facts and numbers already shown on the site.
+*/
+import Base from '../../layouts/Base.astro';
+import ThemeSwitch from '../layout/ThemeSwitch.astro';
+import PlaybookNav from './PlaybookNav.astro';
+import { uk } from '../../i18n/uk';
+import { allPages, steps } from '../../data/playbook-pages';
+
+interface Props { current?: string; title: string }
+const { current, title } = Astro.props;
+const i = allPages.findIndex((p) => p.slug === current);
+const page = allPages[i];
+const stepNo = steps.findIndex((s) => s.slug === current) + 1;
+const prev = i > 0 ? allPages[i - 1] : current ? { slug: '', short: 'Обзор' } : undefined;
+const next = current ? allPages[i + 1] : allPages[0];
+const where = !current ? 'Обзор' : stepNo ? `Шаг ${stepNo} из ${steps.length} · ${page.short}` : `Справочник · ${page.short}`;
+const href = (slug: string) => (slug ? `/playbook/${slug}/` : '/playbook/');
+---
+
+<Base t={uk} noindex title={`${title} — плейбук`} description="Робоча шпаргалка: розмова, аудит, окупність.">
+  <header class="top">
+    <div class="bar">
+      <a class="logo" href="/playbook/">Плейбук аудита</a>
+      <a class="site mu" href="/">tsiupin.dev</a>
+      <div class="tools"><ThemeSwitch t={uk} /></div>
+    </div>
+    <details class="mnav">
+      <summary><span>{where}</span><span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="mlist"><PlaybookNav current={current} /></div>
+    </details>
+  </header>
+  <div class="shell">
+    <aside class="side"><PlaybookNav current={current} /></aside>
+    <main class="main">
+      {page && (
+        <div class="head">
+          <p class="kick">{stepNo ? `Шаг ${stepNo} из ${steps.length}` : 'Справочник'} · {page.when}</p>
+          <h1>{page.title}</h1>
+          <p class="goal"><strong>Результат:</strong> {page.goal}</p>
+        </div>
+      )}
+      <slot />
+      <nav class="pn" aria-label="Соседние страницы">
+        {prev ? <a class="pv" href={href(prev.slug)}><small>← Назад</small><span>{prev.short}</span></a> : <span />}
+        {next && <a class="nx" href={href(next.slug)}><small>Дальше →</small><span>{next.short}</span></a>}
+      </nav>
+    </main>
+  </div>
+</Base>
+
+<script>
+  // Copy buttons on templates (code blocks and quoted messages); clickable checklists.
+  for (const el of document.querySelectorAll<HTMLElement>('.md pre, .md blockquote')) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'copy';
+    b.textContent = 'Копировать';
+    b.addEventListener('click', async () => {
+      const text = (el.querySelector('code') ?? el).innerText.replace(/\nКопировать$/, '').trim();
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Скопировано'; }
+      catch { b.textContent = 'Не удалось'; }
+      setTimeout(() => { b.textContent = 'Копировать'; }, 1600);
+    });
+    el.append(b);
+  }
+  for (const c of document.querySelectorAll<HTMLInputElement>('.md input[type=checkbox]')) c.disabled = false;
+  for (const d of document.querySelectorAll<HTMLDetailsElement>('.mnav')) {
+    d.addEventListener('keydown', (e) => { if (e.key === 'Escape') d.open = false; });
+  }
+</script>
+
+<style>
+  .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ln); }
+  .bar { display: flex; align-items: center; gap: 16px; min-height: 60px; padding: 0 max(3vw, 16px); }
+  .logo { font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .site { font-size: 14px; text-decoration: none; }
+  .tools { margin-left: auto; }
+  .mnav { display: none; border-top: 1px solid var(--ln); }
+  .mnav summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 16px; font-weight: 700; cursor: pointer; list-style: none; }
+  .mnav summary::-webkit-details-marker { display: none; }
+  .mnav[open] .chev { transform: rotate(180deg); }
+  .mlist { max-height: calc(100dvh - 120px); overflow-y: auto; padding: 4px 8px 16px; }
+  .shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); max-width: 1240px; margin: 0 auto; padding: 0 max(3vw, 16px); }
+  .side { position: sticky; top: 61px; align-self: start; max-height: calc(100dvh - 61px); overflow-y: auto; padding: 24px 0; }
+  .main { padding: 32px 0 64px; max-width: 860px; }
+  .head { margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--ln); }
+  .kick { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--ac); }
+  h1 { margin: 0; font-size: clamp(30px, 4vw, 44px); line-height: 1.08; text-wrap: balance; }
+  .goal { margin: 12px 0 0; max-width: 70ch; }
+  .pn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 48px; }
+  .pn a { display: grid; gap: 2px; padding: 16px 18px; border: 1px solid var(--ln); border-radius: 14px; text-decoration: none; background: var(--sf); }
+  .pn a:hover { border-color: var(--ac); }
+  .pn small { font-size: 13px; color: var(--mu); font-weight: 600; }
+  .pn span { font-weight: 800; color: var(--act); }
+  .nx { text-align: right; }
+  @media (max-width: 900px) {
+    .mnav { display: block; }
+    .side { display: none; }
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    .main { padding-top: 24px; }
+  }
+  @media (max-width: 480px) { .pn { grid-template-columns: minmax(0, 1fr); } .nx { text-align: left; } }
+
+  /* Markdown body */
+  .main :global(.md h2) { margin: 40px 0 12px; font-size: 24px; scroll-margin-top: 90px; }
+  .main :global(.md > :first-child) { margin-top: 0; }
+  .main :global(.md p), .main :global(.md li) { max-width: 72ch; }
+  .main :global(.md table) { display: block; overflow-x: auto; border-collapse: collapse; margin: 12px 0 20px; font-size: 15px; }
+  .main :global(.md th), .main :global(.md td) { border: 1px solid var(--ln); padding: 8px 10px; text-align: left; vertical-align: top; min-width: 110px; }
+  .main :global(.md th) { background: var(--bg2); }
+  .main :global(.md pre) { position: relative; overflow-x: auto; padding: 16px; padding-top: 48px; border-radius: 12px; background: var(--bg2) !important; border: 1px solid var(--ln); font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+  .main :global(.md pre code) { color: var(--ink); }
+  .main :global(.md blockquote) { position: relative; margin: 12px 0; padding: 48px 18px 14px; border: 1px solid color-mix(in srgb, var(--ac) 35%, var(--ln)); background: var(--acs); border-radius: 12px; }
+  .main :global(.md blockquote p) { margin: 4px 0; }
+  .main :global(.copy) { position: absolute; top: 8px; right: 8px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--ln); border-radius: 8px; background: var(--sf); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .main :global(.copy:hover) { border-color: var(--ac); color: var(--ac); }
+  .main :global(.md .contains-task-list) { list-style: none; padding-left: 0; }
+  .main :global(.md .task-list-item) { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; }
+  .main :global(.md .task-list-item input) { width: 18px; height: 18px; accent-color: var(--ac); flex: none; }
+</style>
