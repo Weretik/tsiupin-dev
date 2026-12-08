@@ -13,8 +13,7 @@ companies in Ukraine. Live at **[tsiupin.dev](https://tsiupin.dev)**.
 
 - A static site on [Astro](https://astro.build) with TypeScript: no backend, no client framework, almost no
   JavaScript (only the theme button).
-- A home page and three service landing pages, one per client search: AI process automation, 1C integration and a
-  fast SEO catalog site ([feature](docs/features/service-pages.md), [ADR-0001](docs/adr/0001-service-landing-pages.md)).
+- A home page and service landing pages, one per client search: AI process automation and a fast SEO catalog site ([feature](docs/features/service-pages.md), [ADR-0001](docs/adr/0001-service-landing-pages.md)).
 - Two languages: Ukrainian at `/` (default) and English at `/en/`, with `hreflang` between them.
 - Light and dark themes. The page follows the system theme until the visitor presses the theme button; the choice is
   kept in `localStorage`.

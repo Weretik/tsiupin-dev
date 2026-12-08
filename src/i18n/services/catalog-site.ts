@@ -6,13 +6,13 @@ const uk: ServiceContent = {
   meta: {
     title: 'Швидкий сайт-каталог під SEO для виробника і опту, PageSpeed 100 — Віталій Цюпін',
     description:
-      'Роблю швидкі сайти-каталоги з технічним SEO: PageSpeed 100, у Class Kedr 85 → 417 сторінок у Google за місяць. Товари і ціни з вашої системи або 1С. Від 80 000 грн.',
+      'Роблю швидкі сайти-каталоги з технічним SEO: PageSpeed 100, у Class Kedr 85 → 417 сторінок у Google за місяць. Товари і ціни з вашої системи. Від 80 000 грн.',
   },
   name: 'Сайт-каталог під SEO',
   serviceType: 'Розробка сайту-каталогу з технічним SEO',
   audience: 'Для виробників, оптових компаній і дистриб’юторів',
   h1: 'Швидкий сайт-каталог під SEO: PageSpeed 100 і сторінки, які знаходить Google',
-  lead: 'Каталог будується з даних вашої системи або 1С, тож товари і ціни оновлюються без програміста, а технічне SEO закладене з першого дня.',
+  lead: 'Каталог будується з даних вашої системи, тож товари і ціни оновлюються без програміста, а технічне SEO закладене з першого дня.',
   problem: {
     title: 'Чому сайт не приводить клієнтів',
     items: [
@@ -25,7 +25,7 @@ const uk: ServiceContent = {
   how: {
     title: 'Як я роблю каталог',
     steps: [
-      ['Каталог з ваших даних', 'Товари, категорії, ціни й фото приходять з адмінки або 1С. Сторінки оновлюються самі.'],
+      ['Каталог з ваших даних', 'Товари, категорії, ціни й фото приходять з адмінки вашої системи. Сторінки оновлюються самі.'],
       ['Технічне SEO з першого дня', 'Окрема сторінка під кожну категорію і товар, заголовки, мікророзмітка, sitemap, правильні адреси і коди помилок.'],
       ['Швидкість', 'Сайт працює на мережі Cloudflare, близько до покупця; картинки легкі і не зсувають сторінку під час завантаження.'],
       ['Тексти для SEO в адмінці', 'Опис категорії, заголовок і опис для Google редагує ваша людина, без програміста.'],
@@ -36,8 +36,8 @@ const uk: ServiceContent = {
     items: [
       {
         company: 'Class Kedr',
-        title: 'Каталог дверної фурнітури з 1С',
-        text: 'Товари, ціни й залишки приходять з 1С, сайт оновлюється сам.',
+        title: 'Каталог дверної фурнітури',
+        text: 'Товари, ціни й залишки беруться з системи компанії, сайт оновлюється сам.',
         rows: [
           ['85 сторінок у Google', '417 за місяць'],
           ['PageSpeed нового сайту', '100'],
@@ -58,7 +58,7 @@ const uk: ServiceContent = {
     currency: 'UAH',
     note: 'Сайт-каталог або інтернет-магазин з технічним SEO. Точну суму фіксую після розмови, коли видно обсяг каталогу.',
     includes: [
-      'Каталог з вашої адмінки або 1С',
+      'Каталог з адмінки вашої системи',
       'Технічне SEO, мікророзмітка і sitemap',
       'Перевірка PageSpeed на мобільному перед запуском',
       '30 днів безкоштовного виправлення помилок після здачі етапу',
@@ -68,7 +68,7 @@ const uk: ServiceContent = {
     title: 'Питання про сайт-каталог',
     items: [
       ['Чи гарантуєте ви місця в Google?', 'Ні, місця не гарантує ніхто. Я гарантую технічну основу: швидкість, правильні сторінки і розмітку. У Class Kedr це дало 85 → 417 сторінок у Google за місяць.'],
-      ['Звідки беруться товари і ціни?', 'З вашої адмінки або з 1С. Ви змінюєте товар в одному місці, сайт оновлюється сам.'],
+      ['Звідки беруться товари і ціни?', 'З адмінки вашої системи. Ви змінюєте товар в одному місці, сайт оновлюється сам.'],
       ['Хто писатиме тексти для SEO?', 'Ваша людина в адмінці, без програміста. Можна додати ШІ, який готує чернетки описів.'],
       ['Скільки коштує хостинг?', 'Сайт Class Kedr працює на Cloudflare. Точну суму на місяць рахую під ваш каталог до старту.'],
     ],
@@ -84,13 +84,13 @@ const en: ServiceContent = {
   meta: {
     title: 'Fast SEO catalog website for manufacturers and wholesale, PageSpeed 100 — Vitaliy Tsiupin',
     description:
-      'I build fast catalog websites with technical SEO: PageSpeed 100, 85 → 417 pages in Google in a month at Class Kedr. Products and prices from your system or 1C. From $2,000.',
+      'I build fast catalog websites with technical SEO: PageSpeed 100, 85 → 417 pages in Google in a month at Class Kedr. Products and prices from your own system. From $2,000.',
   },
   name: 'SEO catalog website',
   serviceType: 'Catalog website development with technical SEO',
   audience: 'For manufacturers, wholesalers and distributors',
   h1: 'A fast SEO catalog website: PageSpeed 100 and pages Google finds',
-  lead: 'The catalog is built from your system or 1C, so products and prices update without a developer, and technical SEO is there from day one.',
+  lead: 'The catalog is built from your own system, so products and prices update without a developer, and technical SEO is there from day one.',
   problem: {
     title: 'Why the website brings no clients',
     items: [
@@ -103,7 +103,7 @@ const en: ServiceContent = {
   how: {
     title: 'How I build the catalog',
     steps: [
-      ['A catalog from your data', 'Products, categories, prices and photos come from the admin panel or 1C. Pages update by themselves.'],
+      ['A catalog from your data', 'Products, categories, prices and photos come from your system’s admin panel. Pages update by themselves.'],
       ['Technical SEO from day one', 'A page for every category and product, titles, structured data, a sitemap, clean addresses and proper error codes.'],
       ['Speed', 'The website runs on the Cloudflare network, close to the buyer; images are light and do not shift the page while it loads.'],
       ['SEO texts in the admin panel', 'Your person edits the category text and the title and description for Google, without a developer.'],
@@ -114,8 +114,8 @@ const en: ServiceContent = {
     items: [
       {
         company: 'Class Kedr',
-        title: 'A door hardware catalog from 1C',
-        text: 'Products, prices and stock come from 1C; the website updates by itself.',
+        title: 'A door hardware catalog',
+        text: 'Products, prices and stock come from the company’s system; the website updates by itself.',
         rows: [
           ['85 pages in Google', '417 in a month'],
           ['PageSpeed of the new website', '100'],
@@ -136,7 +136,7 @@ const en: ServiceContent = {
     currency: 'USD',
     note: 'A catalog website or an online store with technical SEO. I fix the exact amount after a call, once I see the catalog size.',
     includes: [
-      'A catalog from your admin panel or 1C',
+      'A catalog from your system’s admin panel',
       'Technical SEO, structured data and a sitemap',
       'A mobile PageSpeed check before launch',
       '30 days of free bug fixes after each stage',
@@ -146,7 +146,7 @@ const en: ServiceContent = {
     title: 'Questions about a catalog website',
     items: [
       ['Do you guarantee positions in Google?', 'No, nobody can. I guarantee the technical base: speed, proper pages and markup. At Class Kedr that gave 85 → 417 pages in Google in a month.'],
-      ['Where do products and prices come from?', 'From your admin panel or from 1C. You change a product in one place and the website updates by itself.'],
+      ['Where do products and prices come from?', 'From your system’s admin panel. You change a product in one place and the website updates by itself.'],
       ['Who writes the SEO texts?', 'Your person, in the admin panel, without a developer. AI can be added to prepare draft descriptions.'],
       ['How much does hosting cost?', 'The Class Kedr website runs on Cloudflare. I calculate the monthly cost for your catalog before the start.'],
     ],

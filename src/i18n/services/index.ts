@@ -1,12 +1,11 @@
 import type { ServiceContent, ServiceSlug } from './types';
 import { aiAutomation } from './ai-automation';
-import { oneCIntegration } from './one-c-integration';
 import { catalogSite } from './catalog-site';
 
 type Lang = 'uk' | 'en';
 
 /** Service pages in menu order. Adding a service: a data file and one line here. */
-const all = [aiAutomation, oneCIntegration, catalogSite];
+const all = [aiAutomation, catalogSite];
 
 export const servicesFor = (lang: Lang): ServiceContent[] => all.map((s) => s[lang]);
 

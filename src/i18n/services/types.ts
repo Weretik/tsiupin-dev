@@ -1,7 +1,7 @@
 import type { Pair } from '../types';
 
 /** Slugs of the service pages: the URL is /services/<slug>/ in both languages. */
-export type ServiceSlug = 'ai-automation' | '1c-integration' | 'catalog-site';
+export type ServiceSlug = 'ai-automation' | 'catalog-site';
 
 /** A case on a service page. `company` is the `name` of a home page case: its link and screenshots come from there. */
 export interface ServiceCase {

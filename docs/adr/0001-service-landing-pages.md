@@ -4,7 +4,7 @@
 
 ## Context
 
-tsiupin.dev was one page with all services on it. Clients search for a task («інтеграція сайту з 1С», «автоматизація
+tsiupin.dev was one page with all services on it. Clients search for a task («сайт-каталог для виробника», «автоматизація
 бізнес-процесів з ШІ»), not for a name, and Google ranks a page about one task above a section of a long page. The site
 must stay static, free on Cloudflare, bilingual and fast (PageSpeed 100).
 
@@ -19,8 +19,8 @@ JSON-LD from the page, and JSON-LD is built in `src/seo/`.
 
 | Option | Why not |
 | --- | --- |
-| Keep one page, add sections and anchors | One URL cannot rank for three different queries; anchors are not separate results. |
-| A hand-written `.astro` file per service | Three copies of the same markup drift apart; a fix would need three edits. |
+| Keep one page, add sections and anchors | One URL cannot rank for several different queries; anchors are not separate results. |
+| A hand-written `.astro` file per service | Copies of the same markup drift apart; a fix would need an edit in each. |
 | Markdown content collection | The pages are structured blocks (steps, before/after rows, prices), not prose; typed TypeScript data catches a missing field in both languages at build time, like the rest of the site's texts. |
 
 ## Consequences

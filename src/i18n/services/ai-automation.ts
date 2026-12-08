@@ -65,7 +65,7 @@ const uk: ServiceContent = {
       ['Чи не вигадуватиме ШІ дані?', 'ШІ готує чернетку, людина підтверджує. Якість перевіряємо на ваших реальних документах до запуску.'],
       ['Які документи можна автоматизувати?', 'Рахунки і накладні постачальників, замовлення з пошти чи месенджера, комерційні пропозиції, описи товарів. Почнемо з того, що забирає найбільше годин.'],
       ['Скільки коштуватиме сам ШІ щомісяця?', 'Рахую до старту, на вашій кількості документів. Там, де ШІ не окупиться, пропоную звичайну автоматизацію.'],
-      ['У нас уже є 1С або CRM. Треба все міняти?', 'Ні. Частіше нова частина підключається до того, що вже працює.'],
+      ['У нас уже є облікова програма або CRM. Треба все міняти?', 'Ні. Частіше нова частина підключається до того, що вже працює.'],
     ],
   },
   cta: {
@@ -138,7 +138,7 @@ const en: ServiceContent = {
       ['Will the AI make data up?', 'AI prepares a draft and a person confirms it. We check quality on your real documents before launch.'],
       ['Which documents can be automated?', 'Supplier invoices and delivery notes, orders from e-mail or a messenger, quotes, product descriptions. We start with what takes the most hours.'],
       ['How much will the AI itself cost per month?', 'I calculate it before the start, on your volume of documents. Where AI does not pay off, I suggest plain automation.'],
-      ['We already have 1C or a CRM. Do we have to replace it?', 'No. Usually the new part connects to what already works.'],
+      ['We already have accounting software or a CRM. Do we have to replace it?', 'No. Usually the new part connects to what already works.'],
     ],
   },
   cta: {

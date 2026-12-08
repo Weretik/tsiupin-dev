@@ -96,7 +96,6 @@ export const uk: Content = {
       },
       {
         tag: 'Системи',
-        page: '1c-integration',
         title: 'Система обліку й CRM на замовлення',
         for: 'Для бізнесу, який живе в таблицях, Excel або застарілій програмі.',
         items: [

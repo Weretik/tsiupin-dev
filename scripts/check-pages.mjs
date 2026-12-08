@@ -6,7 +6,7 @@ import { join, relative, sep } from 'node:path';
 
 const dist = new URL('../dist/', import.meta.url).pathname;
 const site = 'https://tsiupin.dev';
-const servicePaths = ['/services/ai-automation/', '/services/1c-integration/', '/services/catalog-site/'];
+const servicePaths = ['/services/ai-automation/', '/services/catalog-site/'];
 const problems = [];
 
 const htmlFiles = (dir) =>

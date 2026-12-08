@@ -95,7 +95,6 @@ export const en: Content = {
       },
       {
         tag: 'Systems',
-        page: '1c-integration',
         title: 'Custom accounting system and CRM',
         for: 'For businesses that run on spreadsheets, Excel or outdated software.',
         items: [

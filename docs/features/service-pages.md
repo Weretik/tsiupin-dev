@@ -5,14 +5,14 @@
 ## Why
 
 The home page answers a search for the owner's name. A client searches for a task instead, for example
-«інтеграція сайту з 1С». Google ranks a page that is about one task above a section of a long page, so each main
+«сайт-каталог для виробника». Google ranks a page that is about one task above a section of a long page, so each main
 service gets its own landing page built for one search intent ([ADR-0001](../adr/0001-service-landing-pages.md)).
 
 ## Requirements
 
 | ID | Requirement |
 | --- | --- |
-| R-01 | Three pages: AI business-process automation, website or CRM integration with 1C, fast SEO catalog site. |
+| R-01 | Two pages: AI business-process automation and a fast SEO catalog site. |
 | R-02 | Each page exists in Ukrainian and English with the same slug; Ukrainian is the default. |
 | R-03 | Page order: H1 for the search query, the client's problem, how it is solved, a case with real numbers, the price «від», questions, a contact button. |
 | R-04 | Only real figures: case numbers come from the home page cases (`src/i18n/*.ts`) or from the client systems' code; prices come from the owner and match `/formats`. |
@@ -26,7 +26,6 @@ service gets its own landing page built for one search intent ([ADR-0001](../adr
 | Page | Ukrainian query | English query |
 | --- | --- | --- |
 | `ai-automation` | автоматизація бізнес-процесів з ШІ, впровадження ШІ в бізнес | AI business process automation |
-| `1c-integration` | інтеграція сайту з 1С, інтеграція CRM з 1С | 1C integration for a website or CRM |
 | `catalog-site` | сайт-каталог для виробника, швидкий сайт з SEO | fast SEO catalog website |
 
 ## Structure
@@ -37,7 +36,6 @@ src/
 │   ├── types.ts               # ServiceContent and ServiceLabels shapes
 │   ├── labels.ts              # shared words of the template (breadcrumbs, buttons) in both languages
 │   ├── ai-automation.ts       # one service: uk and en texts
-│   ├── one-c-integration.ts
 │   ├── catalog-site.ts
 │   └── index.ts               # ordered list of services and lookup by language
 ├── seo/
@@ -64,7 +62,7 @@ scripts/
 - One rest route builds `/services/<slug>/` and `/en/services/<slug>/` with `getStaticPaths`, so a new service needs
   no page file and no one-file route folders.
 - `Header` and `Footer` take the address of the same page in the other language; on a service page the menu links go
-  to the home page sections (`/#services`). The footer lists the three service pages on every page.
+  to the home page sections (`/#services`). The footer lists the service pages on every page.
 
 ## Checks
 
@@ -75,7 +73,7 @@ sitemap.
 
 ## Decisions
 
-- **Latin slugs, same in both languages** (`/services/1c-integration/`): short, readable in any keyboard layout and
+- **Latin slugs, same in both languages** (`/services/catalog-site/`): short, readable in any keyboard layout and
   easy to pair with `hreflang`. The query words go to the title, H1 and text, where they matter for ranking.
 - **No new client script.** The FAQ is native `<details>`; screenshots open as plain links.
 - **Prices in hryvnias on the Ukrainian page and dollars on the English one**, as on the home page; the numbers match
