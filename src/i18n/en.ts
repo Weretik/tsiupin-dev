@@ -58,7 +58,7 @@ export const en: Content = {
         title: 'Accounting, data and control',
         tab: 1,
         items: [
-          ['Data is copied by hand between Excel, 1C and the CRM, and the numbers never match.', '1C sync: products, prices and sales are entered once, everything else updates automatically.'],
+          ['Data is copied by hand between Excel sheets, and the numbers never match.', 'One system instead of sheets: products, prices and sales are entered once, and everyone sees current figures.'],
           ['The owner cannot see how many orders there are, what is in stock and who is doing what without calling a manager.', 'One screen for the owner: orders, stock and tasks per person in real time.'],
           ['A customer waits half a day for a price because offers are calculated by hand, and every manager does it differently.', 'The system calculates offers by one set of rules: 5–10 minutes instead of half a day, the same for everyone.'],
           ['The old software is slow, and switching is scary: "everything will break".', 'We move in stages: the old software keeps running until the new part is tested on your data.'],
@@ -100,7 +100,7 @@ export const en: Content = {
         items: [
           ['Orders, customers, stock and production', 'All data in one place, nothing gets lost.'],
           ['Automatic pricing and offers', 'Offers in minutes, the same rules for every manager.'],
-          ['Integrations with 1C, the bank, Telegram', 'The new system works together with what you already have.'],
+          ['Integrations with the bank, Telegram', 'The new system works together with what you already have.'],
           ['Mobile app for managers', 'Price and order right on site.'],
         ],
       },
@@ -110,7 +110,7 @@ export const en: Content = {
         title: 'Websites and catalogs Google can find',
         for: 'For online stores, manufacturers and distributors.',
         items: [
-          ['Catalog or store with an admin panel or 1C', 'Products and prices update without a developer.'],
+          ['Catalog or store with an admin panel', 'Products and prices update without a developer.'],
           ['Technical SEO and structured data', 'Google finds pages faster and shows them correctly.'],
           ['Loading speed', 'Buyers stay, and Google ranks fast pages higher.'],
           ['Migration without losing rankings', 'Old links lead to the new pages.'],
@@ -159,7 +159,6 @@ export const en: Content = {
         text: 'A website, an admin panel and a mobile app for field managers in place of outdated desktop software.',
         rows: [
           ['Outdated desktop software', '3 directors and 5–7 managers work in it daily'],
-          ['Products, prices and sales in 1C', 'synced automatically'],
           ['85 pages in Google', '417 in a month, PageSpeed 100'],
         ],
         shots: [
@@ -229,7 +228,7 @@ export const en: Content = {
     items: [
       ['How much does it cost?', 'The first 30-minute call is free. The audit costs $120, and that amount is credited to the project. The first automation costs from $600. The implementation price is fixed per stage, with no hourly meter.'],
       ['Will AI make up data?', 'AI prepares a draft, a person confirms it. We test quality on your real documents before launch.'],
-      ['We already have 1C or a CRM. Do we have to replace it?', 'No. More often the new part connects to what already works.'],
+      ['We already have accounting software or a CRM. Do we have to replace it?', 'No. More often the new part connects to what already works.'],
       ['What if you disappear?', 'The code, access and documentation belong to you. Another developer can support the system.'],
       ['How long does it take?', 'The plan after the audit takes 5 working days. The first working automation takes 3–5 working days. A full accounting system for a workwear manufacturer reached its first working version in about 2 months.'],
       ['What do you need from us?', '2 one-hour meetings with you and the people who do the work, and sample documents: invoices, offers, spreadsheets. After that, you check each new version.'],
