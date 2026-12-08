@@ -1,0 +1,87 @@
+// SEO check of the built site: run after `npm run build`. Exits with code 1 and a list of problems when an indexable
+// page breaks the rules in docs/features/service-pages.md (Checks). No dependencies: plain Node and regular expressions
+// over the HTML that Astro writes.
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+
+const dist = new URL('../dist/', import.meta.url).pathname;
+const site = 'https://tsiupin.dev';
+const servicePaths = ['/services/ai-automation/', '/services/catalog-site/'];
+const problems = [];
+
+const htmlFiles = (dir) =>
+  readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) return htmlFiles(full);
+    return name.endsWith('.html') ? [full] : [];
+  });
+
+/** URL path of a built file: dist/en/index.html -> /en/, dist/services/x/index.html -> /services/x/. */
+const pathOf = (file) => {
+  const rel = relative(dist, file).split(sep).join('/');
+  return '/' + rel.replace(/index\.html$/, '').replace(/\.html$/, '/');
+};
+
+/** True when an internal path resolves to a built file. */
+const exists = (path) => {
+  const clean = decodeURI(path.split('#')[0].split('?')[0]);
+  if (clean === '' ) return true;
+  const target = join(dist, clean);
+  return existsSync(join(target, 'index.html')) || (existsSync(target) && statSync(target).isFile()) || existsSync(`${target.replace(/\/$/, '')}.html`);
+};
+
+const attr = (tag, name) => tag.match(new RegExp(`${name}="([^"]*)"`))?.[1];
+
+for (const file of htmlFiles(dist)) {
+  const html = readFileSync(file, 'utf8');
+  const path = pathOf(file);
+  const fail = (msg) => problems.push(`${path}: ${msg}`);
+
+  for (const tag of html.match(/<a\s[^>]*href="\/[^"]*"/g) ?? []) {
+    const href = attr(tag, 'href');
+    if (href && !href.startsWith('//') && !exists(href)) fail(`link to a missing page ${href}`);
+  }
+
+  if (/<meta name="robots" content="noindex"/.test(html)) continue;
+
+  const h1 = html.match(/<h1[\s>]/g)?.length ?? 0;
+  if (h1 !== 1) fail(`${h1} <h1> elements, expected 1`);
+  if (!/<title>[^<]{10,}<\/title>/.test(html)) fail('no title');
+  const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
+  if (description.length < 50) fail('no description or shorter than 50 characters');
+
+  const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
+  if (canonical !== site + path) fail(`canonical ${canonical} is not ${site + path}`);
+
+  for (const lang of ['uk', 'en', 'x-default']) {
+    const href = html.match(new RegExp(`<link rel="alternate" hreflang="${lang}" href="([^"]*)"`))?.[1];
+    if (!href) fail(`no hreflang ${lang}`);
+    else if (!href.startsWith(site) || !exists(href.slice(site.length))) fail(`hreflang ${lang} points to a missing page ${href}`);
+  }
+
+  const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  if (!ld) fail('no JSON-LD');
+  else {
+    try {
+      const types = JSON.parse(ld)['@graph'].map((n) => n['@type']);
+      if (path.includes('/services/')) {
+        for (const type of ['Service', 'BreadcrumbList', 'FAQPage', 'Person']) if (!types.includes(type)) fail(`JSON-LD has no ${type}`);
+      }
+    } catch (e) {
+      fail(`JSON-LD does not parse: ${e.message}`);
+    }
+  }
+}
+
+const sitemaps = readdirSync(dist).filter((n) => /^sitemap-\d+\.xml$/.test(n));
+const sitemap = sitemaps.map((n) => readFileSync(join(dist, n), 'utf8')).join('\n');
+for (const path of servicePaths.flatMap((p) => [p, `/en${p}`])) {
+  if (!sitemap.includes(`<loc>${site}${path}</loc>`)) problems.push(`sitemap: ${path} is missing`);
+}
+if (sitemap.includes('/formats')) problems.push('sitemap: the hidden /formats page is listed');
+
+if (problems.length > 0) {
+  console.error(`check-pages: ${problems.length} problem(s)\n- ${problems.join('\n- ')}`);
+  process.exit(1);
+}
+console.log('check-pages: all indexable pages pass');

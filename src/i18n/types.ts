@@ -1,3 +1,5 @@
+import type { ServiceSlug } from './services/types';
+
 export type Pair = [string, string];
 
 export interface Content {
@@ -40,7 +42,10 @@ export interface Content {
   services: {
     title: string;
     lead: string;
-    blocks: { tag: string; title: string; for: string; items: Pair[] }[];
+    /** `page` is the slug of the service landing page the block links to. */
+    blocks: { tag: string; title: string; for: string; items: Pair[]; page?: ServiceSlug }[];
+    /** Text of the link to a service page. */
+    more: string;
   };
   cases: {
     title: string;

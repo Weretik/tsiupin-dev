@@ -8,4 +8,4 @@ Checklist for `/code-review` on every pull request. It lists what to check; the 
 - Each page keeps its title, description, canonical and language alternates; images have `alt` text and sizes.
 - No secrets, tracking IDs that are not meant to be public, or e-mail addresses beyond the public contact one.
 - No oversized files or dump folders (`utils`, `helpers`, `common`).
-- `npm run build` passes; docs in `docs/` are updated when deploy or structure changes.
+- `npm run build` and `npm run check:pages` pass; docs in `docs/` are updated when deploy or structure changes.

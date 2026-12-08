@@ -1,0 +1,32 @@
+---
+import type { ServiceContent } from '../../i18n/services/types';
+
+interface Props { s: ServiceContent }
+const { s } = Astro.props;
+---
+
+<section class="band alt" id="problem">
+  <div class="w">
+    <h2>{s.problem.title}</h2>
+    <ul class="pains">{s.problem.items.map((x) => <li class="card">{x}</li>)}</ul>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="w">
+    <h2>{s.how.title}</h2>
+    <ol class="steps">
+      {s.how.steps.map(([name, text]) => <li><h3>{name}</h3><p class="mu">{text}</p></li>)}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pains { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .pains li { font-weight: 600; }
+  .steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; counter-reset: step; }
+  .steps li { counter-increment: step; position: relative; padding-left: 56px; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: -4px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--acs); color: var(--act); font-weight: 800; }
+  .steps h3 { margin-bottom: 6px; }
+  @media (max-width: 720px) { .pains, .steps { grid-template-columns: minmax(0, 1fr); } }
+</style>

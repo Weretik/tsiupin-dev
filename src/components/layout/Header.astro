@@ -3,24 +3,31 @@ import type { Content } from '../../i18n/types';
 import { telegramUrl } from '../../data/contacts';
 import ThemeSwitch from './ThemeSwitch.astro';
 
-interface Props { t: Content }
-const { t } = Astro.props;
+interface Props {
+  t: Content;
+  /** Address of this page in the other language; the other home page by default. */
+  alt?: string;
+}
+const { t, alt = t.langSwitch.href } = Astro.props;
 const home = t.lang === 'uk' ? '/' : '/en/';
+// On the home page the menu scrolls to its sections; on other pages it leads to them.
+const onHome = Astro.url.pathname === home || Astro.url.pathname === home.replace(/\/$/, '');
+const to = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
 ---
 
 <header class="top">
   <div class="w bar">
     <a class="logo" href={home}>{t.about.photoAlt}</a>
     <nav class="links" aria-label="Main">
-      <a href="#services">{t.nav.services}</a>
-      <a href="#cases">{t.nav.cases}</a>
-      <a href="#start">{t.nav.start}</a>
-      <a href="#about">{t.nav.about}</a>
-      <a href="#faq">{t.nav.faq}</a>
+      <a href={to('services')}>{t.nav.services}</a>
+      <a href={to('cases')}>{t.nav.cases}</a>
+      <a href={to('start')}>{t.nav.start}</a>
+      <a href={to('about')}>{t.nav.about}</a>
+      <a href={to('faq')}>{t.nav.faq}</a>
     </nav>
     <div class="tools">
       <ThemeSwitch t={t} />
-      <a class="lang" href={t.langSwitch.href} hreflang={t.lang === 'uk' ? 'en' : 'uk'}>{t.lang === 'uk' ? 'EN' : 'UA'}<span class="sr"> {t.langSwitch.label}</span></a>
+      <a class="lang" href={alt} hreflang={t.lang === 'uk' ? 'en' : 'uk'}>{t.lang === 'uk' ? 'EN' : 'UA'}<span class="sr"> {t.langSwitch.label}</span></a>
       <a class="btn b1 cta" href={telegramUrl} rel="noopener">{t.nav.cta}</a>
     </div>
   </div>

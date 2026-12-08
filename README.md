@@ -11,8 +11,9 @@ companies in Ukraine. Live at **[tsiupin.dev](https://tsiupin.dev)**.
 
 ## What it is
 
-- A one-page static site on [Astro](https://astro.build) with TypeScript: no backend, no client framework, almost no
+- A static site on [Astro](https://astro.build) with TypeScript: no backend, no client framework, almost no
   JavaScript (only the theme button).
+- A home page and service landing pages, one per client search: AI process automation and a fast SEO catalog site ([feature](docs/features/service-pages.md), [ADR-0001](docs/adr/0001-service-landing-pages.md)).
 - Two languages: Ukrainian at `/` (default) and English at `/en/`, with `hreflang` between them.
 - Light and dark themes. The page follows the system theme until the visitor presses the theme button; the choice is
   kept in `localStorage`.
@@ -44,6 +45,7 @@ companies in Ukraine. Live at **[tsiupin.dev](https://tsiupin.dev)**.
 npm install
 npm run dev       # http://localhost:4321
 npm run build     # static files in dist/
+npm run check:pages  # SEO check of the built pages (after build)
 npm run preview   # serve dist/ locally
 ```
 
@@ -53,7 +55,13 @@ npm run preview   # serve dist/ locally
 | --- | --- |
 | `src/i18n/uk.ts`, `src/i18n/en.ts` | All texts, one file per language, same shape (`src/i18n/types.ts`) |
 | `src/data/contacts.ts` | Phone, Telegram, e-mail, LinkedIn, GitHub |
-| `src/components/sections/` | Page sections in page order |
+| `src/components/sections/` | Home page sections in page order |
+| `src/i18n/services/` | Service pages: one data file per service with both languages, shared labels, the list |
+| `src/components/service/` | Service page template and its sections |
+| `src/pages/[...service].astro` | Builds every service page route in both languages |
+| `src/seo/` | JSON-LD graphs of the home page and service pages |
+| `scripts/check-pages.mjs` | SEO check of `dist/`: one H1, title, description, canonical, hreflang, JSON-LD, links, sitemap |
+| `docs/features/`, `docs/adr/` | Feature descriptions and architecture decisions |
 | `src/components/layout/` | Header, theme button, footer |
 | `src/styles/global.css` | Colours for both themes and shared styles |
 | `public/` | Photo, favicons and web manifest, Open Graph image, robots.txt |
@@ -64,9 +72,10 @@ To change a text, edit it in both language files.
 
 ## SEO
 
-- Titles and descriptions per language in `src/i18n/*.ts` (`meta`); H2 and H3 carry the search phrases.
-- `src/layouts/Base.astro`: canonical, hreflang `uk` / `en` / `x-default`, Open Graph (`public/og.jpg`, 1200×630),
-  JSON-LD (`Person`, `ProfessionalService` with the audit offer, `WebSite`), font preload. The 404 page is `noindex`
+- Titles and descriptions per language in `src/i18n/*.ts` (`meta`); H2 and H3 carry the search phrases. Each service
+  page has its own title, description, H1 and JSON-LD (`Service` with the minimum price, `BreadcrumbList`, `FAQPage`).
+- `src/layouts/Base.astro`: canonical (from the page's `paths`), hreflang `uk` / `en` / `x-default`, Open Graph (`public/og.jpg`, 1200×630),
+  JSON-LD from `src/seo/` (home: `Person`, `ProfessionalService` with the audit offer, `FAQPage`, `WebSite`), font preload. The 404 page is `noindex`
   without canonical or JSON-LD, and Cloudflare returns it with status 404 (`not_found_handling`).
 - `@astrojs/sitemap` writes `sitemap-index.xml` with hreflang links; `public/robots.txt` points to it.
 - `public/_headers`: long cache for hashed files in `/_astro/`.

@@ -4,7 +4,7 @@ import '../styles/global.css';
 import fontCyrillic from '@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2?url';
 import fontLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import type { Content } from '../i18n/types';
-import { contacts } from '../data/contacts';
+import { homeGraph } from '../seo/home-graph';
 
 interface Props {
   t: Content;
@@ -12,70 +12,19 @@ interface Props {
   /** Overrides for pages other than the home page. */
   title?: string;
   description?: string;
+  /** Path of this page in each language (with a trailing slash); the home page by default. */
+  paths?: { uk: string; en: string };
+  /** JSON-LD nodes of this page; the home page graph by default. */
+  graph?: object[];
 }
 
-const { t, noindex = false, title = t.meta.title, description = t.meta.description } = Astro.props;
+const { t, noindex = false, title = t.meta.title, description = t.meta.description, paths = { uk: '/', en: '/en/' } } = Astro.props;
 const site = Astro.site ?? new URL('https://tsiupin.dev');
-const path = t.lang === 'uk' ? '/' : '/en/';
-const canonical = new URL(path, site).href;
-const ukUrl = new URL('/', site).href;
-const enUrl = new URL('/en/', site).href;
+const canonical = new URL(paths[t.lang], site).href;
+const ukUrl = new URL(paths.uk, site).href;
+const enUrl = new URL(paths.en, site).href;
 const ogImage = new URL('/og.jpg', site).href;
-
-const person = {
-  '@type': 'Person',
-  '@id': `${ukUrl}#person`,
-  name: t.about.photoAlt,
-  jobTitle: t.lang === 'uk' ? 'Розробник бізнес-систем і інтегратор ШІ' : 'AI Automation & Integration Engineer',
-  image: new URL('/vitaliy.webp', site).href,
-  url: canonical,
-  email: contacts.email,
-  telephone: contacts.phone,
-  sameAs: [contacts.linkedin, contacts.github, `https://t.me/${contacts.telegram}`],
-  knowsAbout: ['.NET', 'React', 'AI integration', 'Business process automation', 'CRM', 'Technical SEO'],
-};
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    person,
-    {
-      '@type': 'ProfessionalService',
-      '@id': `${canonical}#service`,
-      name: t.meta.title,
-      description: t.meta.description,
-      url: canonical,
-      image: ogImage,
-      telephone: contacts.phone,
-      email: contacts.email,
-      areaServed: { '@type': 'Country', name: 'Ukraine' },
-      availableLanguage: ['uk', 'en'],
-      founder: { '@id': `${ukUrl}#person` },
-      makesOffer: {
-        '@type': 'Offer',
-        name: t.offer.title,
-        price: t.lang === 'uk' ? '5000' : '120',
-        priceCurrency: t.lang === 'uk' ? 'UAH' : 'USD',
-      },
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${canonical}#faq`,
-      inLanguage: t.lang,
-      mainEntity: t.faq.items.map(([q, a]) => ({
-        '@type': 'Question',
-        name: q,
-        acceptedAnswer: { '@type': 'Answer', text: a },
-      })),
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${ukUrl}#website`,
-      url: ukUrl,
-      name: 'tsiupin.dev',
-      inLanguage: ['uk', 'en'],
-    },
-  ],
-};
+const jsonLd = { '@context': 'https://schema.org', '@graph': Astro.props.graph ?? homeGraph(t) };
 ---
 
 <!doctype html>

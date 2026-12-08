@@ -1,0 +1,47 @@
+---
+import type { Content } from '../../i18n/types';
+import type { ServiceContent, ServiceLabels } from '../../i18n/services/types';
+import { servicePath } from '../../i18n/services';
+import { telegramUrl } from '../../data/contacts';
+
+interface Props { t: Content; s: ServiceContent; l: ServiceLabels; others: ServiceContent[] }
+const { t, s, l, others } = Astro.props;
+const home = t.lang === 'uk' ? '/' : '/en/';
+---
+
+<section class="band" id="price">
+  <div class="w two">
+    <div class="card box">
+      <h2>{s.price.title}</h2>
+      <p class="from">{s.price.from}</p>
+      <p class="mu">{s.price.note}</p>
+      <ul>{s.price.includes.map((x) => <li>{x}</li>)}</ul>
+    </div>
+    <div class="side">
+      <h2>{s.cta.title}</h2>
+      <p class="lead">{s.cta.lead}</p>
+      <a class="btn b1" href={telegramUrl} rel="noopener">{l.contact}</a>
+      <nav aria-label={l.others}>
+        <h3>{l.others}</h3>
+        {others.map((o) => <a href={servicePath(t.lang, o.slug)}>{o.name} →</a>)}
+        <a class="mu" href={`${home}#start`}>{l.allPrices} →</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .box { display: grid; gap: 12px; padding: clamp(20px, 3vw, 32px); border-color: color-mix(in srgb, var(--ac) 55%, var(--ln)); }
+  .box h2 { margin: 0; font-size: 22px; }
+  .from { font-size: clamp(32px, 4vw, 44px); font-weight: 800; color: var(--ac); }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  li { padding-left: 22px; position: relative; }
+  li::before { content: '✓'; position: absolute; left: 0; color: var(--ac); font-weight: 800; }
+  .side { display: grid; gap: 16px; justify-items: start; }
+  .side h2 { margin: 0; }
+  nav { display: grid; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ln); width: 100%; }
+  nav h3 { font-size: 16px; }
+  nav a { font-weight: 600; color: var(--act); }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>

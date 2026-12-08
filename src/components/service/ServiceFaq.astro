@@ -1,0 +1,23 @@
+---
+/* Questions of a service as native <details>: the answers stay in the HTML and work without JavaScript. */
+import type { ServiceContent } from '../../i18n/services/types';
+
+interface Props { s: ServiceContent }
+const { s } = Astro.props;
+---
+
+<section class="band alt" id="faq">
+  <div class="w">
+    <h2>{s.faq.title}</h2>
+    <div class="qs">
+      {s.faq.items.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .qs { margin-top: 16px; max-width: 80ch; }
+  details { border-bottom: 1px solid var(--ln); padding: 16px 0; }
+  summary { cursor: pointer; font-weight: 700; font-size: 17px; min-height: 28px; }
+  details p { color: var(--mu); margin-top: 10px; }
+</style>

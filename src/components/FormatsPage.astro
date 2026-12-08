@@ -8,6 +8,7 @@ import ThemeSwitch from './layout/ThemeSwitch.astro';
 import type { Content } from '../i18n/types';
 import type { FormatsContent } from '../i18n/formats';
 import { telegramUrl } from '../data/contacts';
+import { servicesFor, servicePath } from '../i18n/services';
 
 interface Props { t: Content; f: FormatsContent }
 const { t, f } = Astro.props;
@@ -78,6 +79,10 @@ const other = t.lang === 'uk' ? '/en/formats/' : '/formats/';
             </div>
           ))}
         </div>
+        <nav class="svc" aria-label={f.services}>
+          <h3>{f.services}</h3>
+          {servicesFor(t.lang).map((s) => <a href={servicePath(t.lang, s.slug)}>{s.name} →</a>)}
+        </nav>
       </div>
     </section>
 
@@ -132,6 +137,9 @@ const other = t.lang === 'uk' ? '/en/formats/' : '/formats/';
   .ranges dt { min-width: 0; }
   .ranges dd { flex: none; margin: 0; font-weight: 800; color: var(--ac); white-space: nowrap; }
   .list { margin-top: 12px; }
+  .svc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-top: 28px; }
+  .svc h3 { width: 100%; font-size: 18px; }
+  .svc a { color: var(--act); font-weight: 700; }
   .cta { margin-top: 24px; }
   @media (max-width: 1100px) { .fmts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 1100px) { .list3 { grid-template-columns: minmax(0, 1fr); } }

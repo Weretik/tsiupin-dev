@@ -78,9 +78,11 @@ export const en: Content = {
   services: {
     title: 'Business process automation: what I do',
     lead: 'Four areas. Pick the one you need: take one, or get a complete system end to end.',
+    more: 'More',
     blocks: [
       {
         tag: 'AI in processes',
+        page: 'ai-automation',
         title: 'AI integration for business',
         for: 'For businesses where people spend hours on documents, texts and the same questions.',
         items: [
@@ -104,6 +106,7 @@ export const en: Content = {
       },
       {
         tag: 'Websites',
+        page: 'catalog-site',
         title: 'Websites and catalogs Google can find',
         for: 'For online stores, manufacturers and distributors.',
         items: [

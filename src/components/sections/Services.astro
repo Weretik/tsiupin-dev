@@ -1,7 +1,9 @@
 ---
 import type { Content } from '../../i18n/types';
+import { serviceFor, servicePath } from '../../i18n/services';
 interface Props { t: Content }
 const { t } = Astro.props;
+const link = (slug: Parameters<typeof servicePath>[1]) => ({ href: servicePath(t.lang, slug), name: serviceFor(t.lang, slug).name });
 ---
 
 <!--
@@ -25,6 +27,7 @@ const { t } = Astro.props;
             <h3>{b.title}</h3>
             <p class="for">{b.for}</p>
             <ul>{b.items.map(([name, gain]) => <li><b>{name}</b><span>{gain}</span></li>)}</ul>
+            {b.page && <a class="more" href={link(b.page).href}>{t.services.more}: {link(b.page).name} →</a>}
           </article>
         ))}
       </div>
@@ -70,6 +73,7 @@ const { t } = Astro.props;
   li { display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid var(--ln); }
   li b { font-weight: 600; }
   li span { color: var(--mu); font-size: 15px; }
+  .more { align-self: flex-start; color: var(--act); font-weight: 700; }
 
   .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
   .bar button { min-height: 44px; padding: 0 18px; border: 1px solid var(--ln); border-radius: 999px; background: transparent; color: var(--mu); font: inherit; font-weight: 700; cursor: pointer; transition: color 0.2s, border-color 0.2s, background 0.2s; }

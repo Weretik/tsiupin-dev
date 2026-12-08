@@ -1,0 +1,52 @@
+import type { Pair } from '../types';
+
+/** Slugs of the service pages: the URL is /services/<slug>/ in both languages. */
+export type ServiceSlug = 'ai-automation' | 'catalog-site';
+
+/** A case on a service page. `company` is the `name` of a home page case: its link and screenshots come from there. */
+export interface ServiceCase {
+  company: 'Brevi' | 'Class Kedr';
+  title: string;
+  text: string;
+  /** Before → after rows written for this service; only real figures. */
+  rows: Pair[];
+}
+
+/** Texts of one service page in one language. */
+export interface ServiceContent {
+  slug: ServiceSlug;
+  meta: { title: string; description: string };
+  /** Short name for breadcrumbs, the footer and links between services. */
+  name: string;
+  /** Service type for JSON-LD. */
+  serviceType: string;
+  audience: string;
+  h1: string;
+  lead: string;
+  problem: { title: string; items: string[] };
+  how: { title: string; steps: Pair[] };
+  cases: { title: string; items: ServiceCase[] };
+  price: {
+    title: string;
+    /** Shown text, for example «від 25 000 грн». */
+    from: string;
+    /** Minimum price for JSON-LD, in `currency`. */
+    amount: number;
+    currency: 'UAH' | 'USD';
+    note: string;
+    includes: string[];
+  };
+  faq: { title: string; items: Pair[] };
+  cta: { title: string; lead: string };
+}
+
+/** Shared words of the service page template in one language. */
+export interface ServiceLabels {
+  home: string;
+  services: string;
+  contact: string;
+  demo: string;
+  visit: string;
+  others: string;
+  allPrices: string;
+}
