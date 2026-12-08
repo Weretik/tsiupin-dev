@@ -1,0 +1,36 @@
+---
+/* Short case cards on the home page: the main before/after rows of each case and a link to its full card on /cases. */
+import type { Content } from '../../../i18n/types';
+import { pagePath } from '../../../i18n/pages';
+
+interface Props { t: Content }
+const { t } = Astro.props;
+const cases = pagePath(t.lang, 'cases');
+const anchor = (name: string) => `${cases}#case-${name.toLowerCase().replace(/\s+/g, '-')}`;
+---
+
+<section class="band alt" id="cases">
+  <div class="w">
+    <h2>{t.cases.title}</h2>
+    <p class="lead">{t.cases.lead}</p>
+    <div class="grid">
+      {t.cases.items.map((c) => (
+        <a class="card item" href={anchor(c.name)}>
+          <span class="tag">{c.tag} · {c.name}</span>
+          <h3>{c.title}</h3>
+          {c.rows.slice(0, 2).map(([was, now]) => <p class="ba"><span class="mu">{was}</span> <span class="now">→ {now}</span></p>)}
+          <span class="go">{t.cases.all} →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+  .item { display: grid; gap: 10px; align-content: start; text-decoration: none; }
+  .ba { padding-top: 10px; border-top: 1px solid var(--ln); }
+  .now { color: var(--ac); font-weight: 700; }
+  .go { color: var(--act); font-weight: 700; margin-top: 4px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

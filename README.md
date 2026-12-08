@@ -12,8 +12,11 @@ companies in Ukraine. Live at **[tsiupin.dev](https://tsiupin.dev)**.
 ## What it is
 
 - A static site on [Astro](https://astro.build) with TypeScript: no backend, no client framework, almost no
-  JavaScript (only the theme button).
-- A home page and service landing pages, one per client search: AI process automation and a fast SEO catalog site ([feature](docs/features/service-pages.md), [ADR-0001](docs/adr/0001-service-landing-pages.md)).
+  JavaScript (the theme button and closing the menu).
+- A multi-page site under one main menu: four service pages, one per client search (AI process automation,
+  accounting system and CRM, SEO catalog site, process audit), plus cases, prices, about and contact pages
+  ([structure](docs/features/site-structure.md), [ADR-0001](docs/adr/0001-service-landing-pages.md),
+  [ADR-0002](docs/adr/0002-multipage-site-with-main-menu.md)).
 - Two languages: Ukrainian at `/` (default) and English at `/en/`, with `hreflang` between them.
 - Light and dark themes. The page follows the system theme until the visitor presses the theme button; the choice is
   kept in `localStorage`.
@@ -53,16 +56,18 @@ npm run preview   # serve dist/ locally
 
 | Path | What |
 | --- | --- |
-| `src/i18n/uk.ts`, `src/i18n/en.ts` | All texts, one file per language, same shape (`src/i18n/types.ts`) |
+| `src/i18n/uk.ts`, `src/i18n/en.ts` | Texts of the home and inner pages, one file per language, same shape (`src/i18n/types.ts`) |
+| `src/i18n/pages.ts` | Page keys and paths in both languages |
+| `src/i18n/services/` | Service pages: `texts/` one file per service with both languages, `model/` types, labels, list |
 | `src/data/contacts.ts` | Phone, Telegram, e-mail, LinkedIn, GitHub |
-| `src/components/sections/` | Home page sections in page order |
-| `src/i18n/services/` | Service pages: one data file per service with both languages, shared labels, the list |
+| `src/components/layout/` | Page frame, header, main menu, footer, theme button |
+| `src/components/pages/` | Templates of the home page, the inner pages and `/formats` |
+| `src/components/sections/` | `home/` sections of the home page, `blocks/` sections used on several pages |
 | `src/components/service/` | Service page template and its sections |
-| `src/pages/[...service].astro` | Builds every service page route in both languages |
-| `src/seo/` | JSON-LD graphs of the home page and service pages |
+| `src/pages/` | Routes; `[...service].astro` and `[...page].astro` build the service and inner pages in both languages |
+| `src/seo/` | JSON-LD graphs per page kind |
 | `scripts/check-pages.mjs` | SEO check of `dist/`: one H1, title, description, canonical, hreflang, JSON-LD, links, sitemap |
-| `docs/features/`, `docs/adr/` | Feature descriptions and architecture decisions |
-| `src/components/layout/` | Header, theme button, footer |
+| `docs/features/`, `docs/adr/` | Site structure and architecture decisions |
 | `src/styles/global.css` | Colours for both themes and shared styles |
 | `public/` | Photo, favicons and web manifest, Open Graph image, robots.txt |
 | `docs/images/` | README screenshot and the GitHub social preview |
@@ -72,8 +77,9 @@ To change a text, edit it in both language files.
 
 ## SEO
 
-- Titles and descriptions per language in `src/i18n/*.ts` (`meta`); H2 and H3 carry the search phrases. Each service
-  page has its own title, description, H1 and JSON-LD (`Service` with the minimum price, `BreadcrumbList`, `FAQPage`).
+- Every page has its own title, description and H1 for its search query (`meta` and `pages` in `src/i18n/*.ts`,
+  `meta` in each service file). Service pages add JSON-LD `Service` with the minimum price, `BreadcrumbList` and
+  `FAQPage`; inner pages `WebPage` / `AboutPage` / `ContactPage` with `BreadcrumbList`.
 - `src/layouts/Base.astro`: canonical (from the page's `paths`), hreflang `uk` / `en` / `x-default`, Open Graph (`public/og.jpg`, 1200×630),
   JSON-LD from `src/seo/` (home: `Person`, `ProfessionalService` with the audit offer, `FAQPage`, `WebSite`), font preload. The 404 page is `noindex`
   without canonical or JSON-LD, and Cloudflare returns it with status 404 (`not_found_handling`).

@@ -1,8 +1,8 @@
 ---
 import type { Content } from '../../i18n/types';
 import { telegramUrl } from '../../data/contacts';
-import { servicesFor, servicePath } from '../../i18n/services';
-import { labels } from '../../i18n/services/labels';
+import { pageKeys, pagePath } from '../../i18n/pages';
+import { servicesFor, servicePath } from '../../i18n/services/model/list';
 
 interface Props {
   t: Content;
@@ -10,14 +10,20 @@ interface Props {
   alt?: string;
 }
 const { t, alt = t.langSwitch.href } = Astro.props;
-const services = servicesFor(t.lang);
 const year = new Date().getFullYear();
 ---
 
 <footer>
-  <nav class="w svc" aria-label={labels[t.lang].services}>
-    {services.map((s) => <a href={servicePath(t.lang, s.slug)}>{s.name}</a>)}
-  </nav>
+  <div class="w cols">
+    <nav aria-label={t.nav.services}>
+      <h2>{t.nav.services}</h2>
+      {servicesFor(t.lang).map((s) => <a href={servicePath(t.lang, s.slug)}>{s.name}</a>)}
+    </nav>
+    <nav aria-label={t.nav.menu}>
+      <h2>{t.about.photoAlt}</h2>
+      {pageKeys.map((key) => <a href={pagePath(t.lang, key)}>{t.nav[key]}</a>)}
+    </nav>
+  </div>
   <div class="w row">
     <span>© {year} {t.about.photoAlt} · {t.footer.line}</span>
     <a href={alt}>{t.langSwitch.label}</a>
@@ -26,14 +32,17 @@ const year = new Date().getFullYear();
 <div class="mbar"><a class="btn b1" href={telegramUrl} rel="noopener">{t.hero.ctaMain}</a></div>
 
 <style>
-  footer { padding: 28px max(5vw, 16px); border-top: 1px solid var(--ln); color: var(--mu); font-size: 14px; }
-  .svc { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 16px; }
-  .svc a { color: var(--ink); font-weight: 600; text-decoration: none; }
-  .svc a:hover { color: var(--act); text-decoration: underline; }
-  .row { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+  footer { padding: 36px max(5vw, 16px) 28px; border-top: 1px solid var(--ln); color: var(--mu); font-size: 14px; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 24px 48px; margin-bottom: 28px; }
+  nav { display: grid; gap: 8px; align-content: start; }
+  h2 { font-size: 14px; color: var(--ink); margin: 0 0 4px; letter-spacing: 0; }
+  nav a { color: var(--mu); font-weight: 600; text-decoration: none; font-size: 15px; }
+  nav a:hover { color: var(--act); text-decoration: underline; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; padding-top: 20px; border-top: 1px solid var(--ln); }
   .mbar { display: none; }
   @media (max-width: 640px) {
     footer { padding-bottom: 88px; }
+    .cols { grid-template-columns: minmax(0, 1fr); }
     .mbar { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 6; }
     .mbar .btn { width: 100%; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25); }
   }

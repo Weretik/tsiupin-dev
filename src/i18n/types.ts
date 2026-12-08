@@ -1,11 +1,14 @@
-import type { ServiceSlug } from './services/types';
+import type { ServiceSlug } from './services/model/types';
 
 export type Pair = [string, string];
+
+export interface PageMeta { title: string; description: string }
 
 export interface Content {
   lang: 'uk' | 'en';
   meta: { title: string; description: string };
-  nav: { services: string; cases: string; start: string; about: string; faq: string; cta: string };
+  /** Main menu labels; `menu` names the menu and the mobile menu button. */
+  nav: { services: string; cases: string; prices: string; about: string; contact: string; cta: string; menu: string };
   theme: { toDark: string; toLight: string };
   langSwitch: { label: string; href: string };
   hero: {
@@ -33,8 +36,8 @@ export interface Content {
     title: string;
     lead: string;
     cta: string;
-    /** Problem groups; `tab` is the index of the matching services tab. */
-    groups: { title: string; tab: number; items: [string, string][] }[];
+    /** Problem groups; `page` is the service page that solves them. */
+    groups: { title: string; page: ServiceSlug; items: [string, string][] }[];
     /** Plural forms for the item count: one, few, many. */
     count: [string, string, string];
     how: string;
@@ -61,6 +64,8 @@ export interface Content {
       shots: { file: string; alt: string }[];
     }[];
     visit: string;
+    /** Link from the home page teaser to the cases page. */
+    all: string;
     /** Caption under the screenshots and the label of the viewer's close button. */
     demo: string;
     close: string;

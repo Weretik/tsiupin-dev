@@ -2,10 +2,11 @@
 /*
   Problems grouped by direction. Each group is a native <details>: all text stays in the HTML for search engines,
   it opens and closes without JavaScript, and the first group is open, and opening one closes the others (`name`). Each problem shows how it gets solved; the
-  group link opens the matching services tab.
+  group link opens the matching service page.
 */
-import type { Content } from '../../i18n/types';
-import { telegramUrl } from '../../data/contacts';
+import type { Content } from '../../../i18n/types';
+import { telegramUrl } from '../../../data/contacts';
+import { servicePath } from '../../../i18n/services/model/list';
 interface Props { t: Content }
 const { t } = Astro.props;
 
@@ -35,20 +36,13 @@ const plural = (n: number) => {
               <li><p>{problem}</p><p class="fix">{fix}</p></li>
             ))}
           </ul>
-          <a class="how" href="#services" data-tab={g.tab}>{t.pain.how} →</a>
+          <a class="how" href={servicePath(t.lang, g.page)}>{t.pain.how} →</a>
         </details>
       ))}
     </div>
   </div>
 </section>
 
-<script>
-  document.querySelectorAll<HTMLAnchorElement>('.how[data-tab]').forEach((a) => {
-    a.addEventListener('click', () => {
-      document.getElementById(`svc-tab-${a.dataset.tab}`)?.click();
-    });
-  });
-</script>
 
 <style>
   .pain { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: start; }

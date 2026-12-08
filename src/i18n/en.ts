@@ -7,7 +7,7 @@ export const en: Content = {
     description:
       'I automate manual work with systems and AI for manufacturers and trading companies: an offer, invoice and workshop task in 5–10 minutes instead of 4 hours. Free 30-minute call.',
   },
-  nav: { services: 'Services', cases: 'Cases', start: 'Prices', about: 'About', faq: 'FAQ', cta: 'Contact' },
+  nav: { services: 'Services', cases: 'Cases', prices: 'Prices', about: 'About', contact: 'Contact', cta: 'Contact me', menu: 'Menu' },
   theme: { toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
   langSwitch: { label: 'Українська', href: '/' },
   hero: {
@@ -47,7 +47,7 @@ export const en: Content = {
     groups: [
       {
         title: 'Documents and routine',
-        tab: 0,
+        page: 'ai-automation',
         items: [
           ['Managers retype invoices, delivery notes and orders from PDFs, e-mail and messengers into the system by hand.', 'AI reads the document and enters the data into the system; a manager only checks and confirms.'],
           ['A simple question takes hours to answer because contracts, price lists and procedures are scattered across folders.', 'An assistant on your documents answers in seconds and shows which file the answer came from.'],
@@ -56,7 +56,7 @@ export const en: Content = {
       },
       {
         title: 'Accounting, data and control',
-        tab: 1,
+        page: 'crm-system',
         items: [
           ['Data is copied by hand between Excel sheets, and the numbers never match.', 'One system instead of sheets: products, prices and sales are entered once, and everyone sees current figures.'],
           ['The owner cannot see how many orders there are, what is in stock and who is doing what without calling a manager.', 'One screen for the owner: orders, stock and tasks per person in real time.'],
@@ -66,7 +66,7 @@ export const en: Content = {
       },
       {
         title: 'Website and Google',
-        tab: 2,
+        page: 'catalog-site',
         items: [
           ['The website exists, but Google barely shows it, and the catalog and prices are updated by hand.', 'Technical SEO and a catalog fed from the system: one client went from 85 to 417 pages in Google in a month.'],
         ],
@@ -95,6 +95,7 @@ export const en: Content = {
       },
       {
         tag: 'Systems',
+        page: 'crm-system',
         title: 'Custom accounting system and CRM',
         for: 'For businesses that run on spreadsheets, Excel or outdated software.',
         items: [
@@ -118,6 +119,7 @@ export const en: Content = {
       },
       {
         tag: 'Analysis',
+        page: 'process-audit',
         title: 'Requirements, options and architecture',
         for: 'For businesses that want automation but do not yet know what exactly and what it costs.',
         items: [
@@ -169,6 +171,7 @@ export const en: Content = {
       },
     ],
     visit: 'Company website',
+    all: 'All case studies in detail',
     demo: 'Admin screenshots with invented demo data. Click to enlarge.',
     close: 'Close',
   },

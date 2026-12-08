@@ -1,13 +1,13 @@
 ---
 /*
-  Service landing pages in both languages: /services/<slug>/ and /en/services/<slug>/ (docs/features/service-pages.md).
+  Service landing pages in both languages: /services/<slug>/ and /en/services/<slug>/ (docs/features/site-structure.md).
   One route file builds all of them from the service list, so a new service needs no new page file.
 */
 import type { GetStaticPaths } from 'astro';
 import ServicePage from '../components/service/ServicePage.astro';
 import { uk } from '../i18n/uk';
 import { en } from '../i18n/en';
-import { servicesFor, servicePath } from '../i18n/services';
+import { servicesFor, servicePath } from '../i18n/services/model/list';
 
 export const getStaticPaths = (() =>
   [uk, en].flatMap((t) =>

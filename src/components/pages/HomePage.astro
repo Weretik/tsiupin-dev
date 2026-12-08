@@ -1,0 +1,23 @@
+---
+/* Home page: what I do and the proof in numbers, then short blocks that lead to the service, case and contact pages. */
+import type { Content } from '../../i18n/types';
+import PageShell from '../layout/PageShell.astro';
+import Hero from '../sections/home/Hero.astro';
+import Pain from '../sections/home/Pain.astro';
+import Services from '../sections/home/Services.astro';
+import CasesTeaser from '../sections/home/CasesTeaser.astro';
+import Faq from '../sections/blocks/Faq.astro';
+import Contact from '../sections/blocks/Contact.astro';
+
+interface Props { t: Content }
+const { t } = Astro.props;
+---
+
+<PageShell t={t}>
+  <Hero t={t} />
+  <Pain t={t} />
+  <Services t={t} />
+  <CasesTeaser t={t} />
+  <Faq t={t} />
+  <Contact t={t} />
+</PageShell>

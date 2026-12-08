@@ -1,6 +1,6 @@
 ---
-import type { Content } from '../../i18n/types';
-import { serviceFor, servicePath } from '../../i18n/services';
+import type { Content } from '../../../i18n/types';
+import { serviceFor, servicePath } from '../../../i18n/services/model/list';
 interface Props { t: Content }
 const { t } = Astro.props;
 const link = (slug: Parameters<typeof servicePath>[1]) => ({ href: servicePath(t.lang, slug), name: serviceFor(t.lang, slug).name });

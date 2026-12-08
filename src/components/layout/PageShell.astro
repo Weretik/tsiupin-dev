@@ -1,0 +1,26 @@
+---
+/* Frame of every public page: <head> (Base), header with the main menu, <main> with the page's sections, footer. */
+import type { Content } from '../../i18n/types';
+import { otherLangPath, homePath } from '../../i18n/pages';
+import Base from '../../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  t: Content;
+  title?: string;
+  description?: string;
+  /** Path of this page in each language; the home page by default. */
+  paths?: { uk: string; en: string };
+  graph?: object[];
+}
+const { t, title, description, graph } = Astro.props;
+const paths = Astro.props.paths ?? { uk: homePath('uk'), en: homePath('en') };
+const alt = otherLangPath(paths[t.lang]);
+---
+
+<Base t={t} title={title} description={description} paths={paths} graph={graph}>
+  <Header t={t} alt={alt} />
+  <main><slot /></main>
+  <Footer t={t} alt={alt} />
+</Base>

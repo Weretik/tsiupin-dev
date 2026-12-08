@@ -1,12 +1,23 @@
 // SEO check of the built site: run after `npm run build`. Exits with code 1 and a list of problems when an indexable
-// page breaks the rules in docs/features/service-pages.md (Checks). No dependencies: plain Node and regular expressions
+// page breaks the rules in docs/features/site-structure.md (Checks). No dependencies: plain Node and regular expressions
 // over the HTML that Astro writes.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const dist = new URL('../dist/', import.meta.url).pathname;
 const site = 'https://tsiupin.dev';
-const servicePaths = ['/services/ai-automation/', '/services/catalog-site/'];
+// Every public page that must be built and listed in the sitemap (Ukrainian paths; the English ones get /en).
+const requiredPaths = [
+  '/',
+  '/services/ai-automation/',
+  '/services/crm-system/',
+  '/services/catalog-site/',
+  '/services/process-audit/',
+  '/cases/',
+  '/prices/',
+  '/about/',
+  '/contact/',
+];
 const problems = [];
 
 const htmlFiles = (dir) =>
@@ -75,7 +86,7 @@ for (const file of htmlFiles(dist)) {
 
 const sitemaps = readdirSync(dist).filter((n) => /^sitemap-\d+\.xml$/.test(n));
 const sitemap = sitemaps.map((n) => readFileSync(join(dist, n), 'utf8')).join('\n');
-for (const path of servicePaths.flatMap((p) => [p, `/en${p}`])) {
+for (const path of requiredPaths.flatMap((p) => [p, p === '/' ? '/en/' : `/en${p}`])) {
   if (!sitemap.includes(`<loc>${site}${path}</loc>`)) problems.push(`sitemap: ${path} is missing`);
 }
 if (sitemap.includes('/formats')) problems.push('sitemap: the hidden /formats page is listed');
