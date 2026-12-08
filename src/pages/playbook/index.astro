@@ -4,11 +4,11 @@ import { steps, reference } from '../../data/playbook-pages';
 import { Content as Overview } from '../../data/playbook/overview.md';
 ---
 
-<PlaybookLayout title="Обзор">
+<PlaybookLayout title="Огляд">
   <div class="hero">
-    <p class="kick">Личная шпаргалка · обновлено 08.12.2026</p>
-    <h1>От созвона до первой автоматизации</h1>
-    <p class="lead">7 шагов: что говорить, что спрашивать, что собрать и как посчитать окупаемость. Для себя — по-русски, шаблоны для клиента — по-украински, с кнопкой «Копировать».</p>
+    <p class="kick">Особиста шпаргалка · оновлено 08.12.2026</p>
+    <h1>Від розмови до першої автоматизації</h1>
+    <p class="lead">7 кроків: що казати, що питати, що зібрати і як порахувати окупність. Шаблони для клієнта — з кнопкою «Копіювати».</p>
   </div>
   <ol class="route">
     {steps.map((s, i) => (
@@ -23,7 +23,7 @@ import { Content as Overview } from '../../data/playbook/overview.md';
       </li>
     ))}
   </ol>
-  <h2 class="sub">Справочник</h2>
+  <h2 class="sub">Довідник</h2>
   <ul class="refs">
     {reference.map((s) => (
       <li><a href={`/playbook/${s.slug}/`}><strong>{s.title}</strong><span>{s.goal}</span></a></li>

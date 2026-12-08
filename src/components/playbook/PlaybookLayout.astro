@@ -15,16 +15,16 @@ const { current, title } = Astro.props;
 const i = allPages.findIndex((p) => p.slug === current);
 const page = allPages[i];
 const stepNo = steps.findIndex((s) => s.slug === current) + 1;
-const prev = i > 0 ? allPages[i - 1] : current ? { slug: '', short: 'Обзор' } : undefined;
+const prev = i > 0 ? allPages[i - 1] : current ? { slug: '', short: 'Огляд' } : undefined;
 const next = current ? allPages[i + 1] : allPages[0];
-const where = !current ? 'Обзор' : stepNo ? `Шаг ${stepNo} из ${steps.length} · ${page.short}` : `Справочник · ${page.short}`;
+const where = !current ? 'Огляд' : stepNo ? `Крок ${stepNo} з ${steps.length} · ${page.short}` : `Довідник · ${page.short}`;
 const href = (slug: string) => (slug ? `/playbook/${slug}/` : '/playbook/');
 ---
 
 <Base t={uk} noindex title={`${title} — плейбук`} description="Робоча шпаргалка: розмова, аудит, окупність.">
   <header class="top">
     <div class="bar">
-      <a class="logo" href="/playbook/">Плейбук аудита</a>
+      <a class="logo" href="/playbook/">Плейбук аудиту</a>
       <a class="site mu" href="/">tsiupin.dev</a>
       <div class="tools"><ThemeSwitch t={uk} /></div>
     </div>
@@ -38,15 +38,15 @@ const href = (slug: string) => (slug ? `/playbook/${slug}/` : '/playbook/');
     <main class="main">
       {page && (
         <div class="head">
-          <p class="kick">{stepNo ? `Шаг ${stepNo} из ${steps.length}` : 'Справочник'} · {page.when}</p>
+          <p class="kick">{stepNo ? `Крок ${stepNo} з ${steps.length}` : 'Довідник'} · {page.when}</p>
           <h1>{page.title}</h1>
           <p class="goal"><strong>Результат:</strong> {page.goal}</p>
         </div>
       )}
       <slot />
-      <nav class="pn" aria-label="Соседние страницы">
+      <nav class="pn" aria-label="Сусідні сторінки">
         {prev ? <a class="pv" href={href(prev.slug)}><small>← Назад</small><span>{prev.short}</span></a> : <span />}
-        {next && <a class="nx" href={href(next.slug)}><small>Дальше →</small><span>{next.short}</span></a>}
+        {next && <a class="nx" href={href(next.slug)}><small>Далі →</small><span>{next.short}</span></a>}
       </nav>
     </main>
   </div>
@@ -58,12 +58,12 @@ const href = (slug: string) => (slug ? `/playbook/${slug}/` : '/playbook/');
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'copy';
-    b.textContent = 'Копировать';
+    b.textContent = 'Копіювати';
     b.addEventListener('click', async () => {
-      const text = (el.querySelector('code') ?? el).innerText.replace(/\nКопировать$/, '').trim();
-      try { await navigator.clipboard.writeText(text); b.textContent = 'Скопировано'; }
-      catch { b.textContent = 'Не удалось'; }
-      setTimeout(() => { b.textContent = 'Копировать'; }, 1600);
+      const text = (el.querySelector('code') ?? el).innerText.replace(/\nКопіювати$/, '').trim();
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Скопійовано'; }
+      catch { b.textContent = 'Не вдалося'; }
+      setTimeout(() => { b.textContent = 'Копіювати'; }, 1600);
     });
     el.append(b);
   }

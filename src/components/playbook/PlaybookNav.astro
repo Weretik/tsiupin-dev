@@ -8,8 +8,8 @@ const at = steps.findIndex((s) => s.slug === current);
 ---
 
 <nav class="pnav" aria-label="Плейбук">
-  <a class:list={['home', { on: !current }]} href="/playbook/" aria-current={!current ? 'page' : undefined}>Обзор</a>
-  <p class="grp">Шаги аудита</p>
+  <a class:list={['home', { on: !current }]} href="/playbook/" aria-current={!current ? 'page' : undefined}>Огляд</a>
+  <p class="grp">Кроки аудиту</p>
   <ol class="steps">
     {steps.map((s, i) => (
       <li>
@@ -20,7 +20,7 @@ const at = steps.findIndex((s) => s.slug === current);
       </li>
     ))}
   </ol>
-  <p class="grp">Справочник</p>
+  <p class="grp">Довідник</p>
   <ul class="ref">
     {reference.map((s) => (
       <li><a class:list={[{ on: s.slug === current }]} href={`/playbook/${s.slug}/`} aria-current={s.slug === current ? 'page' : undefined}>{s.short}</a></li>
