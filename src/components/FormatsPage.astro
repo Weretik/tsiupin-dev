@@ -129,7 +129,8 @@ const other = t.lang === 'uk' ? '/en/formats/' : '/formats/';
   .list3 h3 { margin: 0 0 4px; font-size: 18px; color: var(--act); }
   .ranges { margin: 16px 0 0; display: grid; gap: 0; }
   .ranges div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ln); }
-  .ranges dd { margin: 0; font-weight: 800; color: var(--ac); white-space: nowrap; }
+  .ranges dt { min-width: 0; }
+  .ranges dd { flex: none; margin: 0; font-weight: 800; color: var(--ac); white-space: nowrap; }
   .list { margin-top: 12px; }
   .cta { margin-top: 24px; }
   @media (max-width: 1100px) { .fmts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
