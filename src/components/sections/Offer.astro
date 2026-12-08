@@ -21,6 +21,14 @@ const { t } = Astro.props;
       <p class="payback">{t.offer.payback}</p>
       <a class="btn b1" href={telegramUrl} rel="noopener">{t.offer.cta}</a>
     </div>
+    <div class="prices">
+      <h3>{t.offer.prices.title}</h3>
+      <dl>
+        {t.offer.prices.rows.map(([name, price, note]) => (
+          <div><dt>{name}</dt><dd class="p">{price}</dd><dd class="mu small">{note}</dd></div>
+        ))}
+      </dl>
+    </div>
   </div>
 </section>
 
@@ -33,5 +41,13 @@ const { t } = Astro.props;
   .term { margin: 8px 0 4px; }
   .small { font-size: 14px; }
   .payback { margin: 14px 0 20px; font-weight: 600; max-width: 34ch; }
+  .prices { grid-column: 1 / -1; border-top: 1px solid var(--ln); padding-top: 20px; }
+  .prices h3 { margin: 0 0 12px; font-size: 18px; }
+  dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  dl div { display: grid; gap: 4px; align-content: start; }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+  .p { font-size: 22px; font-weight: 800; color: var(--ac); }
+  @media (max-width: 900px) { dl { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 900px) { .offer { grid-template-columns: minmax(0, 1fr); } }
 </style>
