@@ -44,10 +44,12 @@ export const en: Content = {
     lead: 'If so, your business already has hours it can win back.',
     cta: 'Let’s look at your case in a free 30-minute call',
     items: [
-      'Orders, prices and stock live in ten Google Sheets, and nobody is sure which one is current.',
-      'A manager spends 4 hours on a commercial offer or types invoice lines by hand.',
-      'The old software is slow, and switching is scary: "everything will break".',
-      'You have a website, but Google barely shows it.',
+      'A manager retypes supplier invoices and delivery notes from PDF into the system, line by line.',
+      'Orders arrive as text or voice messages in a messenger, and someone enters them by hand.',
+      'Answering a simple question means hours of searching through contracts, price lists and procedures.',
+      'To learn how many orders came in this week, the owner asks a manager to pull numbers from spreadsheets.',
+      'Orders, prices and stock live in ten spreadsheets, and a commercial offer takes a manager 4 hours.',
+      'The old software is slow, and Google barely shows the website.',
     ],
   },
   services: {
@@ -60,6 +62,7 @@ export const en: Content = {
         for: 'For businesses where people spend hours on documents, texts and the same questions.',
         items: [
           ['Reading invoices, waybills and PDFs', 'The manager only checks instead of typing. Running at Brevi.'],
+          ['Orders from a message or a voice note', 'AI drafts the order, the manager only confirms it.'],
           ['Product descriptions and SEO texts', 'AI writes a draft by your rules, a person only edits.'],
           ['Search across company documents', 'Ask in your own words and get an answer with a link to the policy or contract.'],
           ['Assistants and data access from ChatGPT or Claude', '"How many orders this week?" right in the chat, without opening the admin panel.'],
