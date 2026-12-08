@@ -1,22 +1,35 @@
 ---
 import type { Content } from '../../i18n/types';
 import { telegramUrl } from '../../data/contacts';
+import { servicesFor, servicePath } from '../../i18n/services';
+import { labels } from '../../i18n/services/labels';
 
-interface Props { t: Content }
-const { t } = Astro.props;
+interface Props {
+  t: Content;
+  /** Address of this page in the other language; the other home page by default. */
+  alt?: string;
+}
+const { t, alt = t.langSwitch.href } = Astro.props;
+const services = servicesFor(t.lang);
 const year = new Date().getFullYear();
 ---
 
 <footer>
+  <nav class="w svc" aria-label={labels[t.lang].services}>
+    {services.map((s) => <a href={servicePath(t.lang, s.slug)}>{s.name}</a>)}
+  </nav>
   <div class="w row">
     <span>© {year} {t.about.photoAlt} · {t.footer.line}</span>
-    <a href={t.langSwitch.href}>{t.langSwitch.label}</a>
+    <a href={alt}>{t.langSwitch.label}</a>
   </div>
 </footer>
 <div class="mbar"><a class="btn b1" href={telegramUrl} rel="noopener">{t.hero.ctaMain}</a></div>
 
 <style>
   footer { padding: 28px max(5vw, 16px); border-top: 1px solid var(--ln); color: var(--mu); font-size: 14px; }
+  .svc { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 16px; }
+  .svc a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  .svc a:hover { color: var(--act); text-decoration: underline; }
   .row { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
   .mbar { display: none; }
   @media (max-width: 640px) {
