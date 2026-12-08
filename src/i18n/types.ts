@@ -45,8 +45,20 @@ export interface Content {
   cases: {
     title: string;
     lead: string;
-    items: { tag: string; name: string; url: string; title: string; text: string; rows: Pair[] }[];
+    items: {
+      tag: string;
+      name: string;
+      url: string;
+      title: string;
+      text: string;
+      rows: Pair[];
+      /** Admin screenshots with invented demo data: file name in public/cases (without .webp) and its alt text. */
+      shots: { file: string; alt: string }[];
+    }[];
     visit: string;
+    /** Caption under the screenshots and the label of the viewer's close button. */
+    demo: string;
+    close: string;
   };
   offer: {
     tag: string;

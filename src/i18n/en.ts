@@ -141,6 +141,11 @@ export const en: Content = {
           ['Orders with the same team of 2 managers', '≈ +20 %'],
           ['Supplier invoices by hand', 'read by AI, checked by a manager'],
         ],
+        shots: [
+          { file: 'brevi-ai-invoice', alt: 'Brevi admin: a supplier invoice read by AI, with lines, VAT and the amount to pay' },
+          { file: 'brevi-quotes', alt: 'Brevi admin: the list of commercial offers with clients and owners' },
+          { file: 'brevi-quote-editor', alt: 'Brevi admin: the commercial offer editor with prices for different volumes' },
+        ],
       },
       {
         tag: 'Door hardware',
@@ -153,9 +158,16 @@ export const en: Content = {
           ['Products, prices and sales in 1C', 'synced automatically'],
           ['85 pages in Google', '417 in a month, PageSpeed 100'],
         ],
+        shots: [
+          { file: 'kedr-orders-1c', alt: 'Class Kedr admin: order history with the 1C transfer status' },
+          { file: 'kedr-order-1c', alt: 'Class Kedr admin: an order accepted by 1C, with the document number and products' },
+          { file: 'kedr-catalog', alt: 'Class Kedr admin: the product catalog with prices, stock and statuses' },
+        ],
       },
     ],
     visit: 'Company website',
+    demo: 'Admin screenshots with invented demo data. Click to enlarge.',
+    close: 'Close',
   },
   offer: {
     tag: 'Where to start',
