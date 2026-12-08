@@ -10,7 +10,7 @@ export const personNode = (t: Content, url: string) => ({
   '@type': 'Person',
   '@id': personId,
   name: t.about.photoAlt,
-  jobTitle: t.lang === 'uk' ? 'Розробник бізнес-систем і інтегратор ШІ' : 'AI Automation & Integration Engineer',
+  jobTitle: t.person.jobTitle,
   image: `${site}/vitaliy.webp`,
   url,
   email: contacts.email,

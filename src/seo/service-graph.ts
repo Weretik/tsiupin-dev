@@ -1,13 +1,13 @@
 import type { Content } from '../i18n/types';
 import type { ServiceContent, ServiceLabels } from '../i18n/services/model/types';
 import { servicePath } from '../i18n/services/model/list';
-import { pagePath } from '../i18n/pages';
+import { homePath, pagePath } from '../i18n/pages';
 import { personNode, personId, site } from './person';
 
 /** JSON-LD graph of a service page: the service with its minimum price, breadcrumbs, the FAQ and the owner. */
 export const serviceGraph = (t: Content, s: ServiceContent, l: ServiceLabels): object[] => {
   const url = site + servicePath(t.lang, s.slug);
-  const home = t.lang === 'uk' ? `${site}/` : `${site}/en/`;
+  const home = site + homePath(t.lang);
   return [
     personNode(t, home),
     {

@@ -1,7 +1,8 @@
 import type { ServiceLabels } from './types';
+import type { Lang } from '../../pages';
 
 // Shared words of the service page template. Texts of each service live in its own file.
-export const labels: Record<'uk' | 'en', ServiceLabels> = {
+export const labels: Record<Lang, ServiceLabels> = {
   uk: {
     home: 'Головна',
     services: 'Послуги',
@@ -19,5 +20,14 @@ export const labels: Record<'uk' | 'en', ServiceLabels> = {
     visit: 'Company website',
     others: 'Other services',
     allPrices: 'All prices',
+  },
+  ru: {
+    home: 'Главная',
+    services: 'Услуги',
+    contact: 'Написать в Telegram',
+    demo: 'Скриншоты админки с вымышленными демо-данными. Нажмите, чтобы открыть больше.',
+    visit: 'Сайт компании',
+    others: 'Другие услуги',
+    allPrices: 'Все цены',
   },
 };

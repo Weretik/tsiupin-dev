@@ -1,17 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import { uk } from '../i18n/uk';
-import { en } from '../i18n/en';
+import { contentFor, contents } from '../i18n/content';
+import { homePath } from '../i18n/pages';
 ---
 
-<Base t={uk} noindex>
+<Base t={contentFor.uk} noindex>
   <main class="band nf">
-    <h1>{uk.notFound.title}</h1>
-    <p lang="en" class="mu">{en.notFound.title}</p>
-    <p><a class="btn b1" href="/">{uk.notFound.back}</a> <a class="btn b2" href="/en/">{en.notFound.back}</a></p>
+    <h1>{contentFor.uk.notFound.title}</h1>
+    {contents.slice(1).map((t) => <p lang={t.lang} class="mu">{t.notFound.title}</p>)}
+    <p>{contents.map((t, i) => <a class:list={['btn', i === 0 ? 'b1' : 'b2']} href={homePath(t.lang)} lang={t.lang}>{t.notFound.back}</a>)}</p>
   </main>
 </Base>
 
 <style>
   .nf { min-height: 70vh; display: grid; place-content: center; gap: 16px; text-align: center; }
+  .nf p:last-child { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 </style>

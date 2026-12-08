@@ -1,0 +1,49 @@
+---
+/*
+  Language switcher: a native <details> list with the same page in every language (so it works without JavaScript).
+  `list` renders plain links for the footer instead of the dropdown.
+*/
+import type { Content } from '../../i18n/types';
+import { langs, locales, type LangPaths } from '../../i18n/pages';
+
+interface Props { t: Content; paths: LangPaths; list?: boolean }
+const { t, paths, list = false } = Astro.props;
+const others = langs.filter((l) => l !== t.lang);
+---
+
+{list ? (
+  <nav class="list" aria-label={t.langSwitch.label}>
+    {others.map((l) => <a href={paths[l]} hreflang={locales[l].hreflang} lang={l}>{locales[l].name}</a>)}
+  </nav>
+) : (
+  <details class="ls" data-sub>
+    <summary><span class="sr">{t.langSwitch.label}: </span>{locales[t.lang].label}</summary>
+    <ul>
+      {langs.map((l) => (
+        <li>
+          <a href={paths[l]} hreflang={locales[l].hreflang} lang={l} aria-current={l === t.lang ? 'true' : undefined}>
+            <b>{locales[l].label}</b> {locales[l].name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </details>
+)}
+
+<script>
+  import '../../scripts/menus';
+</script>
+
+<style>
+  .ls { position: relative; }
+  summary { list-style: none; display: inline-grid; place-items: center; min-width: 44px; min-height: 40px; padding: 0 8px; border: 1px solid var(--ln); border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, .ls[open] summary { border-color: var(--ac); }
+  ul { position: absolute; right: 0; top: calc(100% + 6px); z-index: 7; min-width: 170px; margin: 0; padding: 6px; list-style: none; background: var(--bg); border: 1px solid var(--ln); border-radius: 12px; box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.5); }
+  ul a { display: flex; gap: 10px; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; }
+  ul a:hover { background: var(--ln); }
+  ul a[aria-current] { color: var(--act); }
+  b { min-width: 24px; font-size: 13px; }
+  .list { display: flex; gap: 16px; }
+  .list a { color: var(--mu); text-decoration: underline; }
+</style>

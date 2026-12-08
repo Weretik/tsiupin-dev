@@ -1,15 +1,16 @@
 ---
 import type { Content } from '../../i18n/types';
 import { telegramUrl } from '../../data/contacts';
-import { pageKeys, pagePath } from '../../i18n/pages';
+import { pageKeys, pagePath, type LangPaths } from '../../i18n/pages';
 import { servicesFor, servicePath } from '../../i18n/services/model/list';
+import LangSwitch from './LangSwitch.astro';
 
 interface Props {
   t: Content;
-  /** Address of this page in the other language; the other home page by default. */
-  alt?: string;
+  /** Address of this page in every language. */
+  paths: LangPaths;
 }
-const { t, alt = t.langSwitch.href } = Astro.props;
+const { t, paths } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -26,7 +27,7 @@ const year = new Date().getFullYear();
   </div>
   <div class="w row">
     <span>© {year} {t.about.photoAlt} · {t.footer.line}</span>
-    <a href={alt}>{t.langSwitch.label}</a>
+    <LangSwitch t={t} paths={paths} list />
   </div>
 </footer>
 <div class="mbar"><a class="btn b1" href={telegramUrl} rel="noopener">{t.hero.ctaMain}</a></div>

@@ -1,4 +1,4 @@
-import type { Content } from './types';
+import type { Content } from '../types';
 
 // Hero, numbers and offer follow the owner's wording (career/site-offer-draft.md, 07.12).
 export const uk: Content = {
@@ -10,7 +10,8 @@ export const uk: Content = {
   },
   nav: { services: 'Послуги', allServices: 'Усі послуги', cases: 'Кейси', prices: 'Ціни', about: 'Про мене', contact: 'Контакти', cta: 'Написати', menu: 'Меню' },
   theme: { toDark: 'Увімкнути темну тему', toLight: 'Увімкнути світлу тему' },
-  langSwitch: { label: 'English', href: '/en/' },
+  langSwitch: { label: 'Мова сайту' },
+  person: { jobTitle: 'Розробник бізнес-систем і інтегратор ШІ' },
   hero: {
     audience: 'Для виробництв і торгових компаній',
     title: 'Те, що забирало 4\u00A0години, тепер займає 5–10\u00A0хвилин',

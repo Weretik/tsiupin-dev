@@ -1,16 +1,20 @@
 import type { ServiceSlug } from './services/model/types';
+import type { Lang } from './pages';
 
 export type Pair = [string, string];
 
 export interface PageMeta { title: string; description: string }
 
 export interface Content {
-  lang: 'uk' | 'en';
+  lang: Lang;
   meta: { title: string; description: string };
   /** Main menu labels; `menu` names the menu and the mobile menu button. */
   nav: { services: string; allServices: string; cases: string; prices: string; about: string; contact: string; cta: string; menu: string };
   theme: { toDark: string; toLight: string };
-  langSwitch: { label: string; href: string };
+  /** Name of the language switcher for screen readers. */
+  langSwitch: { label: string };
+  /** The owner's job title in JSON-LD. */
+  person: { jobTitle: string };
   hero: {
     audience: string;
     title: string;

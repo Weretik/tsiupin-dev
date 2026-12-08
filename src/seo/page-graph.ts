@@ -1,6 +1,7 @@
 import type { Content, PageMeta } from '../i18n/types';
 import { homePath } from '../i18n/pages';
 import { servicesFor, servicePath } from '../i18n/services/model/list';
+import { labels } from '../i18n/services/model/labels';
 import { personNode, site } from './person';
 
 /** JSON-LD graph of an inner page: the page, its breadcrumbs, the owner, and on the services hub the list of services. */
@@ -36,7 +37,7 @@ export const pageGraph = (t: Content, meta: PageMeta, name: string, path: string
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumbs`,
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: t.lang === 'uk' ? 'Головна' : 'Home', item: home },
+        { '@type': 'ListItem', position: 1, name: labels[t.lang].home, item: home },
         { '@type': 'ListItem', position: 2, name, item: url },
       ],
     },

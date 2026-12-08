@@ -1,0 +1,27 @@
+// Shape of the hidden /formats page texts (work formats and prices).
+
+export interface Format {
+  name: string;
+  price: string;
+  unit: string;
+  for: string;
+  includes: string[];
+  terms: string[];
+}
+
+export interface FormatsContent {
+  meta: { title: string; description: string };
+  back: string;
+  title: string;
+  lead: string;
+  updated: string;
+  formats: Format[];
+  plans: { title: string; lead: string; rows: { name: string; price: string; hours: string; reply: string; extra: string }[]; cols: [string, string, string, string]; note: string };
+  /** The full price list by direction: [service, price]. */
+  list: { title: string; lead: string; groups: { title: string; rows: [string, string][] }[] };
+  /** Heading of the links to the service landing pages. */
+  services: string;
+  payment: { title: string; items: string[] };
+  notIncluded: { title: string; items: string[] };
+  cta: string;
+}

@@ -6,7 +6,7 @@ import { join, relative, sep } from 'node:path';
 
 const dist = new URL('../dist/', import.meta.url).pathname;
 const site = 'https://tsiupin.dev';
-// Every public page that must be built and listed in the sitemap (Ukrainian paths; the English ones get /en).
+// Every public page that must be built and listed in the sitemap (Ukrainian paths; English and Russian get /en, /ru).
 const requiredPaths = [
   '/',
   '/services/',
@@ -56,6 +56,10 @@ for (const file of htmlFiles(dist)) {
 
   if (/<meta name="robots" content="noindex"/.test(html)) continue;
 
+  const lang = html.match(/<html lang="([^"]+)"/)?.[1];
+  const expected = path.startsWith('/en/') ? 'en' : path.startsWith('/ru/') ? 'ru' : 'uk';
+  if (lang !== expected) fail(`<html lang="${lang}">, expected ${expected}`);
+
   const h1 = html.match(/<h1[\s>]/g)?.length ?? 0;
   if (h1 !== 1) fail(`${h1} <h1> elements, expected 1`);
   // Lengths are heuristics for a readable search snippet, not Google limits; entities count as one character.
@@ -68,7 +72,7 @@ for (const file of htmlFiles(dist)) {
   const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
   if (canonical !== site + path) fail(`canonical ${canonical} is not ${site + path}`);
 
-  for (const lang of ['uk', 'en', 'x-default']) {
+  for (const lang of ['uk', 'en', 'ru', 'x-default']) {
     const href = html.match(new RegExp(`<link rel="alternate" hreflang="${lang}" href="([^"]*)"`))?.[1];
     if (!href) fail(`no hreflang ${lang}`);
     else if (!href.startsWith(site) || !exists(href.slice(site.length))) fail(`hreflang ${lang} points to a missing page ${href}`);
@@ -90,7 +94,7 @@ for (const file of htmlFiles(dist)) {
 
 const sitemaps = readdirSync(dist).filter((n) => /^sitemap-\d+\.xml$/.test(n));
 const sitemap = sitemaps.map((n) => readFileSync(join(dist, n), 'utf8')).join('\n');
-for (const path of requiredPaths.flatMap((p) => [p, p === '/' ? '/en/' : `/en${p}`])) {
+for (const path of requiredPaths.flatMap((p) => [p, `/en${p}`, `/ru${p}`])) {
   if (!sitemap.includes(`<loc>${site}${path}</loc>`)) problems.push(`sitemap: ${path} is missing`);
 }
 if (sitemap.includes('/formats')) problems.push('sitemap: the hidden /formats page is listed');
