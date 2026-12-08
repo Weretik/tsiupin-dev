@@ -14,8 +14,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      // /formats (sent to clients by link) and /playbook (owner cheat sheet) are hidden: noindex, kept out of the sitemap.
-      filter: (page) => !/\/(formats\/?|playbook(\/.*)?)$/.test(page),
+      // /formats (sent to clients by link) is hidden: noindex, kept out of the sitemap.
+      filter: (page) => !/\/formats\/?$/.test(page),
       i18n: { defaultLocale: 'uk', locales: { uk: 'uk', en: 'en' } },
     }),
   ],
