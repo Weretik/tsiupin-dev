@@ -44,10 +44,14 @@ export const en: Content = {
     lead: 'If so, your business already has hours it can win back.',
     cta: 'Let’s look at your case in a free 30-minute call',
     items: [
-      'Orders, prices and stock live in ten Google Sheets, and nobody is sure which one is current.',
-      'A manager spends 4 hours on a commercial offer or types invoice lines by hand.',
+      'Managers retype invoices, delivery notes and orders from PDFs, e-mail and messengers into the system by hand.',
+      'A simple question takes hours to answer because contracts, price lists and procedures are scattered across folders.',
+      'Product descriptions for the website or a marketplace are written by hand, and hundreds of items have none.',
+      'Data is copied by hand between Excel, 1C and the CRM, and the numbers never match.',
+      'The owner cannot see how many orders there are, what is in stock and who is doing what without calling a manager.',
+      'A customer waits half a day for a price because offers are calculated by hand, and every manager does it differently.',
       'The old software is slow, and switching is scary: "everything will break".',
-      'You have a website, but Google barely shows it.',
+      'The website exists, but Google barely shows it, and the catalog and prices are updated by hand.',
     ],
   },
   services: {
@@ -60,6 +64,7 @@ export const en: Content = {
         for: 'For businesses where people spend hours on documents, texts and the same questions.',
         items: [
           ['Reading invoices, waybills and PDFs', 'The manager only checks instead of typing. Running at Brevi.'],
+          ['Orders from a message or a voice note', 'AI drafts the order, the manager only confirms it.'],
           ['Product descriptions and SEO texts', 'AI writes a draft by your rules, a person only edits.'],
           ['Search across company documents', 'Ask in your own words and get an answer with a link to the policy or contract.'],
           ['Assistants and data access from ChatGPT or Claude', '"How many orders this week?" right in the chat, without opening the admin panel.'],
