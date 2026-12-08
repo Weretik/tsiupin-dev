@@ -184,9 +184,11 @@ export const en: Content = {
   about: {
     title: 'About me',
     photoAlt: 'Vitaliy Tsiupin',
+    role: 'AI Automation & Integration Engineer',
     paragraphs: [
       'I am a developer who builds systems for businesses. I enjoy putting a company’s processes into one system, setting up automation and seeing the team spend less time and earn faster.',
       'I studied marketing and worked in marketing consulting. I moved into programming because I saw that few developers try to understand a company’s business processes. So I start with a talk about your business, not with technology.',
+      'I work FDE-style (Forward Deployed Engineer): directly with the business, from requirements to a running system.',
       'I work with .NET, React and modern AI models. Systems I built are used every day at Brevi and Class Kedr.',
     ],
   },

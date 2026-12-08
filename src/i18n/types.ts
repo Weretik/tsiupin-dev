@@ -52,7 +52,7 @@ export interface Content {
     cta: string;
   };
   how: { title: string; steps: Pair[]; why: Pair[] };
-  about: { title: string; photoAlt: string; paragraphs: string[] };
+  about: { title: string; photoAlt: string; role?: string; paragraphs: string[] };
   faq: { title: string; items: Pair[] };
   contact: { title: string; lead: string; phone: string };
   footer: { line: string };
