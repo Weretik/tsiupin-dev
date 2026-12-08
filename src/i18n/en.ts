@@ -8,7 +8,7 @@ export const en: Content = {
       'I automate manual work with systems and AI for manufacturers and trading companies: an offer, invoice and workshop task in 5–10 minutes instead of 4 hours. Free 30-minute call.',
   },
   nav: { services: 'Services', cases: 'Cases', start: 'First step', about: 'About', faq: 'FAQ', cta: 'Contact' },
-  theme: { label: 'Theme', system: 'System', light: 'Light', dark: 'Dark' },
+  theme: { toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
   langSwitch: { label: 'Українська', href: '/' },
   hero: {
     audience: 'For manufacturers and trading companies',

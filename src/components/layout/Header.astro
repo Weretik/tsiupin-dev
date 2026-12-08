@@ -19,7 +19,9 @@ const home = t.lang === 'uk' ? '/' : '/en/';
       <a href="#faq">{t.nav.faq}</a>
     </nav>
     <div class="tools">
-      <a class="lang" href={t.langSwitch.href} hreflang={t.lang === 'uk' ? 'en' : 'uk'}>{t.lang === 'uk' ? 'EN' : 'UA'}<span class="sr"> {t.langSwitch.label}</span></a>
+      <a class="lang" href={t.langSwitch.href} hreflang={t.lang === 'uk' ? 'en' : 'uk'} aria-label={t.langSwitch.label}>
+        <span class:list={{ on: t.lang === 'uk' }} aria-hidden="true">UA</span><span class:list={{ on: t.lang === 'en' }} aria-hidden="true">EN</span>
+      </a>
       <ThemeSwitch t={t} />
       <a class="btn b1 cta" href={telegramUrl} rel="noopener">{t.nav.cta}</a>
     </div>
@@ -34,7 +36,9 @@ const home = t.lang === 'uk' ? '/' : '/en/';
   .links a { text-decoration: none; color: var(--mu); font-weight: 600; font-size: 15px; }
   .links a:hover { color: var(--ink); }
   .tools { display: flex; align-items: center; gap: 10px; }
-  .lang { display: inline-grid; place-items: center; min-width: 44px; min-height: 40px; border: 1px solid var(--ln); border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; }
+  .lang { display: inline-flex; align-items: center; gap: 2px; min-height: 40px; padding: 3px; border: 1px solid var(--ln); border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 13px; }
+  .lang span { display: grid; place-items: center; min-width: 34px; height: 32px; border-radius: 7px; color: var(--mu); }
+  .lang span.on { background: var(--acs); color: var(--act); }
   .lang:hover { border-color: var(--ac); }
   .cta { min-height: 40px; padding: 0 16px; font-size: 15px; }
   @media (max-width: 960px) { .links { display: none; } .tools { margin-left: auto; } }
