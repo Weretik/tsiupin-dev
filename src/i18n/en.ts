@@ -7,7 +7,7 @@ export const en: Content = {
     description:
       'I automate manual work with systems and AI for manufacturers and trading companies: an offer, invoice and workshop task in 5–10 minutes instead of 4 hours. Free 30-minute call.',
   },
-  nav: { services: 'Services', cases: 'Cases', start: 'First step', about: 'About', faq: 'FAQ', cta: 'Contact' },
+  nav: { services: 'Services', cases: 'Cases', start: 'Prices', about: 'About', faq: 'FAQ', cta: 'Contact' },
   theme: { toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
   langSwitch: { label: 'Українська', href: '/' },
   hero: {
@@ -37,36 +37,17 @@ export const en: Content = {
     { value: '−95 %', text: 'time to process an order' },
     { value: '3 documents', text: 'from one action: offer, invoice, workshop task' },
     { value: '≈ +20 %', text: 'orders with the same team after the system launch' },
-    { value: '417 pages', text: 'in Google (Dec 2026), PageSpeed 100' },
+    { value: '417 pages', text: 'of a client site in Google (Dec 2026), PageSpeed 100' },
   ],
   pain: {
     title: 'Sounds familiar?',
     lead: 'If so, your business already has hours it can win back.',
+    cta: 'Let’s look at your case in a free 30-minute call',
     items: [
       'Orders, prices and stock live in ten Google Sheets, and nobody is sure which one is current.',
       'A manager spends 4 hours on a commercial offer or types invoice lines by hand.',
       'The old software is slow, and switching is scary: "everything will break".',
       'You have a website, but Google barely shows it.',
-    ],
-  },
-  outcomes: {
-    title: 'What you get',
-    groups: [
-      {
-        title: 'AI and automation',
-        items: [
-          ['Documents without manual entry', 'AI reads supplier PDF invoices and enters the lines into the system, a person only checks.'],
-          ['One action instead of three', 'From a commercial offer the system creates the invoice and the production task. Together: 4 h → 5–10 min.'],
-          ['More orders with the same team', 'About 20 % more orders after the system launch, with the same 2 managers.'],
-        ],
-      },
-      {
-        title: 'Systems and websites',
-        items: [
-          ['An accounting and management system instead of Google Sheets', 'Orders, customers, stock and production in one place.'],
-          ['Customers find you on Google', '85 → 417 indexed pages in a month (Dec 2026), PageSpeed 100.'],
-        ],
-      },
     ],
   },
   services: {
@@ -130,9 +111,9 @@ export const en: Content = {
         title: 'From Google Sheets to its own system with AI',
         text: 'The first working version in about 2 months.',
         rows: [
-          ['Offer, invoice and workshop task: 4 hours', '5–10 minutes'],
-          ['Offer, invoice and production task separately', 'one action: the system does the rest'],
-          ['Supplier invoices by hand', 'read by AI'],
+          ['Offer, invoice and workshop task separately: 4 hours', 'one action, 5–10 minutes'],
+          ['Orders with the same team of 2 managers', '≈ +20 %'],
+          ['Supplier invoices by hand', 'read by AI, checked by a manager'],
         ],
       },
       {
@@ -140,11 +121,11 @@ export const en: Content = {
         name: 'Class Kedr',
         url: 'https://classkedr.com.ua',
         title: 'A new platform and a fast catalog',
-        text: 'Replacing outdated software, plus an app for managers on the road.',
+        text: 'A website, an admin panel and a mobile app for field managers in place of outdated desktop software.',
         rows: [
-          ['Outdated software', 'a new platform and an app'],
-          ['85 pages in Google', '417 in a month'],
-          ['PageSpeed on desktop', '100 / 97 / 100 / 100'],
+          ['Outdated desktop software', '3 directors and 5–7 managers work in it daily'],
+          ['Products, prices and sales in 1C', 'synced automatically'],
+          ['85 pages in Google', '417 in a month, PageSpeed 100'],
         ],
       },
     ],
@@ -176,6 +157,7 @@ export const en: Content = {
   },
   how: {
     title: 'How we work',
+    whyTitle: 'Why it is easier with me',
     steps: [
       ['Free call, 30 min', 'I name 2–3 processes worth automating first.'],
       ['Paid audit, 5,000 UAH', '2 one-hour meetings and a written plan in 5 working days: hours saved, cost, timeline, payback in months.'],
@@ -207,13 +189,17 @@ export const en: Content = {
       ['Will AI make up data?', 'AI prepares a draft, a person confirms it. We test quality on your real documents before launch.'],
       ['We already have 1C or a CRM. Do we have to replace it?', 'No. More often the new part connects to what already works.'],
       ['What if you disappear?', 'The code, access and documentation belong to you. Another developer can support the system.'],
+      ['How long does it take?', 'The plan after the audit takes 5 working days. The first working automation takes 3–5 working days. A full accounting system for a workwear manufacturer reached its first working version in about 2 months.'],
+      ['What do you need from us?', '2 one-hour meetings with you and the people who do the work, and sample documents: invoices, offers, spreadsheets. After that, you check each new version.'],
       ['Do you work with small businesses?', 'Yes, small and medium ones: manufacturing, wholesale, retail, services.'],
     ],
   },
   contact: {
     title: 'Tell me what takes your team’s time',
     lead: 'One sentence is enough. I will reply and suggest a time to talk.',
-    phone: 'Phone',
+    main: 'Message me on Telegram',
+    phone: 'Phone and Viber',
+    profiles: 'Profiles',
   },
   footer: { line: 'Business systems and AI automation · Ukraine' },
   notFound: { title: 'Page not found', back: 'Back to home' },

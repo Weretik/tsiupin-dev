@@ -31,4 +31,5 @@ const { t } = Astro.props;
   .now { color: var(--ac); font-weight: 700; }
   .site { display: inline-block; margin-top: 14px; color: var(--act); font-weight: 600; font-size: 15px; }
   @media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ba { grid-template-columns: minmax(0, 1fr); gap: 4px; } .ba > span[aria-hidden] { display: none; } }
 </style>

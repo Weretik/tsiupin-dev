@@ -1,12 +1,13 @@
 ---
 import type { Content } from '../../i18n/types';
+import { telegramUrl } from '../../data/contacts';
 interface Props { t: Content }
 const { t } = Astro.props;
 ---
 
 <section class="band alt">
   <div class="w pain">
-    <div><h2>{t.pain.title}</h2><p class="mu">{t.pain.lead}</p></div>
+    <div><h2>{t.pain.title}</h2><p class="mu">{t.pain.lead}</p><a class="go" href={telegramUrl} rel="noopener">{t.pain.cta} →</a></div>
     <ul>{t.pain.items.map((x) => <li>{x}</li>)}</ul>
   </div>
 </section>
@@ -14,6 +15,8 @@ const { t } = Astro.props;
 <style>
   .pain { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .go { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; color: var(--act); font-weight: 700; text-decoration: none; }
+  .go:hover { text-decoration: underline; }
   li { padding: 16px 18px; border-left: 2px solid var(--ac); background: var(--sf); border-radius: 0 10px 10px 0; }
   @media (max-width: 900px) { .pain { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -26,8 +26,7 @@ export interface Content {
     };
   };
   proof: { value: string; text: string }[];
-  pain: { title: string; lead: string; items: string[] };
-  outcomes: { title: string; groups: { title: string; items: Pair[] }[] };
+  pain: { title: string; lead: string; items: string[]; cta: string };
   services: {
     title: string;
     lead: string;
@@ -52,10 +51,10 @@ export interface Content {
     cta: string;
     prices: { title: string; rows: [string, string, string][] };
   };
-  how: { title: string; steps: Pair[]; why: Pair[] };
+  how: { title: string; steps: Pair[]; whyTitle: string; why: Pair[] };
   about: { title: string; photoAlt: string; role?: string; paragraphs: string[] };
   faq: { title: string; items: Pair[] };
-  contact: { title: string; lead: string; phone: string };
+  contact: { title: string; lead: string; main: string; phone: string; profiles: string };
   footer: { line: string };
   notFound: { title: string; back: string };
 }
