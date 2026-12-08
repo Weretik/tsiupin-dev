@@ -14,6 +14,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      // /formats is a hidden page sent to clients by link: noindex and kept out of the sitemap.
+      filter: (page) => !/\/formats\/?$/.test(page),
       i18n: { defaultLocale: 'uk', locales: { uk: 'uk', en: 'en' } },
     }),
   ],
