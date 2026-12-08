@@ -10,6 +10,8 @@ export const personNode = (t: Content, url: string) => ({
   '@type': 'Person',
   '@id': personId,
   name: t.about.photoAlt,
+  // The same person in every language, so search engines join the three spellings into one entity.
+  alternateName: ['Віталій Цюпін', 'Vitaliy Tsiupin', 'Виталий Цюпин'].filter((n) => n !== t.about.photoAlt),
   jobTitle: t.person.jobTitle,
   image: `${site}/vitaliy.webp`,
   url,

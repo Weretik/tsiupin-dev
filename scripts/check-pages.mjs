@@ -20,6 +20,8 @@ const requiredPaths = [
   '/contact/',
 ];
 const problems = [];
+/** Title and description of each indexable page, to catch two pages competing for one snippet. */
+const seen = { title: new Map(), description: new Map() };
 
 const htmlFiles = (dir) =>
   readdirSync(dir).flatMap((name) => {
@@ -68,6 +70,13 @@ for (const file of htmlFiles(dist)) {
   if (title.length < 10 || title.length > 65) fail(`title is ${title.length} characters, expected 10–65`);
   const description = text(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
   if (description.length < 70 || description.length > 165) fail(`description is ${description.length} characters, expected 70–165`);
+  for (const [kind, value] of [['title', title], ['description', description]]) {
+    if (seen[kind].has(value)) fail(`same ${kind} as ${seen[kind].get(value)}`);
+    else seen[kind].set(value, path);
+  }
+
+  const og = html.match(/<meta property="og:image" content="([^"]*)"/)?.[1];
+  if (!og || !og.startsWith(site) || !exists(og.slice(site.length))) fail(`og:image ${og} is not a built file`);
 
   const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
   if (canonical !== site + path) fail(`canonical ${canonical} is not ${site + path}`);

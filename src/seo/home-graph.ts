@@ -20,6 +20,7 @@ export const homeGraph = (t: Content): object[] => {
       telephone: contacts.phone,
       email: contacts.email,
       areaServed: { '@type': 'Country', name: 'Ukraine' },
+      address: { '@type': 'PostalAddress', addressCountry: 'UA' },
       availableLanguage: [...langs],
       founder: { '@id': personId },
       hasOfferCatalog: {

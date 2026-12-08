@@ -7,7 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "astro build && wrangler deploy",
-    "check:pages": "node scripts/check-pages.mjs"
+    "check:pages": "node scripts/check-pages.mjs",
+    "og:images": "node scripts/og-images.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",

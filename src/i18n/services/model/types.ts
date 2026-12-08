@@ -43,6 +43,8 @@ export interface ServiceContent {
 /** Shared words of the service page template in one language. */
 export interface ServiceLabels {
   home: string;
+  /** Name of the breadcrumb trail for screen readers. */
+  crumbs: string;
   services: string;
   contact: string;
   demo: string;
