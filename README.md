@@ -39,3 +39,7 @@ To change a text, edit it in both language files.
 - `@astrojs/sitemap` writes `sitemap-index.xml` with hreflang links; `public/robots.txt` points to it.
 - `public/_headers`: long cache for hashed files in `/_astro/`.
 - After launch: add the site to Google Search Console and submit `https://tsiupin.dev/sitemap-index.xml`.
+
+## License
+
+The code is under the [MIT License](LICENSE). The texts, photos and case figures are not covered by it: all rights reserved.
