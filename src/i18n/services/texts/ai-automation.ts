@@ -4,9 +4,9 @@ import type { ServiceContent } from '../model/types';
 const uk: ServiceContent = {
   slug: 'ai-automation',
   meta: {
-    title: 'Автоматизація бізнес-процесів з ШІ: рахунки, КП, документи — Віталій Цюпін',
+    title: 'Автоматизація бізнес-процесів з ШІ: рахунки, КП, документи',
     description:
-      'Автоматизую рахунки, комерційні пропозиції і документи з ШІ: у виробника спецодягу КП, рахунок і завдання в цех тепер 5–10 хвилин замість 4 годин. Від 25 000 грн.',
+      'ШІ читає рахунки і готує КП, менеджер лише перевіряє. У виробника спецодягу КП, рахунок і завдання в цех за 5–10 хвилин замість 4 годин. Від 25 000 грн.',
   },
   name: 'Автоматизація з ШІ',
   serviceType: 'Автоматизація бізнес-процесів з ШІ',
@@ -23,7 +23,7 @@ const uk: ServiceContent = {
     ],
   },
   how: {
-    title: 'Як я це автоматизую',
+    title: 'Як я автоматизую процеси з ШІ',
     steps: [
       ['Розбираю процес з людьми, які його роблять', 'Рахую, скільки годин на тиждень він забирає, і де ШІ окупиться, а де вистачить звичайної автоматизації.'],
       ['ШІ читає документи', 'Рахунок чи накладна з PDF стають рядками в системі. Менеджер бачить чернетку і підтверджує її.'],
@@ -47,7 +47,7 @@ const uk: ServiceContent = {
     ],
   },
   price: {
-    title: 'Вартість',
+    title: 'Скільки коштує автоматизація з ШІ',
     from: 'від 25 000 грн',
     amount: 25000,
     currency: 'UAH',
@@ -77,9 +77,9 @@ const uk: ServiceContent = {
 const en: ServiceContent = {
   slug: 'ai-automation',
   meta: {
-    title: 'AI business process automation: invoices, quotes, documents — Vitaliy Tsiupin',
+    title: 'AI business process automation: invoices, quotes',
     description:
-      'I automate invoices, quotes and documents with AI: at a workwear manufacturer the quote, invoice and workshop task now take 5–10 minutes instead of 4 hours. From $600.',
+      'AI reads invoices and drafts quotes, a manager checks. At a workwear manufacturer the quote, invoice and workshop task take 5–10 minutes, not 4 hours. From $600.',
   },
   name: 'AI automation',
   serviceType: 'AI business process automation',
@@ -96,7 +96,7 @@ const en: ServiceContent = {
     ],
   },
   how: {
-    title: 'How I automate it',
+    title: 'How I automate processes with AI',
     steps: [
       ['I go through the process with the people who do it', 'I count how many hours a week it takes, and where AI pays off and where plain automation is enough.'],
       ['AI reads the documents', 'An invoice or delivery note in PDF becomes lines in the system. A manager sees the draft and confirms it.'],
@@ -120,7 +120,7 @@ const en: ServiceContent = {
     ],
   },
   price: {
-    title: 'Price',
+    title: 'How much AI automation costs',
     from: 'from $600',
     amount: 600,
     currency: 'USD',

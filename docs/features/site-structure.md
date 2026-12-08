@@ -19,6 +19,7 @@ own page, and one main menu connects them ([ADR-0001](../adr/0001-service-landin
 | Accounting system and CRM | `/services/crm-system/` | система обліку і CRM на замовлення | Brevi in 2 months; Class Kedr platform |
 | SEO catalog site | `/services/catalog-site/` | сайт-каталог для виробника, швидкий сайт з SEO | Kedr 85 → 417 pages, PageSpeed 100; Brevi 81 / 83 → 100 |
 | Process audit | `/services/process-audit/` | аудит бізнес-процесів | 5 000 грн, plan in 5 working days |
+| Services hub | `/services/` | послуги з автоматизації бізнесу | The four services with a short summary and price «від» each |
 | Cases | `/cases/` | кейси автоматизації бізнесу | Both cases with every row and screenshot |
 | Prices | `/prices/` | ціни на автоматизацію | Price «від» of each service, the audit offer, the price table |
 | About | `/about/` | розробник бізнес-систем | About me, how we work, why it is simpler |
@@ -39,6 +40,9 @@ own page, and one main menu connects them ([ADR-0001](../adr/0001-service-landin
 | R-07 | Each indexable page has its own title, description, canonical, `hreflang` `uk` / `en` / `x-default`, one H1 and JSON-LD: service pages `Service` with the minimum price, `BreadcrumbList`, `FAQPage`; inner pages `WebPage` / `AboutPage` / `ContactPage` with `BreadcrumbList`; every page `Person`. |
 | R-08 | All public pages are in the sitemap with `hreflang`. |
 | R-09 | The footer on every page lists the service pages and the inner pages. |
+| R-10 | Search title 10–65 characters and description 70–165 characters on every indexable page; the title leads with the query words, the name goes last. |
+| R-11 | Every service has crawlable links from the menu, the footer, the services hub, the prices page and the cases it uses («Послуги в цьому кейсі»); its breadcrumb goes Home → Services hub → service. |
+| R-12 | The home page JSON-LD lists the four services in `hasOfferCatalog`; the hub has an `ItemList` of them; sitemap entries carry `lastmod` (the build date, since every deploy follows a content merge). |
 
 ## Structure
 
@@ -54,7 +58,7 @@ src/
 ├── seo/                       # person.ts, home-graph.ts, service-graph.ts, page-graph.ts: JSON-LD per page kind
 ├── components/
 │   ├── layout/                # PageShell (head, header, main, footer), Header, NavMenu, Footer, ThemeSwitch
-│   ├── pages/                 # HomePage, InnerPage (cases, prices, about, contact), FormatsPage
+│   ├── pages/                 # HomePage, InnerPage (services hub, cases, prices, about, contact), FormatsPage
 │   ├── sections/home/         # Hero, Pain, Services, CasesTeaser: home page only
 │   ├── sections/blocks/       # Cases, Offer, How, About, Faq, Contact: used on several pages
 │   └── service/               # ServicePage template and its sections
@@ -79,7 +83,8 @@ scripts/check-pages.mjs        # SEO check of the built site (see Checks)
 
 `npm run check:pages` runs after `npm run build` (locally and in CI) and fails when an indexable page has no or
 several H1, no title or description, a canonical that is not its own address, a missing `hreflang` pair, broken
-JSON-LD, or an internal link to a file that does not exist, or when a required page is missing from the sitemap.
+JSON-LD, a title or description outside the length range (R-10), or an internal link to a file that does not exist,
+or when a required page (the services hub included) is missing from the sitemap.
 
 ## Decisions
 
@@ -92,3 +97,8 @@ JSON-LD, or an internal link to a file that does not exist, or when a required p
   own files (`page-meta.ts`, `services/texts/`) so the dictionaries do not grow.
 - **The home page stays a summary**: it keeps the proof numbers and leads to the detailed pages instead of repeating
   them; the full cases, prices and about text live on their own pages.
+- **A services hub at `/services/`** instead of a dropdown-only list: the breadcrumb of a service page needs a real
+  parent page, and a hub page can rank for the general query «послуги з автоматизації бізнесу». It is the first item
+  of the «Послуги» dropdown.
+- **One shared Open Graph image** for every page: the title and description already differ per page; a per-page image
+  can come later.

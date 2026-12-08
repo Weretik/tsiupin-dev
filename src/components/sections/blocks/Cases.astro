@@ -5,6 +5,7 @@
   native <dialog>; without JavaScript the link opens the image itself.
 */
 import type { Content } from '../../../i18n/types';
+import { servicesFor, servicePath } from '../../../i18n/services/model/list';
 interface Props {
   t: Content;
   /** True on the section's own page, where its title is the page's H1. */
@@ -12,6 +13,8 @@ interface Props {
 }
 const { t, h1 = false } = Astro.props;
 const Title = h1 ? 'h1' : 'h2';
+/** Service pages whose case is this company: links from a case to the services it shows. */
+const related = (name: string) => servicesFor(t.lang).filter((s) => s.cases.items.some((c) => c.company === name));
 ---
 
 <section class="band alt" id="cases">
@@ -33,6 +36,7 @@ const Title = h1 ? 'h1' : 'h2';
           </div>
           <p class="demo mu">{t.cases.demo}</p>
           {c.rows.map(([was, now]) => <div class="ba"><span class="was">{was}</span><span class="mu" aria-hidden="true">→</span><span class="now">{now}</span></div>)}
+          <p class="rel">{t.cases.services}: {related(c.name).map((s, i) => <>{i > 0 && ' · '}<a href={servicePath(t.lang, s.slug)}>{s.name}</a></>)}</p>
           <a class="site" href={c.url} rel="noopener">{t.cases.visit}: {c.url.replace('https://', '')}</a>
         </article>
       ))}
@@ -81,6 +85,8 @@ const Title = h1 ? 'h1' : 'h2';
   .x:hover { border-color: var(--ac); }
   @media (prefers-reduced-motion: no-preference) { .viewer[open] { animation: zoom 0.25s ease; } }
   @keyframes zoom { from { opacity: 0; transform: scale(0.97); } }
+  .rel { margin-top: 14px; font-size: 15px; color: var(--mu); }
+  .rel a { color: var(--act); font-weight: 600; }
   .site { display: inline-block; margin-top: 14px; color: var(--act); font-weight: 600; font-size: 15px; }
   @media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) { .ba { grid-template-columns: minmax(0, 1fr); gap: 4px; } .ba > span[aria-hidden] { display: none; } }

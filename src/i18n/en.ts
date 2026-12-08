@@ -3,11 +3,11 @@ import type { Content } from './types';
 export const en: Content = {
   lang: 'en',
   meta: {
-    title: 'Business process automation and AI integration — Vitaliy Tsiupin',
+    title: 'Business systems and AI automation — Vitaliy Tsiupin',
     description:
-      'I automate manual work with systems and AI for manufacturers and trading companies: an offer, invoice and workshop task in 5–10 minutes instead of 4 hours. Free 30-minute call.',
+      'I automate manual work with systems and AI for manufacturers and traders: a quote, invoice and workshop task in 5–10 minutes, not 4 hours. Free first call.',
   },
-  nav: { services: 'Services', cases: 'Cases', prices: 'Prices', about: 'About', contact: 'Contact', cta: 'Contact me', menu: 'Menu' },
+  nav: { services: 'Services', allServices: 'All services', cases: 'Cases', prices: 'Prices', about: 'About', contact: 'Contact', cta: 'Contact me', menu: 'Menu' },
   theme: { toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
   langSwitch: { label: 'Українська', href: '/' },
   hero: {
@@ -172,6 +172,7 @@ export const en: Content = {
     ],
     visit: 'Company website',
     all: 'All case studies in detail',
+    services: 'Services in this case',
     demo: 'Admin screenshots with invented demo data. Click to enlarge.',
     close: 'Close',
   },

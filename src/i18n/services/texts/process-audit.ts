@@ -4,9 +4,9 @@ import type { ServiceContent } from '../model/types';
 const uk: ServiceContent = {
   slug: 'process-audit',
   meta: {
-    title: 'Аудит бізнес-процесів: де ШІ і автоматизація заощадять час — Віталій Цюпін',
+    title: 'Аудит бізнес-процесів перед автоматизацією і ШІ',
     description:
-      'Аудит процесів за 5 000 грн: 2 зустрічі по годині і письмовий план за 5 робочих днів з годинами економії, вартістю, строком і окупністю. Сума зараховується в проєкт.',
+      'Аудит процесів за 5 000 грн: 2 зустрічі і письмовий план за 5 робочих днів з годинами економії, вартістю, строком і окупністю. Сума зараховується в проєкт.',
   },
   name: 'Аудит процесів',
   serviceType: 'Аудит бізнес-процесів для автоматизації',
@@ -23,7 +23,7 @@ const uk: ServiceContent = {
     ],
   },
   how: {
-    title: 'Як проходить аудит',
+    title: 'Як проходить аудит бізнес-процесів',
     steps: [
       ['Безкоштовна розмова, 30 хв', 'Називаю 2–3 процеси, які варто автоматизувати першими.'],
       ['2 зустрічі по годині', 'З вами і людьми, які роблять роботу. Розбираємо процеси на ваших документах.'],
@@ -46,7 +46,7 @@ const uk: ServiceContent = {
     ],
   },
   price: {
-    title: 'Вартість',
+    title: 'Скільки коштує аудит процесів',
     from: '5 000 грн',
     amount: 5000,
     currency: 'UAH',
@@ -76,9 +76,9 @@ const uk: ServiceContent = {
 const en: ServiceContent = {
   slug: 'process-audit',
   meta: {
-    title: 'Business process audit: where AI and automation save time — Vitaliy Tsiupin',
+    title: 'Business process audit before automation and AI',
     description:
-      'A $120 process audit: 2 one-hour meetings and a written plan in 5 working days with hours saved, cost, timeline and payback. The fee is credited to the project.',
+      'A $120 process audit: 2 meetings and a written plan in 5 working days with hours saved, cost, timeline and payback. The fee is credited to the project.',
   },
   name: 'Process audit',
   serviceType: 'Business process audit for automation',
@@ -95,7 +95,7 @@ const en: ServiceContent = {
     ],
   },
   how: {
-    title: 'How the audit goes',
+    title: 'How the process audit goes',
     steps: [
       ['Free 30-minute call', 'I name 2–3 processes worth automating first.'],
       ['2 one-hour meetings', 'With you and the people who do the work. We go through the processes on your documents.'],
@@ -118,7 +118,7 @@ const en: ServiceContent = {
     ],
   },
   price: {
-    title: 'Price',
+    title: 'How much the process audit costs',
     from: '$120',
     amount: 120,
     currency: 'USD',

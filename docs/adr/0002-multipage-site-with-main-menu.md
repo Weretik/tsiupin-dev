@@ -25,7 +25,7 @@ pages, and the current page is marked. On narrow screens the menu opens from a m
 
 ## Consequences
 
-- More indexable pages (20 with both languages), each with its own title, description and JSON-LD.
+- More indexable pages (22 with both languages, the `/services/` hub added later), each with its own title, description and JSON-LD.
 - `src/components/sections/` splits into `home/` and `blocks/`, `src/components/pages/` holds the page templates, and
   `src/i18n/pages.ts` owns every path, so links never spell paths by hand.
 - `check:pages` lists every required page, so a page dropped from the build or the sitemap fails CI.

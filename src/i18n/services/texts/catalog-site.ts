@@ -4,9 +4,9 @@ import type { ServiceContent } from '../model/types';
 const uk: ServiceContent = {
   slug: 'catalog-site',
   meta: {
-    title: 'Швидкий сайт-каталог під SEO для виробника і опту, PageSpeed 100 — Віталій Цюпін',
+    title: 'Сайт-каталог для виробника з SEO і PageSpeed 100',
     description:
-      'Роблю швидкі сайти-каталоги з технічним SEO: PageSpeed 100, у Class Kedr 85 → 417 сторінок у Google за місяць. Товари і ціни з вашої системи. Від 80 000 грн.',
+      'Швидкий сайт-каталог з технічним SEO для виробника і опту: PageSpeed 100, у Class Kedr 85 → 417 сторінок у Google за місяць. Товари з вашої системи. Від 80 000 грн.',
   },
   name: 'Сайт-каталог під SEO',
   serviceType: 'Розробка сайту-каталогу з технічним SEO',
@@ -23,7 +23,7 @@ const uk: ServiceContent = {
     ],
   },
   how: {
-    title: 'Як я роблю каталог',
+    title: 'Як я роблю сайт-каталог під SEO',
     steps: [
       ['Каталог з ваших даних', 'Товари, категорії, ціни й фото приходять з адмінки вашої системи. Сторінки оновлюються самі.'],
       ['Технічне SEO з першого дня', 'Окрема сторінка під кожну категорію і товар, заголовки, мікророзмітка, sitemap, правильні адреси і коди помилок.'],
@@ -52,7 +52,7 @@ const uk: ServiceContent = {
     ],
   },
   price: {
-    title: 'Вартість',
+    title: 'Скільки коштує сайт-каталог',
     from: 'від 80 000 грн',
     amount: 80000,
     currency: 'UAH',
@@ -82,9 +82,9 @@ const uk: ServiceContent = {
 const en: ServiceContent = {
   slug: 'catalog-site',
   meta: {
-    title: 'Fast SEO catalog website for manufacturers and wholesale, PageSpeed 100 — Vitaliy Tsiupin',
+    title: 'Fast SEO catalog website for manufacturers, PageSpeed 100',
     description:
-      'I build fast catalog websites with technical SEO: PageSpeed 100, 85 → 417 pages in Google in a month at Class Kedr. Products and prices from your own system. From $2,000.',
+      'A fast catalog website with technical SEO for manufacturers and wholesale: PageSpeed 100, 85 → 417 pages in Google in a month at Class Kedr. From $2,000.',
   },
   name: 'SEO catalog website',
   serviceType: 'Catalog website development with technical SEO',
@@ -101,7 +101,7 @@ const en: ServiceContent = {
     ],
   },
   how: {
-    title: 'How I build the catalog',
+    title: 'How I build an SEO catalog website',
     steps: [
       ['A catalog from your data', 'Products, categories, prices and photos come from your system’s admin panel. Pages update by themselves.'],
       ['Technical SEO from day one', 'A page for every category and product, titles, structured data, a sitemap, clean addresses and proper error codes.'],
@@ -130,7 +130,7 @@ const en: ServiceContent = {
     ],
   },
   price: {
-    title: 'Price',
+    title: 'How much a catalog website costs',
     from: 'from $2,000',
     amount: 2000,
     currency: 'USD',

@@ -11,7 +11,8 @@ import { servicesFor, servicePath } from '../../i18n/services/model/list';
 interface Props { t: Content; variant: 'bar' | 'panel' }
 const { t, variant } = Astro.props;
 const here = Astro.url.pathname.replace(/\/?$/, '/');
-const services = servicesFor(t.lang).map((s) => ({ href: servicePath(t.lang, s.slug), name: s.name }));
+const hub = { href: pagePath(t.lang, 'services'), name: t.nav.allServices };
+const services = [hub, ...servicesFor(t.lang).map((s) => ({ href: servicePath(t.lang, s.slug), name: s.name }))];
 const pages = pageKeys.map((key) => ({ href: pagePath(t.lang, key), name: t.nav[key] }));
 const inServices = services.some((s) => s.href === here);
 const current = (href: string) => (href === here ? 'page' : undefined);

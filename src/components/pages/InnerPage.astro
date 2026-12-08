@@ -1,10 +1,11 @@
 ---
 /*
-  The four inner pages of the main menu (/cases, /prices, /about, /contact) in one template: each key picks its
-  sections; the page's own block carries the H1.
+  The inner pages in one template: the services hub (/services) and the menu pages (/cases, /prices, /about,
+  /contact). Each key picks its sections; the page's own block carries the H1. The services hub and the prices page
+  open with an intro (H1, lead) and the list of services with their prices.
 */
 import type { Content } from '../../i18n/types';
-import { pagePath, type PageKey } from '../../i18n/pages';
+import { pagePath, type InnerKey } from '../../i18n/pages';
 import { pageMeta } from '../../i18n/page-meta';
 import { servicesFor, servicePath } from '../../i18n/services/model/list';
 import { pageGraph } from '../../seo/page-graph';
@@ -15,33 +16,36 @@ import How from '../sections/blocks/How.astro';
 import About from '../sections/blocks/About.astro';
 import Contact from '../sections/blocks/Contact.astro';
 
-interface Props { t: Content; page: PageKey }
+interface Props { t: Content; page: InnerKey }
 const { t, page } = Astro.props;
 const meta = pageMeta[t.lang][page];
 const paths = { uk: pagePath('uk', page), en: pagePath('en', page) };
+const intro = page === 'services' || page === 'prices' ? pageMeta[t.lang][page] : undefined;
+const detailed = page === 'services';
 ---
 
 <PageShell t={t} title={meta.title} description={meta.description} paths={paths} graph={pageGraph(t, meta, t.nav[page], paths[t.lang])}>
-  {page === 'cases' && <Cases t={t} h1 />}
-  {page === 'prices' && (
-    <>
-      <section class="band intro">
-        <div class="w">
-          <h1>{pageMeta[t.lang].prices.h1}</h1>
-          <p class="lead">{pageMeta[t.lang].prices.lead}</p>
-          <ul class="svc">
-            {servicesFor(t.lang).map((s) => (
-              <li class="card"><a href={servicePath(t.lang, s.slug)}>{s.name}</a><b>{s.price.from}</b></li>
-            ))}
-          </ul>
-        </div>
-      </section>
-      <Offer t={t} />
-    </>
+  {intro && (
+    <section class="band intro">
+      <div class="w">
+        <h1>{intro.h1}</h1>
+        <p class="lead">{intro.lead}</p>
+        <ul class:list={['svc', { detailed }]}>
+          {servicesFor(t.lang).map((s) => (
+            <li class="card">
+              {detailed ? <h2><a href={servicePath(t.lang, s.slug)}>{s.name}</a></h2> : <a href={servicePath(t.lang, s.slug)}>{s.name}</a>}
+              {detailed && <p class="mu">{s.lead}</p>}
+              <b>{s.price.from}</b>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   )}
+  {page === 'prices' && <Offer t={t} />}
+  {page === 'cases' && <Cases t={t} h1 />}
   {page === 'about' && <><About t={t} h1 /><How t={t} /></>}
-  {page !== 'contact' && <Contact t={t} />}
-  {page === 'contact' && <Contact t={t} h1 />}
+  <Contact t={t} h1={page === 'contact'} />
 </PageShell>
 
 <style>
@@ -51,6 +55,8 @@ const paths = { uk: pagePath('uk', page), en: pagePath('en', page) };
   .svc li { display: grid; gap: 8px; align-content: space-between; }
   .svc a { font-weight: 700; color: var(--act); }
   .svc b { font-size: 22px; color: var(--ac); }
+  .detailed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detailed h2 { font-size: 22px; margin: 0; }
   @media (max-width: 960px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 520px) { .svc { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .svc, .detailed { grid-template-columns: minmax(0, 1fr); } }
 </style>

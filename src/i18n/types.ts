@@ -8,7 +8,7 @@ export interface Content {
   lang: 'uk' | 'en';
   meta: { title: string; description: string };
   /** Main menu labels; `menu` names the menu and the mobile menu button. */
-  nav: { services: string; cases: string; prices: string; about: string; contact: string; cta: string; menu: string };
+  nav: { services: string; allServices: string; cases: string; prices: string; about: string; contact: string; cta: string; menu: string };
   theme: { toDark: string; toLight: string };
   langSwitch: { label: string; href: string };
   hero: {
@@ -66,6 +66,8 @@ export interface Content {
     visit: string;
     /** Link from the home page teaser to the cases page. */
     all: string;
+    /** Heading of the links from a case to the service pages it shows. */
+    services: string;
     /** Caption under the screenshots and the label of the viewer's close button. */
     demo: string;
     close: string;

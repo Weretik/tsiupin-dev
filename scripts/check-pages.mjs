@@ -9,6 +9,7 @@ const site = 'https://tsiupin.dev';
 // Every public page that must be built and listed in the sitemap (Ukrainian paths; the English ones get /en).
 const requiredPaths = [
   '/',
+  '/services/',
   '/services/ai-automation/',
   '/services/crm-system/',
   '/services/catalog-site/',
@@ -57,9 +58,12 @@ for (const file of htmlFiles(dist)) {
 
   const h1 = html.match(/<h1[\s>]/g)?.length ?? 0;
   if (h1 !== 1) fail(`${h1} <h1> elements, expected 1`);
-  if (!/<title>[^<]{10,}<\/title>/.test(html)) fail('no title');
-  const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
-  if (description.length < 50) fail('no description or shorter than 50 characters');
+  // Lengths are heuristics for a readable search snippet, not Google limits; entities count as one character.
+  const text = (s) => s.replace(/&[^;]+;/g, '_');
+  const title = text(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+  if (title.length < 10 || title.length > 65) fail(`title is ${title.length} characters, expected 10–65`);
+  const description = text(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
+  if (description.length < 70 || description.length > 165) fail(`description is ${description.length} characters, expected 70–165`);
 
   const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
   if (canonical !== site + path) fail(`canonical ${canonical} is not ${site + path}`);
@@ -75,7 +79,7 @@ for (const file of htmlFiles(dist)) {
   else {
     try {
       const types = JSON.parse(ld)['@graph'].map((n) => n['@type']);
-      if (path.includes('/services/')) {
+      if (/\/services\/[^/]+\/$/.test(path)) {
         for (const type of ['Service', 'BreadcrumbList', 'FAQPage', 'Person']) if (!types.includes(type)) fail(`JSON-LD has no ${type}`);
       }
     } catch (e) {
