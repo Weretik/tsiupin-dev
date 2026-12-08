@@ -25,3 +25,12 @@ Any of those would make requests billable or subject to the free limit of 100,00
 4. Let Cloudflare add the MX and SPF records it suggests.
 
 Letters to vitaliy@tsiupin.dev then arrive in Gmail. Keep the catch-all rule disabled (drop), so only this address receives mail. Email Routing only receives mail; replies go from your Gmail address.
+
+## GitHub repository page
+
+The repository is public. Its About box and social preview are set by hand in GitHub (the API token cannot change them):
+
+- About → Description: `Business-card site for business process automation and AI integration. Astro, TypeScript, Cloudflare Workers. PageSpeed 100.`
+- About → Website: `https://tsiupin.dev`
+- About → Topics: `astro`, `typescript`, `cloudflare-workers`, `static-site`, `portfolio`, `business-card`, `i18n`, `seo`, `ai-integration`, `business-automation`
+- Settings → General → Social preview: upload `docs/images/social-preview.png` (1280×640).
