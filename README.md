@@ -1,11 +1,42 @@
 # tsiupin.dev
 
-Business-card site of Vitaliy Tsiupin: business systems and AI automation for small and medium businesses in Ukraine.
+[![Build](https://github.com/Weretik/tsiupin-dev/actions/workflows/build.yml/badge.svg)](https://github.com/Weretik/tsiupin-dev/actions/workflows/build.yml)
+[![Live site](https://img.shields.io/badge/live-tsiupin.dev-4FD8FF)](https://tsiupin.dev)
+[![License: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 
-- Static site on [Astro](https://astro.build), no backend.
-- Languages: Ukrainian at `/` (default), English at `/en/`.
-- Themes: system (default), light, dark; the choice is kept in `localStorage`.
-- Hosting: Cloudflare Workers, static assets only (free). See [docs/deploy.md](docs/deploy.md).
+Business-card site of Vitaliy Tsiupin: business process automation and AI integration for manufacturers and trading
+companies in Ukraine. Live at **[tsiupin.dev](https://tsiupin.dev)**.
+
+![Home page, dark and light themes](docs/images/home.png)
+
+## What it is
+
+- A one-page static site on [Astro](https://astro.build) with TypeScript: no backend, no client framework, almost no
+  JavaScript (only the theme button).
+- Two languages: Ukrainian at `/` (default) and English at `/en/`, with `hreflang` between them.
+- Light and dark themes. The page follows the system theme until the visitor presses the theme button; the choice is
+  kept in `localStorage`.
+- Hosting on Cloudflare Workers, static assets only, so it stays on the free plan. Every merge to `main` builds and
+  deploys automatically. See [docs/deploy.md](docs/deploy.md).
+
+## Results
+
+| Check | Result |
+| --- | --- |
+| PageSpeed Insights, mobile (December 2026) | Performance 100, Accessibility 100, Best Practices 100, SEO 100 |
+| Largest Contentful Paint, mobile | 0.9 s |
+| Cumulative Layout Shift | 0 |
+
+## Stack
+
+| Part | Tool |
+| --- | --- |
+| Site generator | Astro (static output, i18n routing) |
+| Language | TypeScript |
+| Sitemap | `@astrojs/sitemap` with hreflang |
+| Font | Manrope, self-hosted variable font |
+| Hosting | Cloudflare Workers static assets, deployed by Workers Builds |
+| CI | GitHub Actions: `npm ci && npm run build` on every pull request and push to `main` |
 
 ## Commands
 
@@ -21,11 +52,12 @@ npm run preview   # serve dist/ locally
 | Path | What |
 | --- | --- |
 | `src/i18n/uk.ts`, `src/i18n/en.ts` | All texts, one file per language, same shape (`src/i18n/types.ts`) |
-| `src/data/contacts.ts` | Phone, Telegram, e-mail, LinkedIn |
+| `src/data/contacts.ts` | Phone, Telegram, e-mail, LinkedIn, GitHub |
 | `src/components/sections/` | Page sections in page order |
-| `src/components/layout/` | Header, theme switch, footer |
+| `src/components/layout/` | Header, theme button, footer |
 | `src/styles/global.css` | Colours for both themes and shared styles |
-| `public/` | Photo, favicon, Open Graph image, robots.txt |
+| `public/` | Photo, favicons and web manifest, Open Graph image, robots.txt |
+| `docs/images/` | README screenshot and the GitHub social preview |
 | `wrangler.jsonc` | Cloudflare config: static files from `dist/` only |
 
 To change a text, edit it in both language files.
@@ -38,7 +70,7 @@ To change a text, edit it in both language files.
   without canonical or JSON-LD, and Cloudflare returns it with status 404 (`not_found_handling`).
 - `@astrojs/sitemap` writes `sitemap-index.xml` with hreflang links; `public/robots.txt` points to it.
 - `public/_headers`: long cache for hashed files in `/_astro/`.
-- After launch: add the site to Google Search Console and submit `https://tsiupin.dev/sitemap-index.xml`.
+- The site is in Google Search Console and Bing Webmaster Tools with `https://tsiupin.dev/sitemap-index.xml` submitted.
 
 ## License
 
