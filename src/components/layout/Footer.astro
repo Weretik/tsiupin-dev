@@ -16,12 +16,12 @@ const year = new Date().getFullYear();
 
 <footer>
   <div class="w cols">
-    <nav aria-label={t.nav.services}>
-      <h2>{t.nav.services}</h2>
+    <nav aria-labelledby="foot-services">
+      <h2 id="foot-services">{t.nav.services}</h2>
       {servicesFor(t.lang).map((s) => <a href={servicePath(t.lang, s.slug)}>{s.name}</a>)}
     </nav>
-    <nav aria-label={t.nav.menu}>
-      <h2>{t.about.photoAlt}</h2>
+    <nav aria-labelledby="foot-pages">
+      <h2 id="foot-pages">{t.about.photoAlt}</h2>
       {pageKeys.map((key) => <a href={pagePath(t.lang, key)}>{t.nav[key]}</a>)}
     </nav>
   </div>

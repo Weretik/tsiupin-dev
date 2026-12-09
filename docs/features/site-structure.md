@@ -110,3 +110,6 @@ or when a required page (the services hub included) is missing from the sitemap.
   `check:pages`).
 - **CSS is inlined into each page** (`build.inlineStylesheets: 'always'`): about 20 KB, so the first paint waits for no
   stylesheet request.
+- **Service tabs on the home page get their ARIA roles from the script.** In the HTML the panels are plain `<div>`
+  blocks (all text readable without JavaScript); the script adds `role="tabpanel"` only when it shows the tab bar, so
+  the accessibility tree never has a tab panel without its tab, and no `<article>` carries a role it cannot take.
