@@ -6,7 +6,7 @@ export const en: ServiceContent = {
   meta: {
     title: 'Fast SEO catalog website for manufacturers, PageSpeed 100',
     description:
-      'A fast catalog website with technical SEO for manufacturers and wholesale: PageSpeed 100, 85 → 417 pages in Google in a month at Class Kedr. From $2,000.',
+      'A fast catalog website with technical SEO for manufacturers and wholesale: PageSpeed 100, 85 → 417 pages in Google in a month at Class Kedr. In blocks from $200.',
   },
   name: 'SEO catalog website',
   serviceType: 'Catalog website development with technical SEO',

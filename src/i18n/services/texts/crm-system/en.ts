@@ -6,7 +6,7 @@ export const en: ServiceContent = {
   meta: {
     title: 'Custom accounting system and CRM for manufacturers',
     description:
-      'A custom accounting system and CRM for your process: orders, clients, stock, production, prices and quotes. A workwear manufacturer left Google Sheets. From $3,000.',
+      'A custom accounting system and CRM for your process: orders, clients, stock, production, prices and quotes. A workwear maker left Google Sheets. In blocks from $200.',
   },
   name: 'Accounting system and CRM',
   serviceType: 'Custom accounting system and CRM development',

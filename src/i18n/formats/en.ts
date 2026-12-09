@@ -152,7 +152,7 @@ export const formatsEn: FormatsContent = {
         title: 'Systems, websites, apps',
         rows: [
           ['CRM or admin panel for your process, 1–2 modules', '$3,000–6,000'],
-          ['Business system: orders, warehouse, production, access rights; in stages', 'from $10,000'],
+          ['Business system: orders, warehouse, production, access rights; in weekly blocks', 'from $10,000'],
           ['Catalog website or online store with technical SEO', '$2,000–4,000'],
           ['React Native mobile app for your system', 'from $4,000'],
           ['Integration: Google Sheets, Telegram bot, bank statements (one)', 'from $400'],
