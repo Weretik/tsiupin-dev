@@ -22,11 +22,11 @@ own page, and one main menu connects them ([ADR-0001](../adr/0001-service-landin
 | Process audit | `/services/process-audit/` | аудит бізнес-процесів | 5 000 грн, plan in 5 working days |
 | Services hub | `/services/` | послуги з автоматизації бізнесу | The four services with a short summary and price «від» each |
 | Cases | `/cases/` | кейси автоматизації бізнесу | Both cases with every row and screenshot |
-| Prices | `/prices/` | ціни на автоматизацію | Price «від» of each service, the audit offer, the price table |
+| Prices | `/prices/` | ціни на автоматизацію | A summary without clicks (price «від» of each service, key prices), then tabs: where to start (3 situations with format cards), price list, how we work, payment |
 | About | `/about/` | розробник бізнес-систем | About me, how we work, why it is simpler |
 | Contact | `/contact/` | — | Telegram, phone, e-mail, profiles |
 
-`/formats` stays hidden: `noindex`, out of the menu and the sitemap, sent to clients by link.
+`/formats` (the old hidden page with formats) redirects to `/prices/` in every language (`public/_redirects`, 301), so old links sent to clients keep working. The tabs keep every panel in the HTML for search engines; each tab, situation and format card has an anchor (`#list`, `#task`, `#blocks`) that opens it.
 
 ## Requirements
 
@@ -37,7 +37,7 @@ own page, and one main menu connects them ([ADR-0001](../adr/0001-service-landin
 | R-03 | The main menu on every page: «Послуги» (a dropdown with the four service pages), «Кейси», «Ціни», «Про мене», «Контакти»; the current page is marked with `aria-current="page"`. |
 | R-04 | Below 960px the menu opens from a menu button; it works without JavaScript (native `<details>`). |
 | R-05 | A service page: H1 for the query, the problem, the steps, a case with real numbers, the price «від», questions, a contact button. |
-| R-06 | Only real figures: case numbers come from the home page cases (`src/i18n/*.ts`); prices come from the owner and match `/formats`. |
+| R-06 | Only real figures: case numbers come from the home page cases (`src/i18n/*.ts`); prices come from the owner and match the prices page. |
 | R-07 | Each indexable page has its own title, description, canonical, `hreflang` `uk` / `en` / `ru` / `x-default`, one H1 and JSON-LD: service pages `Service` with the minimum price, `BreadcrumbList`, `FAQPage`; inner pages `WebPage` / `AboutPage` / `ContactPage` with `BreadcrumbList`; every page `Person`. |
 | R-08 | All public pages are in the sitemap with `hreflang`. |
 | R-09 | The footer on every page lists the service pages and the inner pages. |
@@ -52,7 +52,7 @@ own page, and one main menu connects them ([ADR-0001](../adr/0001-service-landin
 src/
 ├── i18n/
 │   ├── content/               # uk.ts, en.ts, ru.ts: texts of the home and inner pages, menu labels; index.ts
-│   ├── formats/               # texts of the hidden /formats page: types.ts, one file per language, index.ts
+│   ├── formats/               # texts of the prices page (formats, price list, payment): types.ts, one file per language, index.ts
 │   ├── pages.ts               # languages, page keys and paths in every language
 │   ├── page-meta.ts           # search title and description of the inner pages
 │   └── services/
@@ -61,15 +61,16 @@ src/
 ├── seo/                       # person.ts, home-graph.ts, service-graph.ts, page-graph.ts: JSON-LD per page kind
 ├── components/
 │   ├── layout/                # PageShell (head, header, main, footer), Header, NavMenu, Footer, ThemeSwitch, LangSwitch
-│   ├── pages/                 # HomePage, InnerPage (services hub, cases, prices, about, contact), FormatsPage
+│   ├── pages/                 # HomePage, InnerPage (services hub, cases, prices, about, contact)
+│   ├── prices/                # PricesTabs (summary, tabs, tab script), PriceStart, FormatCard, PricePlans, PriceList, PriceTerms
 │   ├── sections/home/         # Hero, Pain, Services, CasesTeaser: home page only
-│   ├── sections/blocks/       # Cases, Offer, How, About, Faq, Contact: used on several pages
+│   ├── sections/blocks/       # Cases, How, About, Faq, Contact: used on several pages
 │   └── service/               # ServicePage template and its sections
 └── pages/
     ├── index.astro, en/index.astro
     ├── [...service].astro     # every service page in every language
     ├── [...page].astro        # every inner page in every language
-    └── formats.astro, en/, ru/ (index, formats), 404.astro
+    └── en/, ru/ (index), 404.astro
 scripts/check-pages.mjs        # SEO check of the built site (see Checks)
 ```
 
@@ -94,8 +95,8 @@ or when a required page (the services hub included) is missing from the sitemap.
 
 - **Latin slugs, same in every language** (`/services/catalog-site/`): short and easy to pair with `hreflang`. The query
   words go to the title, H1 and text.
-- **One currency per language:** every price on Ukrainian and Russian pages (including `/formats`) is in hryvnias,
-  every price on English pages in US dollars, at about 40 грн per dollar; the service pages, the prices page and `/formats` match.
+- **One currency per language:** every price on Ukrainian and Russian pages (including the prices page) is in hryvnias,
+  every price on English pages in US dollars, at about 40 грн per dollar; the service pages and the prices page match.
 - **Text dictionaries are the one size exception.** `content/<lang>.ts` are static dictionaries of about 250
   lines: one language's texts in one place, nothing to split by responsibility. New page texts go to their
   own files (`page-meta.ts`, `services/texts/`) so the dictionaries do not grow.

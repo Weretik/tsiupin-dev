@@ -1,0 +1,34 @@
+---
+/* One work format on the prices page: price, how it is paid, what is and is not included, terms. */
+import type { Format } from '../../i18n/formats/types';
+
+interface Props { x: Format; excludesLabel: string }
+const { x, excludesLabel } = Astro.props;
+---
+
+<article class="card fmt" id={x.id}>
+  <h3>{x.name}</h3>
+  <p class="price">{x.price}<span class="mu"> · {x.unit}</span></p>
+  <p class="pay">{x.pay}</p>
+  <p class="for">{x.for}</p>
+  <ul class="inc">{x.includes.map((i) => <li>{i}</li>)}</ul>
+  <p class="exl">{excludesLabel}</p>
+  <ul class="exc">{x.excludes.map((i) => <li>{i}</li>)}</ul>
+  <ul class="terms mu">{x.terms.map((i) => <li>{i}</li>)}</ul>
+</article>
+
+<style>
+  .fmt { display: grid; align-content: start; gap: 10px; scroll-margin-top: 90px; }
+  h3 { margin: 0; font-size: 20px; }
+  .price { margin: 0; font-size: 30px; font-weight: 800; color: var(--ac); }
+  .price span { font-size: 15px; font-weight: 600; }
+  .for { margin: 0; font-weight: 600; }
+  .pay { margin: 0; padding: 6px 10px; border-radius: 8px; background: color-mix(in srgb, var(--ac) 10%, transparent); font-weight: 700; font-size: 15px; }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .inc li, .exc li { padding-left: 22px; position: relative; }
+  .inc li::before { content: '✓'; position: absolute; left: 0; color: var(--ac); font-weight: 800; }
+  .exl { margin: 4px 0 0; font-weight: 700; font-size: 15px; }
+  .exc li { color: var(--mu); }
+  .exc li::before { content: '✕'; position: absolute; left: 0; font-weight: 800; }
+  .terms { border-top: 1px solid var(--ln); padding-top: 10px; font-size: 15px; }
+</style>

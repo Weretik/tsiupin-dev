@@ -18,8 +18,6 @@ export default defineConfig({
     sitemap({
       // Every deploy follows a content merge, so the build date is when the pages last changed.
       lastmod: new Date(),
-      // /formats (sent to clients by link) is hidden: noindex, kept out of the sitemap.
-      filter: (page) => !/\/formats\/?$/.test(page),
       i18n: { defaultLocale: 'uk', locales: { uk: 'uk', en: 'en', ru: 'ru' } },
     }),
   ],

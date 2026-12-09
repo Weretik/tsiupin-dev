@@ -106,7 +106,7 @@ const sitemap = sitemaps.map((n) => readFileSync(join(dist, n), 'utf8')).join('\
 for (const path of requiredPaths.flatMap((p) => [p, `/en${p}`, `/ru${p}`])) {
   if (!sitemap.includes(`<loc>${site}${path}</loc>`)) problems.push(`sitemap: ${path} is missing`);
 }
-if (sitemap.includes('/formats')) problems.push('sitemap: the hidden /formats page is listed');
+if (sitemap.includes('/formats')) problems.push('sitemap: /formats is listed, but it now redirects to /prices');
 
 if (problems.length > 0) {
   console.error(`check-pages: ${problems.length} problem(s)\n- ${problems.join('\n- ')}`);

@@ -1,0 +1,40 @@
+---
+/* The monthly subscription plans, shown in the «system already runs» situation. */
+import type { FormatsContent } from '../../i18n/formats/types';
+
+interface Props { f: FormatsContent }
+const { f } = Astro.props;
+---
+
+<div class="plans-wrap" id="plans">
+  <h3>{f.plans.title}</h3>
+  <p class="mu">{f.plans.lead}</p>
+  <div class="plans">
+    {f.plans.rows.map((r) => (
+      <article class="card plan">
+        <h4>{r.name}</h4>
+        <p class="price">{r.price}</p>
+        <dl>
+          <div><dt>{f.plans.cols[0]}</dt><dd>{r.hours}</dd></div>
+          <div><dt>{f.plans.cols[1]}</dt><dd>{r.reply}</dd></div>
+          <div><dt>{f.plans.cols[2]}</dt><dd>{r.extra}</dd></div>
+        </dl>
+      </article>
+    ))}
+  </div>
+  <p class="mu note">{f.plans.note}</p>
+</div>
+
+<style>
+  .plans-wrap { margin-top: 28px; scroll-margin-top: 90px; }
+  h3 { margin: 0 0 4px; font-size: 22px; }
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  .plan { display: grid; gap: 10px; align-content: start; }
+  h4 { margin: 0; font-size: 18px; }
+  .price { margin: 0; font-size: 26px; font-weight: 800; color: var(--ac); }
+  dl { margin: 0; display: grid; gap: 8px; }
+  dt { color: var(--mu); font-size: 14px; }
+  dd { margin: 0; font-weight: 600; }
+  .note { max-width: 80ch; margin-top: 14px; }
+  @media (max-width: 760px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+</style>

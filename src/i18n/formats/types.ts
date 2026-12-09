@@ -1,4 +1,4 @@
-// Shape of the hidden /formats page texts (work formats and prices).
+// Shape of the prices page texts (/prices): work formats, the price list and payment, shown in tabs.
 
 export interface Format {
   /** Anchor id of the card, the same in every language. */
@@ -16,13 +16,13 @@ export interface Format {
 }
 
 export interface FormatsContent {
-  meta: { title: string; description: string };
-  back: string;
-  title: string;
-  lead: string;
   updated: string;
-  /** «Where to start»: [situation, format to pick, anchor id of the card or section]. */
-  choose: { title: string; rows: [string, string, string][] };
+  /** Key prices shown as chips under the H1 and on the home page. */
+  key: string[];
+  /** Labels of the page tabs. */
+  tabs: { start: string; list: string; work: string; pay: string };
+  /** «Where to start»: the client's situation and the format cards (by id) it shows; `plans` adds the subscription. */
+  situations: Situation[];
   formats: Format[];
   /** Label of the «not included» list in each card. */
   excludesLabel: string;
@@ -38,6 +38,17 @@ export interface FormatsContent {
   payment: { title: string; items: string[] };
   notIncluded: { title: string; items: string[] };
   cta: string;
-  /** Link text from the prices page to /formats. */
-  more: string;
+  /** Link text from the home page price strip to the prices page. */
+  strip: string;
+  /** Label of the price list tab with the services and their «from» prices. */
+  servicesTab: string;
+}
+
+export interface Situation {
+  /** Anchor id, the same in every language. */
+  id: string;
+  title: string;
+  sub: string;
+  formats: string[];
+  plans?: boolean;
 }

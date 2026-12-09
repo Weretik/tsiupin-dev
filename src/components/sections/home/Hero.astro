@@ -2,10 +2,13 @@
 import type { Content } from '../../../i18n/types';
 import { telegramUrl } from '../../../data/contacts';
 import { pagePath } from '../../../i18n/pages';
+import { formatsFor, keyTargets } from '../../../i18n/formats';
 
 interface Props { t: Content }
 const { t } = Astro.props;
 const p = t.hero.picture;
+const f = formatsFor[t.lang];
+const prices = pagePath(t.lang, 'prices');
 ---
 
 <section class="band hero-band" id="top">
@@ -23,6 +26,10 @@ const p = t.hero.picture;
         <a class="more" href={`${pagePath(t.lang, 'about')}#how`}>{t.hero.ctaSecond} →</a>
       </div>
       <p class="note">{t.hero.note}</p>
+      <ul class="pstrip">
+        {f.key.map((k, i) => <li><a href={`${prices}#${keyTargets[i]}`}>{k}</a></li>)}
+        <li><a class="all" href={prices}>{f.strip} →</a></li>
+      </ul>
     </div>
     <div class="visual">
       <img
@@ -71,6 +78,9 @@ const p = t.hero.picture;
   .more { color: var(--act); font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
   .more:hover { text-decoration: underline; }
   .note { font-size: 14px; color: var(--mu); margin-top: 14px; }
+  .pstrip { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pstrip a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 999px; background: var(--acs); color: var(--act); font-size: 14px; font-weight: 700; text-decoration: none; }
+  .pstrip a.all { background: transparent; text-decoration: underline; }
   /* The portrait stands at the right; the demo card overlaps its lower part. */
   .visual { position: relative; display: grid; justify-items: end; }
   .me { width: min(340px, 72%); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; border: 1px solid var(--ln); box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.6); }

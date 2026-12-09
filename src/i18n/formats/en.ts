@@ -1,29 +1,19 @@
-// /formats in English: prices in US dollars.
+// The prices page (/prices) in English: prices in US dollars.
 import type { FormatsContent } from './types';
 
 export const formatsEn: FormatsContent = {
-  meta: {
-    title: 'Work formats and prices · Vitaliy Tsiupin',
-    description: 'How we can work together: a call, an audit, a first result in one week from $200, a project in weekly blocks paid one at a time, a week of work and monthly support. Prices in US dollars.',
-  },
-  back: 'Home',
-  title: 'Work formats and prices',
-  lead: 'You do not have to pay everything up front: start with one task done in a week, and a bigger project is split into weekly blocks that you pay for one at a time. All prices are in US dollars.',
   updated: 'Prices as of December 2026.',
-  choose: {
-    title: 'Where to start',
-    rows: [
-      ['You do not know what to automate first', 'Call or audit', 'audit'],
-      ['You know the task and want to try', 'First result, from $200', 'first-result'],
-      ['You need a system, a website or a bigger automation', 'Project in blocks, from $200 per block', 'blocks'],
-      ['Ongoing improvements every week', 'Week of work, from $180', 'week'],
-      ['The system already runs and needs support', 'Subscription, from $150/mo', 'plans'],
-    ],
-  },
+  key: ['30-minute call: $0', 'Audit: $120', 'Start: from $200', 'Hour: $30'],
+  tabs: { start: 'Where to start', list: 'Price list', work: 'How we work', pay: 'Payment' },
+  situations: [
+    { id: 'unsure', title: 'Not sure where to start', sub: 'Free call and audit', formats: ['call', 'audit'] },
+    { id: 'task', title: 'I know the task', sub: 'First result or a project in blocks', formats: ['first-result', 'blocks'] },
+    { id: 'running', title: 'The system already runs', sub: 'Week of work, hourly or subscription', formats: ['week', 'hourly'], plans: true },
+  ],
   formats: [
     {
       id: 'call',
-      name: 'Call',
+      name: 'Free call',
       price: '$0',
       pay: 'Free',
       unit: '30 minutes',
@@ -121,7 +111,7 @@ export const formatsEn: FormatsContent = {
   },
   list: {
     title: 'Full price list',
-    lead: 'Prices for typical tasks. I fix the exact amount after the call or the audit, once the scope is clear; "from" means the smallest typical scope.',
+    lead: 'Prices for typical tasks. I fix the exact amount after the free call or the audit, once the scope is clear; "from" means the smallest typical scope.',
     groups: [
       {
         title: 'Typical first tasks (First result)',
@@ -164,7 +154,7 @@ export const formatsEn: FormatsContent = {
       {
         title: 'Analysis and consulting',
         rows: [
-          ['Call, 30 minutes', '$0'],
+          ['Free call, 30 minutes', '$0'],
           ['Process audit with a plan and payback', '$120'],
           ['Requirements with the owner and managers, solution design', '$40/h'],
           ['AI feature design: model, approach, monthly cost', 'from $300'],
@@ -194,6 +184,7 @@ export const formatsEn: FormatsContent = {
       'AI model usage (OpenAI, Anthropic, Google): pay as you go, on your own account, so you see every dollar.',
     ],
   },
-  more: 'All formats, payment terms and the full price list',
+  strip: 'All prices',
+  servicesTab: 'Services',
   cta: 'Discuss in Telegram',
 };
