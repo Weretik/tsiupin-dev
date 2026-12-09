@@ -8,11 +8,12 @@ import { chromium } from 'playwright';
 
 const root = new URL('../', import.meta.url).pathname;
 const dist = join(root, 'dist');
-const out = join(root, 'public/og');
+// Keep the folder in step with ogVersion in src/seo/og-image.ts.
+const out = join(root, 'public/og/v2');
 const fonts = join(root, 'node_modules/@fontsource-variable/manrope/files');
 const b64 = (file) => readFileSync(file).toString('base64');
 const font = (name) => `url(data:font/woff2;base64,${b64(join(fonts, `manrope-${name}-wght-normal.woff2`))})`;
-const photo = `data:image/webp;base64,${b64(join(root, 'public/vitaliy.webp'))}`;
+const photo = `data:image/webp;base64,${b64(join(root, 'public/vitaliy-hero-bw-480.webp'))}`;
 
 /** The image name for a page path, the same rule as `ogImageName` in src/seo/og-image.ts. */
 const nameOf = (path) => {
@@ -58,4 +59,4 @@ for (const file of pages(dist)) {
   count++;
 }
 await browser.close();
-console.log(`og-images: ${count} images in public/og/`);
+console.log(`og-images: ${count} images in public/og/v2/`);

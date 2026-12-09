@@ -5,7 +5,7 @@ import fontCyrillic from '@fontsource-variable/manrope/files/manrope-cyrillic-wg
 import fontLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import type { Content } from '../i18n/types';
 import { homeGraph } from '../seo/home-graph';
-import { ogImagePath } from '../seo/og-image';
+import { ogDefaultPath, ogImagePath } from '../seo/og-image';
 import { homePath, langPaths, langs, locales, type LangPaths } from '../i18n/pages';
 
 interface Props {
@@ -24,8 +24,8 @@ const { t, noindex = false, title = t.meta.title, description = t.meta.descripti
 const site = Astro.site ?? new URL('https://tsiupin.dev');
 const canonical = new URL(paths[t.lang], site).href;
 const url = (path: string) => new URL(path, site).href;
-// Indexable pages have their own card with their H1 (public/og/); hidden pages share the general one.
-const ogImage = url(noindex ? '/og.jpg' : ogImagePath(t.lang, paths[t.lang]));
+// Indexable pages have their own card with their H1 (public/og/); hidden pages share the home one.
+const ogImage = url(noindex ? ogDefaultPath : ogImagePath(t.lang, paths[t.lang]));
 const jsonLd = { '@context': 'https://schema.org', '@graph': Astro.props.graph ?? homeGraph(t) };
 ---
 

@@ -44,7 +44,7 @@ own page, and one main menu connects them ([ADR-0001](../adr/0001-service-landin
 | R-10 | Search title 10–65 characters and description 70–165 characters on every indexable page, each unique across the site; the title leads with the query words, the name goes last. |
 | R-11 | Every service has crawlable links from the menu, the footer, the services hub, the prices page and the cases it uses («Послуги в цьому кейсі»); its breadcrumb goes Home → Services hub → service. |
 | R-12 | The home page JSON-LD lists the four services in `hasOfferCatalog`; the hub has an `ItemList` of them; sitemap entries carry `lastmod` (the build date, since every deploy follows a content merge). The `Person` node lists the name in all three spellings (`alternateName`). |
-| R-13 | Every indexable page has its own Open Graph image (`public/og/<lang>-<page>.jpg`, 1200×630) with its H1 in its language; hidden pages use `public/og.jpg`. |
+| R-13 | Every indexable page has its own Open Graph image (`public/og/v2/<lang>-<page>.jpg`, 1200×630) with its H1 in its language; hidden pages use the home card. The version folder changes with every new card set, so messengers fetch the new cards. |
 
 ## Structure
 
