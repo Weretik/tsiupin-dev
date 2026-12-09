@@ -29,6 +29,7 @@ export const formatsEn: FormatsContent = {
       unit: '30 minutes',
       for: 'Find out whether your process is worth automating and where to start.',
       includes: ['30-minute online call', 'A look at one process', 'An honest answer on whether automation will pay off'],
+      excludes: ['A written plan and a price estimate: that is the audit', 'More than one process'],
       terms: ['Book via Telegram; the call happens within 1–2 working days'],
     },
     {
@@ -39,6 +40,7 @@ export const formatsEn: FormatsContent = {
       unit: 'fixed',
       for: 'Get a plan: what to automate, what it costs and how many months it takes to pay off.',
       includes: ['2 one-hour meetings with you and the people who do the work', 'A written plan: hours freed up, cost, timeline, payback in months', '3–5 concrete tasks to automate, most profitable first'],
+      excludes: ['Development and launch', 'More than 5 processes in one audit'],
       terms: ['Plan in 5 working days', 'If you order the implementation, the $120 is credited to its price'],
     },
     {
@@ -49,6 +51,7 @@ export const formatsEn: FormatsContent = {
       unit: '1 week',
       for: 'Try it on one task: one working scenario your team uses after a week.',
       includes: ['One scenario, for example: requests from the website and Telegram in one table, or a daily CRM report in Telegram', 'Launch on your data and a short guide', '30 days of free bug fixes'],
+      excludes: ['A second task or a changed task mid-way: that is the next block', 'Moving and cleaning old data', 'Paid services and AI usage'],
       terms: ['The price and the exact scope are agreed in writing before the start', 'Want more: we continue in blocks'],
     },
     {
@@ -59,6 +62,7 @@ export const formatsEn: FormatsContent = {
       unit: 'per block',
       for: 'A system, a website or a bigger automation without a large payment up front.',
       includes: ['The project is split into 1-week blocks; each block gives a result you can see and check', 'Example: request handling, 3 blocks of $220: requests in one table, assignment to managers, a morning report for the owner', 'First working version in 3–5 working days', 'Team training, a written guide and 30 days of free bug fixes'],
+      excludes: ['Changing a block\'s scope after it starts: it moves to the next block', 'Moving old data and filling the catalog with texts and photos, unless agreed separately', 'Work inside 1C: your 1C developer does it', 'Ads and website promotion'],
       terms: ['The price of each block is fixed before the start and does not change unless the scope does', 'You pay for each block separately; the next one starts once you accept the previous one', 'You can stop after any block'],
     },
     {
@@ -69,6 +73,7 @@ export const formatsEn: FormatsContent = {
       unit: '6 hours a week',
       for: 'Ongoing improvements every week: the weekly budget is known in advance, you choose the tasks.',
       includes: ['6 hours for $180 or 8 hours for $240 a week', 'We agree on the week\'s tasks at the start', 'At the end of the week I show the work done and an hours report'],
+      excludes: ['Hours beyond the agreed ones: they move to the next week', 'Same-day urgent tasks: that is a subscription'],
       terms: ['You can stop or change the hours before any week'],
     },
     {
@@ -79,9 +84,30 @@ export const formatsEn: FormatsContent = {
       unit: 'per development hour',
       for: 'One-off small tasks: fix something, connect something or get advice. You pay only for the time spent.',
       includes: ['Development, integrations, fixes: $30/h', 'Consulting, architecture, code review: $40/h', 'Weekly report on hours and work done'],
+      excludes: ['Same-day response: that is a subscription', 'Fixed-price tasks: that is a project in blocks'],
       terms: ['Minimum 1 hour, billed in 30-minute steps', 'Prepaid 10-hour pack: $280 instead of $300'],
     },
   ],
+  excludesLabel: 'Not included',
+  process: {
+    title: 'How the work goes',
+    steps: [
+      ['30-minute call', 'You describe the task, I tell you whether it is worth automating and where to start.'],
+      ['Written estimate', 'What is and is not included, the price, the timeline and the blocks of work. The price is fixed before the start.'],
+      ['Work in weekly blocks', 'At the end of each block I show the result on your data.'],
+      ['Acceptance', 'You check it within 2 working days. I fix bugs for free for 30 days.'],
+      ['What next', 'The next block, a subscription or a pause: your call.'],
+    ],
+  },
+  fromYou: {
+    title: 'What I need from you',
+    items: [
+      'One person in charge who answers questions within a working day',
+      'Access to your systems: CRM, spreadsheets, email, website',
+      '3–5 examples of real documents or requests',
+      'A check of the result within 2 working days after the demo',
+    ],
+  },
   plans: {
     title: 'Subscription: monthly support',
     lead: 'For systems that already run: I monitor, fix and improve them, and once a month you get a report on what was done.',
@@ -98,6 +124,17 @@ export const formatsEn: FormatsContent = {
     lead: 'Prices for typical tasks. I fix the exact amount after the call or the audit, once the scope is clear; "from" means the smallest typical scope.',
     groups: [
       {
+        title: 'Typical first tasks (First result)',
+        rows: [
+          ['Requests and orders from the website, Prom or Rozetka in one table or CRM', 'from $200'],
+          ['A morning report to the owner in Telegram: sales, requests, debts', 'from $200'],
+          ['Payment reminders to clients in Telegram', 'from $200'],
+          ['Nova Poshta waybills created from an order automatically', 'from $250'],
+          ['Bank statements matched to clients and invoices', 'from $250'],
+          ['Stock from several warehouses in one table', 'from $300'],
+        ],
+      },
+      {
         title: 'AI in business processes',
         rows: [
           ['First result: one working scenario in a week', 'from $200'],
@@ -106,9 +143,9 @@ export const formatsEn: FormatsContent = {
           ['AI feature in an existing system: reading documents, classification, product descriptions and SEO texts', '$1,000–2,500'],
           ['Orders from a message or a voice note: AI drafts, a manager confirms', 'from $1,500'],
           ['Answers from company documents with a link to the source', 'from $1,000'],
-          ['MCP server: your system in Claude or ChatGPT, people work with data through chat', 'from $1,200'],
-          ['Interactive screens in chat: previews, confirm buttons (on top of an MCP server)', 'from $800'],
-          ['AI quality and safety: answer tests, prompt injection protection, cost control', 'from $600'],
+          ['Your system\'s data right in ChatGPT or Claude: ask in chat, get answers from your data (MCP server)', 'from $1,200'],
+          ['Tables and «confirm» buttons right in the ChatGPT or Claude chat, without opening the system', 'from $800'],
+          ['Checks that the AI does not make mistakes, leak data or overspend', 'from $600'],
         ],
       },
       {
@@ -119,8 +156,8 @@ export const formatsEn: FormatsContent = {
           ['Catalog website or online store with technical SEO', '$2,000–4,000'],
           ['React Native mobile app for your system', 'from $4,000'],
           ['Integration: Google Sheets, Telegram bot, bank statements (one)', 'from $400'],
-          ['Cloud deployment and automatic CI/CD', 'from $300'],
-          ['Backend and API (.NET, PostgreSQL), improvements to an existing system', '$30/h'],
+          ['Launching the system on a server and updates without downtime', 'from $300'],
+          ['Improvements to your existing system: server, database, integrations', '$30/h'],
         ],
       },
       {
