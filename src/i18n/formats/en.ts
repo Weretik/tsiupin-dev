@@ -150,6 +150,7 @@ export const formatsEn: FormatsContent = {
       },
       {
         title: 'Systems, websites, apps',
+        note: 'You can pay in weekly blocks from $200: the first 50/50, the next ones in advance.',
         rows: [
           ['CRM or admin panel for your process, 1–2 modules', '$3,000–6,000'],
           ['Business system: orders, warehouse, production, access rights; in weekly blocks', 'from $10,000'],
