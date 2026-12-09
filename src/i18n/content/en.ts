@@ -244,6 +244,7 @@ export const en: Content = {
   contact: {
     title: 'Tell me what takes your team’s time',
     lead: 'One sentence is enough. I will reply and suggest a time to talk.',
+    hours: 'I reply on weekdays, 10:00–17:00 Kyiv time.',
     main: 'Message me on Telegram',
     phone: 'Phone and Viber',
     profiles: 'Profiles',

@@ -52,6 +52,7 @@ export const en: ServiceContent = {
     amount: 600,
     currency: 'USD',
     note: 'Full automation of one process. You pay in weekly blocks from $200, each priced before it starts. You can start with one scenario in a week.',
+    start: 'You can start from $200',
     includes: [
       'Requirements, development, tests and launch',
       'First working version in 3–5 working days',
