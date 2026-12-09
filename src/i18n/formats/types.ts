@@ -32,7 +32,7 @@ export interface FormatsContent {
   fromYou: { title: string; items: string[] };
   plans: { title: string; lead: string; rows: { name: string; price: string; hours: string; reply: string; extra: string }[]; cols: [string, string, string, string]; note: string };
   /** The full price list by direction: [service, price]. */
-  list: { title: string; lead: string; groups: { title: string; rows: [string, string][] }[] };
+  list: { title: string; lead: string; groups: { title: string; note?: string; rows: [string, string][] }[] };
   /** Heading of the links to the service landing pages. */
   services: string;
   payment: { title: string; items: string[] };

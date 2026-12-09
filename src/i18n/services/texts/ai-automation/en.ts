@@ -6,7 +6,7 @@ export const en: ServiceContent = {
   meta: {
     title: 'AI business process automation: invoices, quotes',
     description:
-      'AI reads invoices and drafts quotes, a manager checks. At a workwear manufacturer the quote, invoice and workshop task take 5–10 minutes, not 4 hours. From $600.',
+      'AI reads invoices and drafts quotes, a manager checks. At a workwear manufacturer the quote, invoice and workshop task take 5–10 minutes, not 4 hours. From $200.',
   },
   name: 'AI automation',
   serviceType: 'AI business process automation',
