@@ -28,13 +28,13 @@ export interface ServiceContent {
   cases: { title: string; items: ServiceCase[] };
   price: {
     title: string;
-    /** Shown text, for example «від 25 000 грн». */
+    /** Shown text, for example «від 25 000 грн». */
     from: string;
     /** Minimum price for JSON-LD, in `currency`. */
     amount: number;
     currency: 'UAH' | 'USD';
     note: string;
-    /** Optional cheaper way to start, shown under the price, for example «Почати можна від 8 000 грн». */
+    /** Optional cheaper way to start, shown under the price, for example «Почати можна від 8 000 грн». */
     start?: string;
     includes: string[];
   };
