@@ -8,7 +8,8 @@ const link = (slug: Parameters<typeof servicePath>[1]) => ({ href: servicePath(t
 
 <!--
   Tabs by direction. Every panel stays in the HTML (search engines read all of it); without JavaScript the tab bar
-  stays hidden and all panels show as a grid. The script turns on `.tabbed`, shows the bar and one panel at a time.
+  stays hidden and all panels show as a grid of plain blocks. The script turns on `.tabbed`, shows the bar and one panel
+  at a time, and only then gives the blocks role="tabpanel" (a <div>: an <article> cannot take that role).
 -->
 <section class="band" id="services">
   <div class="w">
@@ -22,13 +23,13 @@ const link = (slug: Parameters<typeof servicePath>[1]) => ({ href: servicePath(t
       </div>
       <div class="grid">
         {t.services.blocks.map((b, i) => (
-          <article class="card svc" id={`svc-panel-${i}`} role="tabpanel" aria-labelledby={`svc-tab-${i}`}>
+          <div class="card svc" id={`svc-panel-${i}`} data-panel>
             <span class="tag">{b.tag}</span>
             <h3>{b.title}</h3>
             <p class="for">{b.for}</p>
             <ul>{b.items.map(([name, gain]) => <li><b>{name}</b><span>{gain}</span></li>)}</ul>
             {b.page && <a class="more" href={link(b.page).href}>{t.services.more}: {link(b.page).name} →</a>}
-          </article>
+          </div>
         ))}
       </div>
     </div>
@@ -39,7 +40,7 @@ const link = (slug: Parameters<typeof servicePath>[1]) => ({ href: servicePath(t
   document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((wrap) => {
     const bar = wrap.querySelector<HTMLElement>('[role="tablist"]');
     const tabs = [...wrap.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    const panels = [...wrap.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const panels = [...wrap.querySelectorAll<HTMLElement>('[data-panel]')];
     if (!bar || tabs.length === 0) return;
     const select = (i: number, focus = false) => {
       tabs.forEach((t, j) => {
@@ -58,6 +59,11 @@ const link = (slug: Parameters<typeof servicePath>[1]) => ({ href: servicePath(t
         e.preventDefault();
         select(next, true);
       });
+    });
+    panels.forEach((p, i) => {
+      p.setAttribute('role', 'tabpanel');
+      p.setAttribute('aria-labelledby', tabs[i].id);
+      p.tabIndex = 0;
     });
     bar.hidden = false;
     wrap.classList.add('tabbed');
