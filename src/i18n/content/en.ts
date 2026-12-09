@@ -132,6 +132,18 @@ export const en: Content = {
       },
     ],
   },
+  review: {
+    title: 'Client review',
+    quote: [
+      'I\'ve worked with Vitaliy since early 2025, when he started building the ERP system for our company, Brevi.',
+      'He took the time to understand how our business really works before writing any code, and it shows. Things that used to take us hours, like preparing commercial offers and production tasks, now take a few minutes. He also added AI that reads supplier invoices for us, which saves a lot of manual work.',
+      'Vitaliy is responsible, easy to talk to and always delivers what he promises. I highly recommend him to any business looking for a developer who cares about results.',
+    ],
+    author: 'Yuliia Sohokon',
+    role: 'owner of Brevi, workwear manufacturer',
+    source: 'On LinkedIn',
+    url: 'https://www.linkedin.com/in/vitaliythupin/details/recommendations/',
+  },
   cases: {
     title: 'Case studies: results at real companies',
     lead: 'I built both systems myself, from requirements to launch, and I support them now.',
@@ -189,7 +201,7 @@ export const en: Content = {
     price: '$120',
     free: 'Only the first 30-minute call is free. The audit fee is credited to the project.',
     term: 'Plan in 5 working days',
-    payment: 'Payment after we agree on the scope.',
+    payment: 'Paid 100% before the start, once we agree on the scope.',
     payback: 'Before we start, I calculate how many months the automation takes to pay off.',
     cta: 'Book an audit',
     prices: {
@@ -197,7 +209,7 @@ export const en: Content = {
       rows: [
         ['First call, 30 min', 'Free', '2–3 processes worth automating first'],
         ['Audit', '$120', 'Plan in 5 working days; the fee is credited to the project'],
-        ['First automation', 'from $600', 'Working version in 3–5 working days; fixed price per stage'],
+        ['First result', 'from $200', 'One working scenario in a week; then blocks from $200, each paid separately'],
       ],
     },
   },
@@ -232,7 +244,7 @@ export const en: Content = {
   faq: {
     title: 'FAQ',
     items: [
-      ['How much does it cost?', 'The first 30-minute call is free. The audit costs $120, and that amount is credited to the project. The first automation costs from $600. The implementation price is fixed per stage, with no hourly meter.'],
+      ['How much does it cost?', 'The first 30-minute call is free. The audit costs $120, and that amount is credited to the project. The first result, one working scenario in a week, costs from $200. A bigger project is split into weekly blocks from $200: the price of each block is fixed before the start, you pay for each one separately and can stop after any of them.'],
       ['Will AI make up data?', 'AI prepares a draft, a person confirms it. We test quality on your real documents before launch.'],
       ['We already have accounting software or a CRM. Do we have to replace it?', 'No. More often the new part connects to what already works.'],
       ['What if you disappear?', 'The code, access and documentation belong to you. Another developer can support the system.'],
@@ -244,6 +256,7 @@ export const en: Content = {
   contact: {
     title: 'Tell me what takes your team’s time',
     lead: 'One sentence is enough. I will reply and suggest a time to talk.',
+    hours: 'I reply on weekdays, 10:00–17:00 Kyiv time.',
     main: 'Message me on Telegram',
     phone: 'Phone and Viber',
     profiles: 'Profiles',

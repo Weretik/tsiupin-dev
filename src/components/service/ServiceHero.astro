@@ -21,7 +21,7 @@ const home = homePath(t.lang);
     <p class="lead">{s.lead}</p>
     <div class="cta">
       <a class="btn b1" href={telegramUrl} rel="noopener">{t.hero.ctaMain}</a>
-      <a class="price" href="#price">{s.price.from}</a>
+      <a class="price" href="#price">{s.price.from}{s.price.start && <span class="start">{s.price.start}</span>}</a>
     </div>
   </div>
 </section>
@@ -37,4 +37,5 @@ const home = homePath(t.lang);
   .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px; }
   .price { font-weight: 800; font-size: 20px; color: var(--ac); text-decoration: none; }
   .price:hover { text-decoration: underline; }
+  .price .start { display: block; margin-top: 4px; font-size: 16px; color: var(--act); }
 </style>

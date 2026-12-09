@@ -5,6 +5,8 @@
 */
 import Base from '../../layouts/Base.astro';
 import ThemeSwitch from '../layout/ThemeSwitch.astro';
+import FormatChooser from './FormatChooser.astro';
+import FormatProcess from './FormatProcess.astro';
 import LangSwitch from '../layout/LangSwitch.astro';
 import type { Content } from '../../i18n/types';
 import type { FormatsContent } from '../../i18n/formats/types';
@@ -34,13 +36,17 @@ const paths = langPaths((lang) => `${homePath(lang)}formats/`);
         <h1>{f.title}</h1>
         <p class="lead mu">{f.lead}</p>
         <p class="mu small">{f.updated}</p>
+        <FormatChooser f={f} />
         <div class="fmts">
           {f.formats.map((x) => (
-            <article class="card fmt">
+            <article class="card fmt" id={x.id}>
               <h2>{x.name}</h2>
               <p class="price">{x.price}<span class="mu"> · {x.unit}</span></p>
+              <p class="pay">{x.pay}</p>
               <p class="for">{x.for}</p>
               <ul class="inc">{x.includes.map((i) => <li>{i}</li>)}</ul>
+              <p class="exl">{f.excludesLabel}</p>
+              <ul class="exc">{x.excludes.map((i) => <li>{i}</li>)}</ul>
               <ul class="terms mu">{x.terms.map((i) => <li>{i}</li>)}</ul>
             </article>
           ))}
@@ -48,7 +54,9 @@ const paths = langPaths((lang) => `${homePath(lang)}formats/`);
       </div>
     </section>
 
-    <section class="band alt">
+    <FormatProcess f={f} />
+
+    <section class="band" id="plans">
       <div class="w">
         <h2>{f.plans.title}</h2>
         <p class="lead mu">{f.plans.lead}</p>
@@ -69,7 +77,7 @@ const paths = langPaths((lang) => `${homePath(lang)}formats/`);
       </div>
     </section>
 
-    <section class="band">
+    <section class="band alt">
       <div class="w">
         <h2>{f.list.title}</h2>
         <p class="lead mu">{f.list.lead}</p>
@@ -88,7 +96,7 @@ const paths = langPaths((lang) => `${homePath(lang)}formats/`);
       </div>
     </section>
 
-    <section class="band alt">
+    <section class="band">
       <div class="w two">
         <div>
           <h2>{f.payment.title}</h2>
@@ -102,6 +110,7 @@ const paths = langPaths((lang) => `${homePath(lang)}formats/`);
       </div>
     </section>
   </main>
+  <a class="btn b1 sticky" href={telegramUrl} rel="noopener">{f.cta}</a>
 </Base>
 
 <style>
@@ -112,16 +121,22 @@ const paths = langPaths((lang) => `${homePath(lang)}formats/`);
   h1 { margin: 0; }
   .lead { max-width: 62ch; margin: 12px 0 4px; }
   .small { font-size: 14px; }
-  .fmts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  .fmts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  .fmt, #plans { scroll-margin-top: 80px; }
   .fmt { display: grid; align-content: start; gap: 10px; }
   .fmt h2, .plan h3 { margin: 0; font-size: 20px; }
   .price { margin: 0; font-size: 30px; font-weight: 800; color: var(--ac); }
   .price span { font-size: 15px; font-weight: 600; }
   .for { margin: 0; font-weight: 600; }
+  .pay { margin: 0; padding: 6px 10px; border-radius: 8px; background: color-mix(in srgb, var(--ac) 10%, transparent); color: var(--tx, inherit); font-weight: 700; font-size: 15px; }
+  .sticky { display: none; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 6; justify-content: center; box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); }
   ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
   .inc li, .list li { padding-left: 22px; position: relative; }
   .inc li::before, .list li::before { content: '✓'; position: absolute; left: 0; color: var(--ac); font-weight: 800; }
-  .terms { border-top: 1px solid var(--ln); padding-top: 10px; font-size: 14px; }
+  .exl { margin: 4px 0 0; font-weight: 700; font-size: 15px; }
+  .exc li { padding-left: 22px; position: relative; color: var(--mu); }
+  .exc li::before { content: '✕'; position: absolute; left: 0; font-weight: 800; }
+  .terms { border-top: 1px solid var(--ln); padding-top: 10px; font-size: 15px; }
   .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
   .plan { display: grid; gap: 10px; align-content: start; }
   .plan dl { margin: 0; display: grid; gap: 8px; }
@@ -130,7 +145,7 @@ const paths = langPaths((lang) => `${homePath(lang)}formats/`);
   .note { max-width: 80ch; margin-top: 18px; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
   .two h2 { margin-top: 0; }
-  .list3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: 24px; }
+  .list3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: 24px; }
   .list3 h3 { margin: 0 0 4px; font-size: 18px; color: var(--act); }
   .ranges { margin: 16px 0 0; display: grid; gap: 0; }
   .ranges div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ln); }
@@ -143,5 +158,5 @@ const paths = langPaths((lang) => `${homePath(lang)}formats/`);
   .cta { margin-top: 24px; }
   @media (max-width: 1100px) { .fmts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 1100px) { .list3 { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 760px) { .fmts, .plans, .two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .fmts, .plans, .two { grid-template-columns: minmax(0, 1fr); } .sticky { display: inline-flex; } main { padding-bottom: 72px; } }
 </style>

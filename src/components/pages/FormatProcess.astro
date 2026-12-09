@@ -1,0 +1,32 @@
+---
+/* /formats: how the work goes, step by step, and what the client provides. */
+import type { FormatsContent } from '../../i18n/formats/types';
+
+interface Props { f: FormatsContent }
+const { f } = Astro.props;
+---
+
+<section class="band alt">
+  <div class="w two">
+    <div>
+      <h2>{f.process.title}</h2>
+      <ol class="steps">{f.process.steps.map(([step, text]) => <li><b>{step}</b><span class="mu">{text}</span></li>)}</ol>
+    </div>
+    <div>
+      <h2>{f.fromYou.title}</h2>
+      <ul class="you">{f.fromYou.items.map((i) => <li>{i}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
+  h2 { margin-top: 0; }
+  .steps { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 14px; }
+  .steps li { counter-increment: s; display: grid; gap: 2px; padding-left: 40px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: var(--bg); background: var(--ac); }
+  .you { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .you li { padding-left: 22px; position: relative; }
+  .you li::before { content: '✓'; position: absolute; left: 0; color: var(--ac); font-weight: 800; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -54,6 +54,8 @@ export interface Content {
     /** Text of the link to a service page. */
     more: string;
   };
+  /** A real client review: the quote, its author and a link to the original. `note` marks a translation. */
+  review: { title: string; quote: string[]; author: string; role: string; note?: string; source: string; url: string };
   cases: {
     title: string;
     lead: string;
@@ -92,7 +94,8 @@ export interface Content {
   how: { title: string; steps: Pair[]; whyTitle: string; why: Pair[]; photoAlt: string };
   about: { title: string; photoAlt: string; role?: string; paragraphs: string[] };
   faq: { title: string; items: Pair[] };
-  contact: { title: string; lead: string; main: string; phone: string; profiles: string };
+  /** `hours`: when I reply, so a client does not wait for an answer outside them. */
+  contact: { title: string; lead: string; hours: string; main: string; phone: string; profiles: string };
   footer: { line: string };
   notFound: { title: string; back: string };
 }

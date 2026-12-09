@@ -15,6 +15,10 @@ import Offer from '../sections/blocks/Offer.astro';
 import How from '../sections/blocks/How.astro';
 import About from '../sections/blocks/About.astro';
 import Contact from '../sections/blocks/Contact.astro';
+import Review from '../sections/home/Review.astro';
+import FormatChooser from './FormatChooser.astro';
+import { formatsFor } from '../../i18n/formats';
+import { homePath } from '../../i18n/pages';
 
 interface Props { t: Content; page: InnerKey }
 const { t, page } = Astro.props;
@@ -35,15 +39,16 @@ const detailed = page === 'services';
             <li class="card">
               {detailed ? <h2><a href={servicePath(t.lang, s.slug)}>{s.name}</a></h2> : <a href={servicePath(t.lang, s.slug)}>{s.name}</a>}
               {detailed && <p class="mu">{s.lead}</p>}
-              <b>{s.price.from}</b>
+              <b>{s.price.from}{s.price.start && <small>{s.price.start}</small>}</b>
             </li>
           ))}
         </ul>
+        {page === 'prices' && <FormatChooser f={formatsFor[t.lang]} base={`${homePath(t.lang)}formats/`} more={formatsFor[t.lang].more} />}
       </div>
     </section>
   )}
   {page === 'prices' && <Offer t={t} />}
-  {page === 'cases' && <Cases t={t} h1 />}
+  {page === 'cases' && <><Cases t={t} h1 /><Review t={t} /></>}
   {page === 'about' && <><About t={t} h1 /><How t={t} /></>}
   <Contact t={t} h1={page === 'contact'} />
 </PageShell>
@@ -55,6 +60,7 @@ const detailed = page === 'services';
   .svc li { display: grid; gap: 8px; align-content: space-between; }
   .svc a { font-weight: 700; color: var(--act); }
   .svc b { font-size: 22px; color: var(--ac); }
+  .svc small { display: block; margin-top: 4px; font-size: 15px; font-weight: 700; color: var(--act); }
   .detailed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .detailed h2 { font-size: 22px; margin: 0; }
   @media (max-width: 960px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -51,12 +51,13 @@ export const en: ServiceContent = {
     from: 'from $600',
     amount: 600,
     currency: 'USD',
-    note: 'The first automation of one process. The price is fixed per stage before the start, with no hourly meter.',
+    note: 'Full automation of one process. You pay in weekly blocks from $200, each priced before it starts. You can start with one scenario in a week.',
+    start: 'You can start from $200',
     includes: [
       'Requirements, development, tests and launch',
       'First working version in 3–5 working days',
       'Training for your team and a guide',
-      '30 days of free bug fixes after each stage',
+      '30 days of free bug fixes after each block',
     ],
   },
   faq: {

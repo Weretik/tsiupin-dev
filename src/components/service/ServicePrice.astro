@@ -14,6 +14,7 @@ const { t, s, l, others } = Astro.props;
     <div class="card box">
       <h2>{s.price.title}</h2>
       <p class="from">{s.price.from}</p>
+      {s.price.start && <p class="start">{s.price.start}</p>}
       <p class="mu">{s.price.note}</p>
       <ul>{s.price.includes.map((x) => <li>{x}</li>)}</ul>
     </div>
@@ -35,6 +36,7 @@ const { t, s, l, others } = Astro.props;
   .box { display: grid; gap: 12px; padding: clamp(20px, 3vw, 32px); border-color: color-mix(in srgb, var(--ac) 55%, var(--ln)); }
   .box h2 { margin: 0; font-size: 22px; }
   .from { font-size: clamp(32px, 4vw, 44px); font-weight: 800; color: var(--ac); }
+  .start { margin: -6px 0 0; font-weight: 700; color: var(--act); }
   ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
   li { padding-left: 22px; position: relative; }
   li::before { content: '✓'; position: absolute; left: 0; color: var(--ac); font-weight: 800; }

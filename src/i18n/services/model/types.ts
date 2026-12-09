@@ -34,6 +34,8 @@ export interface ServiceContent {
     amount: number;
     currency: 'UAH' | 'USD';
     note: string;
+    /** Optional cheaper way to start, shown under the price, for example «Почати можна від 8 000 грн». */
+    start?: string;
     includes: string[];
   };
   faq: { title: string; items: Pair[] };
