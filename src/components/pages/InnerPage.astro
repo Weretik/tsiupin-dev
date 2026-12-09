@@ -15,6 +15,9 @@ import Offer from '../sections/blocks/Offer.astro';
 import How from '../sections/blocks/How.astro';
 import About from '../sections/blocks/About.astro';
 import Contact from '../sections/blocks/Contact.astro';
+import FormatChooser from './FormatChooser.astro';
+import { formatsFor } from '../../i18n/formats';
+import { homePath } from '../../i18n/pages';
 
 interface Props { t: Content; page: InnerKey }
 const { t, page } = Astro.props;
@@ -39,6 +42,7 @@ const detailed = page === 'services';
             </li>
           ))}
         </ul>
+        {page === 'prices' && <FormatChooser f={formatsFor[t.lang]} base={`${homePath(t.lang)}formats/`} more={formatsFor[t.lang].more} />}
       </div>
     </section>
   )}

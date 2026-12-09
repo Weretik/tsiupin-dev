@@ -189,7 +189,7 @@ export const en: Content = {
     price: '$120',
     free: 'Only the first 30-minute call is free. The audit fee is credited to the project.',
     term: 'Plan in 5 working days',
-    payment: 'Payment after we agree on the scope.',
+    payment: 'Paid 100% before the start, once we agree on the scope.',
     payback: 'Before we start, I calculate how many months the automation takes to pay off.',
     cta: 'Book an audit',
     prices: {

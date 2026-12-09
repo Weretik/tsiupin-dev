@@ -5,6 +5,8 @@ export interface Format {
   id: string;
   name: string;
   price: string;
+  /** How and when this format is paid, shown under the price. */
+  pay: string;
   unit: string;
   for: string;
   includes: string[];
@@ -28,4 +30,6 @@ export interface FormatsContent {
   payment: { title: string; items: string[] };
   notIncluded: { title: string; items: string[] };
   cta: string;
+  /** Link text from the prices page to /formats. */
+  more: string;
 }
