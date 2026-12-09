@@ -27,9 +27,9 @@ export const pageMeta: Record<Lang, PagesMeta> = {
     },
     prices: {
       title: 'Ціни на автоматизацію бізнес-процесів і ШІ — Віталій Цюпін',
-      description: 'Скільки коштує автоматизація: перша розмова безкоштовно, аудит 5 000 грн з планом за 5 робочих днів, перша автоматизація від 25 000 грн, ціна за етап.',
+      description: 'Скільки коштує автоматизація: перша розмова безкоштовно, аудит 5 000 грн з планом за 5 робочих днів, перший результат за тиждень від 8 000 грн, далі оплата блоками.',
       h1: 'Ціни на автоматизацію і впровадження ШІ',
-      lead: 'Ціна фіксується за етап до старту, без погодинного «лічильника». Починаємо з безкоштовної розмови на 30 хвилин.',
+      lead: 'Не треба платити все одразу: ціну кожного тижневого блоку фіксую до старту, і ви платите за кожен окремо. Починаємо з безкоштовної розмови на 30 хвилин.',
     },
     about: {
       title: 'Про мене: розробник бізнес-систем — Віталій Цюпін',
@@ -53,9 +53,9 @@ export const pageMeta: Record<Lang, PagesMeta> = {
     },
     prices: {
       title: 'Business automation and AI prices — Vitaliy Tsiupin',
-      description: 'What automation costs: a free first call, a $120 process audit with a plan in 5 working days, and the first automation from $600 at a fixed price per stage.',
+      description: 'What automation costs: a free first call, a $120 process audit with a plan in 5 working days, a first result in one week from $200, then payment in blocks.',
       h1: 'Prices for automation and AI integration',
-      lead: 'The price is fixed per stage before the start, with no hourly meter. We start with a free 30-minute call.',
+      lead: 'No need to pay everything at once: each weekly block has a fixed price agreed before the start, and you pay for each one separately. We start with a free 30-minute call.',
     },
     about: {
       title: 'About Vitaliy Tsiupin, business systems developer',
@@ -79,9 +79,9 @@ export const pageMeta: Record<Lang, PagesMeta> = {
     },
     prices: {
       title: 'Цены на автоматизацию бизнес-процессов и ИИ — Виталий Цюпин',
-      description: 'Сколько стоит автоматизация: первый разговор бесплатно, аудит 5 000 грн с планом за 5 рабочих дней, первая автоматизация от 25 000 грн, цена за этап.',
+      description: 'Сколько стоит автоматизация: первый разговор бесплатно, аудит 5 000 грн с планом за 5 рабочих дней, первый результат за неделю от 8 000 грн, дальше оплата блоками.',
       h1: 'Цены на автоматизацию и внедрение ИИ',
-      lead: 'Цена фиксируется за этап до старта, без почасового «счётчика». Начинаем с бесплатного разговора на 30 минут.',
+      lead: 'Не нужно платить всё сразу: цену каждого недельного блока фиксирую до старта, и вы платите за каждый отдельно. Начинаем с бесплатного разговора на 30 минут.',
     },
     about: {
       title: 'Обо мне: разработчик бизнес-систем — Виталий Цюпин',

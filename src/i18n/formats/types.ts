@@ -1,6 +1,8 @@
 // Shape of the hidden /formats page texts (work formats and prices).
 
 export interface Format {
+  /** Anchor id of the card, the same in every language. */
+  id: string;
   name: string;
   price: string;
   unit: string;
@@ -15,6 +17,8 @@ export interface FormatsContent {
   title: string;
   lead: string;
   updated: string;
+  /** «Where to start»: [situation, format to pick, anchor id of the card or section]. */
+  choose: { title: string; rows: [string, string, string][] };
   formats: Format[];
   plans: { title: string; lead: string; rows: { name: string; price: string; hours: string; reply: string; extra: string }[]; cols: [string, string, string, string]; note: string };
   /** The full price list by direction: [service, price]. */
