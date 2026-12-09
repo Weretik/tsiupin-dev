@@ -89,7 +89,7 @@ export interface Content {
     cta: string;
     prices: { title: string; rows: [string, string, string][] };
   };
-  how: { title: string; steps: Pair[]; whyTitle: string; why: Pair[] };
+  how: { title: string; steps: Pair[]; whyTitle: string; why: Pair[]; photoAlt: string };
   about: { title: string; photoAlt: string; role?: string; paragraphs: string[] };
   faq: { title: string; items: Pair[] };
   contact: { title: string; lead: string; main: string; phone: string; profiles: string };

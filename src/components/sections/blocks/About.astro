@@ -11,7 +11,7 @@ const Title = h1 ? 'h1' : 'h2';
 
 <section class="band" id="about">
   <div class="w about">
-    <img src="/vitaliy.webp" alt={t.about.photoAlt} width="640" height="640" loading="lazy" decoding="async" />
+    <img src="/vitaliy.webp" alt={t.about.photoAlt} width="640" height="800" loading="lazy" decoding="async" />
     <div>
       <Title>{t.about.title}</Title>
       {t.about.role && <p class="role"><b>{t.about.photoAlt}</b> · {t.about.role}</p>}
@@ -22,7 +22,7 @@ const Title = h1 ? 'h1' : 'h2';
 
 <style>
   .about { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
-  img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 18px; border: 1px solid var(--ln); }
+  img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; border: 1px solid var(--ln); }
   .role { color: var(--act); }
   p { color: var(--mu); font-size: 17px; max-width: 64ch; margin-top: 14px; }
   @media (max-width: 720px) { .about { grid-template-columns: minmax(0, 1fr); } img { max-width: 280px; } }

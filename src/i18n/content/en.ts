@@ -204,6 +204,7 @@ export const en: Content = {
   how: {
     title: 'How we work',
     whyTitle: 'Why it is easier with me',
+    photoAlt: 'Vitaliy Tsiupin explains a system diagram on a whiteboard: web app, API, auth and database',
     steps: [
       ['Free call, 30 min', 'I name 2–3 processes worth automating first.'],
       ['Paid audit, $120', '2 one-hour meetings and a written plan in 5 working days: hours saved, cost, timeline, payback in months.'],
