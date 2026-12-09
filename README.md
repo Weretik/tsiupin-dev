@@ -82,7 +82,7 @@ To change a text, edit it in every language file (uk, en, ru).
 - Every page has its own title, description and H1 for its search query (`meta` in `src/i18n/content/<lang>.ts` and `src/i18n/page-meta.ts`,
   `meta` in each service file). Service pages add JSON-LD `Service` with the minimum price, `BreadcrumbList` and
   `FAQPage`; inner pages `WebPage` / `AboutPage` / `ContactPage` with `BreadcrumbList`.
-- `src/layouts/Base.astro`: canonical (from the page's `paths`), hreflang `uk` / `en` / `ru` / `x-default`, Open Graph (a card per page in `public/og/`, made by `npm run og:images`; `public/og.jpg` for hidden pages, 1200×630),
+- `src/layouts/Base.astro`: canonical (from the page's `paths`), hreflang `uk` / `en` / `ru` / `x-default`, Open Graph (a card per page in `public/og/v2/`, made by `npm run og:images`; the home card for hidden pages, 1200×630),
   JSON-LD from `src/seo/` (home: `Person`, `ProfessionalService` with the audit offer, `FAQPage`, `WebSite`), font preload. The 404 page is `noindex`
   without canonical or JSON-LD, and Cloudflare returns it with status 404 (`not_found_handling`).
 - `@astrojs/sitemap` writes `sitemap-index.xml` with hreflang links; `public/robots.txt` points to it.

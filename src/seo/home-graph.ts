@@ -3,6 +3,7 @@ import { contacts } from '../data/contacts';
 import { serviceFor, servicesFor, servicePath } from '../i18n/services/model/list';
 import { homePath, langs } from '../i18n/pages';
 import { personNode, personId, site, ukHome } from './person';
+import { ogDefaultPath } from './og-image';
 
 /** JSON-LD graph of the home page: the owner, his service with the audit offer, the FAQ and the website. */
 export const homeGraph = (t: Content): object[] => {
@@ -16,7 +17,7 @@ export const homeGraph = (t: Content): object[] => {
       name: t.meta.title,
       description: t.meta.description,
       url: canonical,
-      image: `${site}/og.jpg`,
+      image: `${site}${ogDefaultPath}`,
       telephone: contacts.phone,
       email: contacts.email,
       areaServed: { '@type': 'Country', name: 'Ukraine' },
