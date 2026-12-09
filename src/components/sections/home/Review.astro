@@ -13,7 +13,7 @@ const r = t.review;
       <h2>{r.title}</h2>
       <blockquote>{r.quote.map((p) => <p>{p}</p>)}</blockquote>
       <figcaption>
-        <b>{r.author}</b>, {r.role}
+        <span><b>{r.author}</b>, {r.role}</span>
         <span class="mu">{r.note && <>{r.note} · </>}<a href={r.url} rel="noopener">{r.source}</a></span>
       </figcaption>
     </figure>
