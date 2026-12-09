@@ -1,6 +1,6 @@
 import type { ServiceContent } from '../../model/types';
 
-// The audit offer from the home page (offer, how) and /formats; the case shows the Brevi result as an example.
+// The audit offer from the home page (offer, how) and /prices; the case shows the Brevi result as an example.
 export const uk: ServiceContent = {
   slug: 'process-audit',
   meta: {

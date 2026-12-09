@@ -1,0 +1,45 @@
+---
+/* The price list in sub-tabs: the services with their «from» prices first, then each direction of typical tasks. */
+import type { Content } from '../../i18n/types';
+import type { FormatsContent } from '../../i18n/formats/types';
+import { servicesFor, servicePath } from '../../i18n/services/model/list';
+
+interface Props { t: Content; f: FormatsContent }
+const { t, f } = Astro.props;
+const groups = [{ id: 'services', title: f.servicesTab }, ...f.list.groups.map((g, i) => ({ id: `group-${i + 1}`, title: g.title }))];
+---
+
+<p class="mu lead">{f.list.lead}</p>
+<div data-tabs data-default="0">
+  <div class="pt-bar pt-pills" role="tablist" aria-label={f.list.title} hidden>
+    {groups.map((g) => <button type="button" role="tab" id={`tab-${g.id}`} aria-controls={g.id} aria-selected="false" tabindex="-1">{g.title}</button>)}
+  </div>
+  <div class="pt-panel" id="services" data-panel>
+    <h3 class="pt-fallback">{f.servicesTab}</h3>
+    <dl class="ranges">
+      {servicesFor(t.lang).map((s) => (
+        <div><dt><a href={servicePath(t.lang, s.slug)}>{s.name} →</a>{s.price.start && <small class="mu">{s.price.start}</small>}</dt><dd>{s.price.from}</dd></div>
+      ))}
+    </dl>
+  </div>
+  {f.list.groups.map((g, i) => (
+    <div class="pt-panel" id={`group-${i + 1}`} data-panel>
+      <h3 class="pt-fallback">{g.title}</h3>
+      {g.note && <p class="gnote">{g.note}</p>}
+      <dl class="ranges">{g.rows.map(([n, p]) => <div><dt>{n}</dt><dd>{p}</dd></div>)}</dl>
+    </div>
+  ))}
+</div>
+
+<style>
+  .lead { max-width: 70ch; margin: 0 0 16px; }
+  .ranges { margin: 0; display: grid; border: 1px solid var(--ln); border-radius: 14px; padding: 2px 18px; background: var(--bg); }
+  .ranges div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ln); }
+  .ranges div:last-child { border-bottom: 0; }
+  .ranges dt { min-width: 0; }
+  .ranges dt a { font-weight: 700; color: var(--act); }
+  .ranges dt small { display: block; margin-top: 2px; font-size: 14px; }
+  .ranges dd { flex: none; margin: 0; font-weight: 800; color: var(--ac); white-space: nowrap; }
+  .gnote { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--acs); color: var(--act); font-weight: 600; }
+  @media (max-width: 760px) { .ranges div { flex-direction: column; gap: 2px; } .ranges dd { white-space: normal; } }
+</style>

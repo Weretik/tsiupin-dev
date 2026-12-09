@@ -1,0 +1,33 @@
+---
+/* Two tabs of the prices page: how the work goes (steps, what the client provides) or payment (terms, paid separately). */
+import type { FormatsContent } from '../../i18n/formats/types';
+
+interface Props { f: FormatsContent; part: 'work' | 'pay' }
+const { f, part } = Astro.props;
+const [a, b] = part === 'work' ? [f.process.title, f.fromYou.title] : [f.payment.title, f.notIncluded.title];
+---
+
+<div class="two">
+  <div>
+    <h3>{a}</h3>
+    {part === 'work'
+      ? <ol class="steps">{f.process.steps.map(([step, text]) => <li><b>{step}</b><span class="mu">{text}</span></li>)}</ol>
+      : <ul class="list">{f.payment.items.map((i) => <li>{i}</li>)}</ul>}
+  </div>
+  <div>
+    <h3>{b}</h3>
+    <ul class="list">{(part === 'work' ? f.fromYou.items : f.notIncluded.items).map((i) => <li>{i}</li>)}</ul>
+  </div>
+</div>
+
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
+  h3 { margin: 0 0 12px; font-size: 22px; }
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 14px; }
+  .steps li { counter-increment: s; display: grid; gap: 2px; padding-left: 40px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: var(--bg); background: var(--ac); }
+  .list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .list li { padding-left: 22px; position: relative; }
+  .list li::before { content: '✓'; position: absolute; left: 0; color: var(--ac); font-weight: 800; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>

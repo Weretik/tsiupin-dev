@@ -1,6 +1,6 @@
 import type { ServiceContent } from '../../model/types';
 
-// Figures are the Brevi case on the home page (src/i18n/content/); prices match /formats and the home page.
+// Figures are the Brevi case on the home page (src/i18n/content/); prices match /prices and the home page.
 export const uk: ServiceContent = {
   slug: 'ai-automation',
   meta: {

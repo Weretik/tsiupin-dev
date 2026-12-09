@@ -1,6 +1,6 @@
 import type { ServiceContent } from '../../model/types';
 
-// Figures are the Brevi and Class Kedr cases on the home page; prices match /formats («CRM або адмінка під ваш процес»).
+// Figures are the Brevi and Class Kedr cases on the home page; prices match /prices («CRM або адмінка під ваш процес»).
 export const uk: ServiceContent = {
   slug: 'crm-system',
   meta: {

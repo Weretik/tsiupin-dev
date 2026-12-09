@@ -1,0 +1,143 @@
+---
+/*
+  The prices page body. A summary that needs no clicks (services with «from» prices, key prices as links), then four
+  tabs with the details: where to start, price list, how we work, payment. Every panel stays in the HTML, so search
+  engines read all of it; without JavaScript the tab bars stay hidden and all panels show one after another.
+*/
+import type { Content } from '../../i18n/types';
+import { formatsFor, keyTargets } from '../../i18n/formats';
+import { pageMeta } from '../../i18n/page-meta';
+import { servicesFor, servicePath } from '../../i18n/services/model/list';
+import PriceStart from './PriceStart.astro';
+import PriceList from './PriceList.astro';
+import PriceTerms from './PriceTerms.astro';
+
+interface Props { t: Content }
+const { t } = Astro.props;
+const f = formatsFor[t.lang];
+const meta = pageMeta[t.lang].prices;
+const tabs = (['start', 'list', 'work', 'pay'] as const).map((id) => ({ id, label: f.tabs[id] }));
+---
+
+<section class="band intro">
+  <div class="w">
+    <h1>{meta.h1}</h1>
+    <p class="lead">{meta.lead}</p>
+    <ul class="svc">
+      {servicesFor(t.lang).map((s) => (
+        <li class="card">
+          <a href={servicePath(t.lang, s.slug)}>{s.name}</a>
+          <b>{s.price.from}</b>
+          {s.price.start && <small>{s.price.start}</small>}
+        </li>
+      ))}
+    </ul>
+    <ul class="key">{f.key.map((k, i) => <li><a href={`#${keyTargets[i]}`}>{k}</a></li>)}</ul>
+    <p class="mu small">{f.updated}</p>
+  </div>
+</section>
+
+<section class="band details">
+  <div class="w" data-tabs data-default="0" data-main>
+    <div class="pt-bar pt-main" role="tablist" aria-label={meta.h1} hidden>
+      {tabs.map((x) => <button type="button" role="tab" id={`tab-${x.id}`} aria-controls={x.id} aria-selected="false" tabindex="-1">{x.label}</button>)}
+    </div>
+    <div class="pt-panel" id="start" data-panel><h2 class="pt-fallback">{f.tabs.start}</h2><PriceStart f={f} /></div>
+    <div class="pt-panel" id="list" data-panel><h2 class="pt-fallback">{f.list.title}</h2><PriceList t={t} f={f} /></div>
+    <div class="pt-panel" id="work" data-panel><h2 class="pt-fallback">{f.tabs.work}</h2><PriceTerms f={f} part="work" /></div>
+    <div class="pt-panel" id="pay" data-panel><h2 class="pt-fallback">{f.tabs.pay}</h2><PriceTerms f={f} part="pay" /></div>
+  </div>
+</section>
+
+<script>
+  const wraps = [...document.querySelectorAll<HTMLElement>('[data-tabs]')];
+  const tabsOf = (w: HTMLElement) => [...w.querySelectorAll<HTMLButtonElement>(':scope > [role="tablist"] > [role="tab"]')];
+  const select = (w: HTMLElement, i: number, focus = false) => {
+    tabsOf(w).forEach((b, j) => {
+      b.setAttribute('aria-selected', String(i === j));
+      b.tabIndex = i === j ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')!)?.classList.toggle('on', i === j);
+    });
+    if (focus) tabsOf(w)[i].focus();
+  };
+  wraps.forEach((w) => {
+    const tabs = tabsOf(w);
+    tabs.forEach((b, i) => {
+      const p = document.getElementById(b.getAttribute('aria-controls')!)!;
+      p.setAttribute('role', 'tabpanel');
+      p.setAttribute('aria-labelledby', b.id);
+      b.addEventListener('click', () => { select(w, i); history.replaceState(null, '', `#${p.id}`); });
+      b.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const next = ({ ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 } as Record<string, number>)[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        select(w, next, true);
+      });
+    });
+    w.querySelector<HTMLElement>(':scope > [role="tablist"]')!.hidden = false;
+    w.classList.add('tabbed');
+    select(w, Number(w.dataset.default ?? 0));
+  });
+  /** Opens every tab on the way to an anchor (a tab, a situation, a format card) and scrolls to it. */
+  const open = (id: string, scroll: boolean) => {
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    for (let el: HTMLElement | null = target; el; el = el.parentElement) {
+      if (!el.matches('[data-panel]')) continue;
+      const tab = document.querySelector<HTMLButtonElement>(`[role="tab"][aria-controls="${el.id}"]`);
+      const w = tab?.closest<HTMLElement>('[data-tabs]');
+      if (tab && w) select(w, tabsOf(w).indexOf(tab));
+    }
+    if (scroll) (target.matches('[data-panel]') ? document.querySelector('[data-main]')! : target).scrollIntoView({ block: 'start' });
+  };
+  open(decodeURIComponent(location.hash.slice(1)), true);
+  window.addEventListener('hashchange', () => open(decodeURIComponent(location.hash.slice(1)), true));
+</script>
+
+<style>
+  .intro { padding-bottom: clamp(16px, 2vw, 24px); }
+  .intro .lead { margin-top: 14px; }
+  .svc { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .svc li { display: grid; gap: 8px; align-content: start; grid-template-rows: auto auto 1fr; }
+  .svc a { font-weight: 700; color: var(--act); }
+  .svc b { font-size: 22px; color: var(--ac); }
+  .svc small { display: block; margin-top: -4px; font-size: 15px; font-weight: 700; color: var(--act); }
+  .key { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .key a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--acs); color: var(--act); font-weight: 700; text-decoration: none; }
+  .key a:hover { text-decoration: underline; }
+  .small { font-size: 14px; margin: 10px 0 0; }
+  .details { padding-top: 8px; }
+  [data-main] { scroll-margin-top: 80px; }
+  :global(.pt-bar) { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+  :global(.pt-bar button) { min-height: 44px; font: inherit; font-weight: 700; cursor: pointer; color: var(--mu); background: transparent; }
+  :global(.pt-main) { gap: 0; border-bottom: 1px solid var(--ln); }
+  :global(.pt-main button) { padding: 0 18px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  :global(.pt-main button[aria-selected='true']) { color: var(--act); border-bottom-color: var(--ac); }
+  :global(.pt-pills button) { padding: 0 18px; border: 1px solid var(--ln); border-radius: 999px; }
+  :global(.pt-pills button[aria-selected='true']), :global(.pt-seg button[aria-selected='true']) { background: var(--acs); border-color: var(--ac); color: var(--act); }
+  :global(.pt-seg) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  :global(.pt-seg button) { display: grid; gap: 2px; text-align: left; padding: 14px 16px; border: 1px solid var(--ln); border-radius: 14px; }
+  :global(.pt-seg button b) { color: var(--ink); font-size: 17px; }
+  :global(.pt-seg button small) { font-weight: 500; font-size: 14px; }
+  :global(.pt-bar button:hover) { color: var(--ink); border-color: var(--ac); }
+  :global(.pt-bar button:focus-visible) { outline: 2px solid var(--ac); outline-offset: 2px; }
+  :global(.pt-fallback) { margin: 0 0 14px; }
+  :global(.tabbed > .pt-panel) { display: none; }
+  :global(.tabbed > .pt-panel.on) { display: block; }
+  :global(.tabbed > .pt-panel > .pt-fallback) { display: none; }
+  @media (max-width: 960px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    :global(.pt-main) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border: 0; }
+    :global(.pt-main button) { border: 1px solid var(--ln); border-radius: 10px; margin: 0; }
+    :global(.pt-main button[aria-selected='true']) { background: var(--acs); border-color: var(--ac); }
+    :global(.pt-seg) { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .svc { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .svc li { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: none; align-items: baseline; gap: 2px 12px; padding: 12px 14px; }
+    .svc b { font-size: 18px; }
+    .svc small { grid-column: 1 / -1; margin: 0; font-size: 13px; }
+    .key a { min-height: 36px; font-size: 14px; }
+  }
+</style>

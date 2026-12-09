@@ -1,0 +1,7 @@
+# The work formats and the full price list moved into the prices page (tabs); old links sent to clients keep working.
+/formats /prices/ 301
+/formats/ /prices/ 301
+/en/formats /en/prices/ 301
+/en/formats/ /en/prices/ 301
+/ru/formats /ru/prices/ 301
+/ru/formats/ /ru/prices/ 301

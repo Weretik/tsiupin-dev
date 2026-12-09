@@ -1,8 +1,8 @@
 ---
 /*
   The inner pages in one template: the services hub (/services) and the menu pages (/cases, /prices, /about,
-  /contact). Each key picks its sections; the page's own block carries the H1. The services hub and the prices page
-  open with an intro (H1, lead) and the list of services with their prices.
+  /contact). Each key picks its sections; the page's own block carries the H1. The services hub opens with an intro
+  (H1, lead) and the list of services with their prices; the prices page has its own body with tabs.
 */
 import type { Content } from '../../i18n/types';
 import { langPaths, pagePath, type InnerKey } from '../../i18n/pages';
@@ -11,20 +11,17 @@ import { servicesFor, servicePath } from '../../i18n/services/model/list';
 import { pageGraph } from '../../seo/page-graph';
 import PageShell from '../layout/PageShell.astro';
 import Cases from '../sections/blocks/Cases.astro';
-import Offer from '../sections/blocks/Offer.astro';
 import How from '../sections/blocks/How.astro';
 import About from '../sections/blocks/About.astro';
 import Contact from '../sections/blocks/Contact.astro';
 import Review from '../sections/home/Review.astro';
-import FormatChooser from './FormatChooser.astro';
-import { formatsFor } from '../../i18n/formats';
-import { homePath } from '../../i18n/pages';
+import PricesTabs from '../prices/PricesTabs.astro';
 
 interface Props { t: Content; page: InnerKey }
 const { t, page } = Astro.props;
 const meta = pageMeta[t.lang][page];
 const paths = langPaths((lang) => pagePath(lang, page));
-const intro = page === 'services' || page === 'prices' ? pageMeta[t.lang][page] : undefined;
+const intro = page === 'services' ? pageMeta[t.lang][page] : undefined;
 const detailed = page === 'services';
 ---
 
@@ -43,11 +40,10 @@ const detailed = page === 'services';
             </li>
           ))}
         </ul>
-        {page === 'prices' && <FormatChooser f={formatsFor[t.lang]} base={`${homePath(t.lang)}formats/`} more={formatsFor[t.lang].more} />}
       </div>
     </section>
   )}
-  {page === 'prices' && <Offer t={t} />}
+  {page === 'prices' && <PricesTabs t={t} />}
   {page === 'cases' && <><Cases t={t} h1 /><Review t={t} /></>}
   {page === 'about' && <><About t={t} h1 /><How t={t} /></>}
   <Contact t={t} h1={page === 'contact'} />

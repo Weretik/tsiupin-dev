@@ -58,12 +58,13 @@ npm run preview   # serve dist/ locally
 | Path | What |
 | --- | --- |
 | `src/i18n/content/` | Texts of the home and inner pages, one file per language, same shape (`src/i18n/types.ts`) |
-| `src/i18n/formats/` | Texts of the hidden `/formats` page, one file per language |
+| `src/i18n/formats/` | Texts of the prices page (formats, price list, payment), one file per language |
 | `src/i18n/pages.ts` | Languages (`langs`, `locales`), page keys and paths in every language |
 | `src/i18n/services/` | Service pages: `texts/<service>/` one file per language, `model/` types, labels, list |
 | `src/data/contacts.ts` | Phone, Telegram, e-mail, LinkedIn, GitHub |
 | `src/components/layout/` | Page frame, header, main menu, footer, theme button |
-| `src/components/pages/` | Templates of the home page, the inner pages and `/formats` |
+| `src/components/pages/` | Templates of the home page and the inner pages |
+| `src/components/prices/` | The prices page: summary and tabs |
 | `src/components/sections/` | `home/` sections of the home page, `blocks/` sections used on several pages |
 | `src/components/service/` | Service page template and its sections |
 | `src/pages/` | Routes; `[...service].astro` and `[...page].astro` build the service and inner pages in every language |

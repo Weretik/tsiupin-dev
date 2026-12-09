@@ -1,0 +1,33 @@
+---
+/* «Where to start»: the client picks a situation and sees only its formats (and the subscription when it fits). */
+import type { FormatsContent } from '../../i18n/formats/types';
+import FormatCard from './FormatCard.astro';
+import PricePlans from './PricePlans.astro';
+
+interface Props { f: FormatsContent }
+const { f } = Astro.props;
+const byId = (id: string) => f.formats.find((x) => x.id === id)!;
+---
+
+<div data-tabs data-default="1">
+  <div class="pt-bar pt-seg" role="tablist" aria-label={f.tabs.start} hidden>
+    {f.situations.map((s) => (
+      <button type="button" role="tab" id={`tab-${s.id}`} aria-controls={s.id} aria-selected="false" tabindex="-1">
+        <b>{s.title}</b><small>{s.sub}</small>
+      </button>
+    ))}
+  </div>
+  {f.situations.map((s) => (
+    <div class="pt-panel sit" id={s.id} data-panel>
+      <h3 class="pt-fallback">{s.title}</h3>
+      <div class="fmts">{s.formats.map((id) => <FormatCard x={byId(id)} excludesLabel={f.excludesLabel} />)}</div>
+      {s.plans && <PricePlans f={f} />}
+    </div>
+  ))}
+</div>
+
+<style>
+  .fmts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .sit + .sit { margin-top: 28px; }
+  @media (max-width: 760px) { .fmts { grid-template-columns: minmax(0, 1fr); } }
+</style>

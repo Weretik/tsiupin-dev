@@ -1,6 +1,6 @@
 import type { ServiceContent } from '../../model/types';
 
-// Figures are the Kedr and Brevi cases on the home page; prices match /formats («Сайт-каталог»).
+// Figures are the Kedr and Brevi cases on the home page; prices match /prices («Сайт-каталог»).
 export const en: ServiceContent = {
   slug: 'catalog-site',
   meta: {
