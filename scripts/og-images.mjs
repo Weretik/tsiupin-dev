@@ -28,7 +28,8 @@ const pages = (dir) =>
     return statSync(full).isDirectory() ? pages(full) : n === 'index.html' ? [full] : [];
   });
 
-const text = (html) => html.replace(/<[^>]+>/g, '').replace(/&nbsp;| /g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, '’').replace(/&quot;/g, '"').trim();
+// Keeps no-break spaces and joins number ranges (5–10), so a title never breaks inside them.
+const text = (html) => html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '\u00a0').replace(/(\d)–(\d)/g, '$1–\u2060$2').replace(/&amp;/g, '&').replace(/&#39;/g, '’').replace(/&quot;/g, '"').trim();
 
 const card = (title, sign) => `<!doctype html><html><head><style>
 @font-face { font-family: M; src: ${font('latin')}; unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; }
@@ -39,7 +40,7 @@ body { width: 1200px; height: 630px; font-family: M, sans-serif; color: #F1F5F9;
 .t { flex: 1; } .bar { width: 120px; height: 6px; border-radius: 3px; background: #38BDF8; margin-bottom: 36px; }
 h1 { font-size: ${title.length > 70 ? 46 : 56}px; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; }
 p { margin-top: 32px; font-size: 26px; color: #94A3B8; } b { color: #38BDF8; }
-img { width: 300px; height: 300px; object-fit: cover; border-radius: 20px; border: 2px solid #1E293B; }
+img { width: 264px; height: 330px; object-fit: cover; border-radius: 20px; border: 2px solid #1E293B; }
 </style></head><body><div class="t"><div class="bar"></div><h1>${title}</h1><p>${sign} · <b>tsiupin.dev</b></p></div><img src="${photo}"></body></html>`;
 
 mkdirSync(out, { recursive: true });
