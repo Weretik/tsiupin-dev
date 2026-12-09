@@ -6,7 +6,7 @@ export const en: ServiceContent = {
   meta: {
     title: 'Fast SEO catalog website for manufacturers, PageSpeed 100',
     description:
-      'A fast catalog website with technical SEO for manufacturers and wholesale: PageSpeed 100, 85 → 417 pages in Google in a month at Class Kedr. In blocks from $200.',
+      'A fast catalog website with technical SEO for manufacturers and wholesale: PageSpeed 100, 85 → 417 pages in Google in a month at Class Kedr. In blocks from $200.',
   },
   name: 'SEO catalog website',
   serviceType: 'Catalog website development with technical SEO',
@@ -53,11 +53,11 @@ export const en: ServiceContent = {
   },
   price: {
     title: 'How much a catalog website costs',
-    from: 'from $2,000',
+    from: 'from $2,000',
     amount: 2000,
     currency: 'USD',
     note: 'A catalog website or an online store with technical SEO. I fix the exact amount after a call, once I see the catalog size.',
-    start: 'You can pay in blocks from $200',
+    start: 'You can pay in blocks from $200',
     includes: [
       'A catalog from your system’s admin panel',
       'Technical SEO, structured data and a sitemap',

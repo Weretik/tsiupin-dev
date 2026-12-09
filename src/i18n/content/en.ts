@@ -69,7 +69,7 @@ export const en: Content = {
         title: 'Website and Google',
         page: 'catalog-site',
         items: [
-          ['The website exists, but Google barely shows it, and the catalog and prices are updated by hand.', 'Technical SEO and a catalog fed from the system: one client went from 85 to 417 pages in Google in a month.'],
+          ['The website exists, but Google barely shows it, and the catalog and prices are updated by hand.', 'Technical SEO and a catalog fed from the system: one client went from 85 to 417 pages in Google in a month.'],
         ],
       },
     ],
@@ -209,7 +209,7 @@ export const en: Content = {
       rows: [
         ['First call, 30 min', 'Free', '2–3 processes worth automating first'],
         ['Audit', '$120', 'Plan in 5 working days; the fee is credited to the project'],
-        ['First result', 'from $200', 'One working scenario in a week; then blocks from $200, each paid separately'],
+        ['First result', 'from $200', 'One working scenario in a week; then blocks from $200, each paid separately'],
       ],
     },
   },
@@ -244,7 +244,7 @@ export const en: Content = {
   faq: {
     title: 'FAQ',
     items: [
-      ['How much does it cost?', 'The first 30-minute call is free. The audit costs $120, and that amount is credited to the project. The first result, one working scenario in a week, costs from $200. A bigger project is split into weekly blocks from $200: the price of each block is fixed before the start, you pay for each one separately and can stop after any of them.'],
+      ['How much does it cost?', 'The first 30-minute call is free. The audit costs $120, and that amount is credited to the project. The first result, one working scenario in a week, costs from $200. A bigger project is split into weekly blocks from $200: the price of each block is fixed before the start, you pay for each one separately and can stop after any of them.'],
       ['Will AI make up data?', 'AI prepares a draft, a person confirms it. We test quality on your real documents before launch.'],
       ['We already have accounting software or a CRM. Do we have to replace it?', 'No. More often the new part connects to what already works.'],
       ['What if you disappear?', 'The code, access and documentation belong to you. Another developer can support the system.'],

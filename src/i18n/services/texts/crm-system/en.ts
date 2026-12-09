@@ -6,7 +6,7 @@ export const en: ServiceContent = {
   meta: {
     title: 'Custom accounting system and CRM for manufacturers',
     description:
-      'A custom accounting system and CRM for your process: orders, clients, stock, production, prices and quotes. A workwear maker left Google Sheets. In blocks from $200.',
+      'A custom accounting system and CRM for your process: orders, clients, stock, production, prices and quotes. A workwear maker left Google Sheets. In blocks from $200.',
   },
   name: 'Accounting system and CRM',
   serviceType: 'Custom accounting system and CRM development',
@@ -53,11 +53,11 @@ export const en: ServiceContent = {
   },
   price: {
     title: 'How much a custom CRM costs',
-    from: 'from $3,000',
+    from: 'from $3,000',
     amount: 3000,
     currency: 'USD',
     note: 'A CRM or admin panel for your process, 1–2 modules. A larger accounting system is built in weekly blocks, each priced before it starts.',
-    start: 'You can pay in blocks from $200',
+    start: 'You can pay in blocks from $200',
     includes: [
       'Requirements, development, tests and launch',
       'Roles and access rights for the team',
