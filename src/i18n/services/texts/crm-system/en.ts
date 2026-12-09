@@ -56,12 +56,12 @@ export const en: ServiceContent = {
     from: 'from $3,000',
     amount: 3000,
     currency: 'USD',
-    note: 'A CRM or admin panel for your process, 1–2 modules. A larger accounting system is built in stages, with a fixed price per stage.',
+    note: 'A CRM or admin panel for your process, 1–2 modules. A larger accounting system is built in weekly blocks, each priced before it starts.',
     includes: [
       'Requirements, development, tests and launch',
       'Roles and access rights for the team',
       'Training for your team and a guide',
-      '30 days of free bug fixes after each stage',
+      '30 days of free bug fixes after each block',
     ],
   },
   faq: {

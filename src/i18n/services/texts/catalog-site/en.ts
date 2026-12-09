@@ -61,7 +61,7 @@ export const en: ServiceContent = {
       'A catalog from your system’s admin panel',
       'Technical SEO, structured data and a sitemap',
       'A mobile PageSpeed check before launch',
-      '30 days of free bug fixes after each stage',
+      '30 days of free bug fixes after each block',
     ],
   },
   faq: {
