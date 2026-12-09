@@ -132,6 +132,18 @@ export const en: Content = {
       },
     ],
   },
+  review: {
+    title: 'Client review',
+    quote: [
+      'I\'ve worked with Vitaliy since early 2025, when he started building the ERP system for our company, Brevi.',
+      'He took the time to understand how our business really works before writing any code, and it shows. Things that used to take us hours, like preparing commercial offers and production tasks, now take a few minutes. He also added AI that reads supplier invoices for us, which saves a lot of manual work.',
+      'Vitaliy is responsible, easy to talk to and always delivers what he promises. I highly recommend him to any business looking for a developer who cares about results.',
+    ],
+    author: 'Yuliia Sohokon',
+    role: 'owner of Brevi, workwear manufacturer',
+    source: 'On LinkedIn',
+    url: 'https://www.linkedin.com/in/vitaliythupin/details/recommendations/',
+  },
   cases: {
     title: 'Case studies: results at real companies',
     lead: 'I built both systems myself, from requirements to launch, and I support them now.',

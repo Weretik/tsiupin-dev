@@ -15,6 +15,7 @@ import Offer from '../sections/blocks/Offer.astro';
 import How from '../sections/blocks/How.astro';
 import About from '../sections/blocks/About.astro';
 import Contact from '../sections/blocks/Contact.astro';
+import Review from '../sections/home/Review.astro';
 import FormatChooser from './FormatChooser.astro';
 import { formatsFor } from '../../i18n/formats';
 import { homePath } from '../../i18n/pages';
@@ -47,7 +48,7 @@ const detailed = page === 'services';
     </section>
   )}
   {page === 'prices' && <Offer t={t} />}
-  {page === 'cases' && <Cases t={t} h1 />}
+  {page === 'cases' && <><Cases t={t} h1 /><Review t={t} /></>}
   {page === 'about' && <><About t={t} h1 /><How t={t} /></>}
   <Contact t={t} h1={page === 'contact'} />
 </PageShell>

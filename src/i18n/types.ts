@@ -54,6 +54,8 @@ export interface Content {
     /** Text of the link to a service page. */
     more: string;
   };
+  /** A real client review: the quote, its author and a link to the original. `note` marks a translation. */
+  review: { title: string; quote: string[]; author: string; role: string; note?: string; source: string; url: string };
   cases: {
     title: string;
     lead: string;
