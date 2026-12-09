@@ -57,6 +57,7 @@ export const en: ServiceContent = {
     amount: 3000,
     currency: 'USD',
     note: 'A CRM or admin panel for your process, 1–2 modules. A larger accounting system is built in weekly blocks, each priced before it starts.',
+    start: 'You can pay in blocks from $200',
     includes: [
       'Requirements, development, tests and launch',
       'Roles and access rights for the team',

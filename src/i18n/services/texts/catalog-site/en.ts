@@ -57,6 +57,7 @@ export const en: ServiceContent = {
     amount: 2000,
     currency: 'USD',
     note: 'A catalog website or an online store with technical SEO. I fix the exact amount after a call, once I see the catalog size.',
+    start: 'You can pay in blocks from $200',
     includes: [
       'A catalog from your system’s admin panel',
       'Technical SEO, structured data and a sitemap',
