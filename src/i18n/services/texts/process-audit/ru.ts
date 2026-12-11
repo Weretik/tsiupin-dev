@@ -35,7 +35,7 @@ export const ru: ServiceContent = {
     title: 'Пример результата автоматизации: Brevi',
     items: [
       {
-        company: 'Brevi',
+        case: 'brevi-erp',
         title: 'Из Google-таблиц в собственную систему с ИИ',
         text: 'Именно такие процессы аудит ищет первыми: те, что отнимают больше всего часов.',
         rows: [

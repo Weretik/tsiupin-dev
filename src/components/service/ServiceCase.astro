@@ -1,7 +1,7 @@
 ---
 /*
-  Cases of a service. Company link and screenshots come from the home page case with the same name, so they change in
-  one place; the before/after rows are the service's own. Screenshots are lazy thumbnails that link to the full image.
+  Cases of a service. Company, link and screenshots come from the case with the same id on the cases page, so they change
+  in one place; the before/after rows are the service's own. Screenshots are lazy thumbnails that link to the full image.
 */
 import type { Content } from '../../i18n/types';
 import type { ServiceContent, ServiceLabels } from '../../i18n/services/model/types';
@@ -9,9 +9,9 @@ import type { ServiceContent, ServiceLabels } from '../../i18n/services/model/ty
 interface Props { t: Content; s: ServiceContent; l: ServiceLabels }
 const { t, s, l } = Astro.props;
 const items = s.cases.items.map((c) => {
-  const home = t.cases.items.find((x) => x.name === c.company);
-  if (!home) throw new Error(`No home page case named ${c.company}`);
-  return { ...c, tag: home.tag, url: home.url, shots: home.shots };
+  const home = t.cases.items.find((x) => x.id === c.case);
+  if (!home) throw new Error(`No case with id ${c.case}`);
+  return { ...c, tag: home.tag, company: home.name, url: home.url, shots: home.shots.slice(0, 3) };
 });
 ---
 

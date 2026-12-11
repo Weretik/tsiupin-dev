@@ -35,7 +35,7 @@ export const en: ServiceContent = {
     title: 'Cases: Class Kedr and Brevi',
     items: [
       {
-        company: 'Class Kedr',
+        case: 'kedr-site',
         title: 'A door hardware catalog',
         text: 'Products, prices and stock come from the company’s system; the website updates by itself.',
         rows: [
@@ -44,7 +44,7 @@ export const en: ServiceContent = {
         ],
       },
       {
-        company: 'Brevi',
+        case: 'brevi-site',
         title: 'A new workwear catalog',
         text: 'A catalog from the manufacturer’s own system; texts and SEO are edited in the admin panel.',
         rows: [['SEO specialist kept flagging site speed: PageSpeed 81 / 83', 'new catalog: PageSpeed 100']],

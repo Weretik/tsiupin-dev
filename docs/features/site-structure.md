@@ -21,7 +21,7 @@ own page, and one main menu connects them ([ADR-0001](../adr/0001-service-landin
 | SEO catalog site | `/services/catalog-site/` | сайт-каталог для виробника, швидкий сайт з SEO | Kedr 85 → 417 pages, PageSpeed 100; Brevi 81 / 83 → 100 |
 | Process audit | `/services/process-audit/` | аудит бізнес-процесів | 5 000 грн, plan in 5 working days |
 | Services hub | `/services/` | послуги з автоматизації бізнесу | The four services with a short summary and price «від» each |
-| Cases | `/cases/` | кейси автоматизації бізнесу | Both cases with every row and screenshot |
+| Cases | `/cases/` | кейси автоматизації бізнесу | Four cases (Brevi site, Brevi system, Class Kedr site, Class Kedr admin), each with before, what was done, results, a stack line and 3–4 screenshots |
 | Prices | `/prices/` | ціни на автоматизацію | A summary without clicks (price «від» of each service, key prices), then tabs: where to start (3 situations with format cards), price list, how we work, payment |
 | About | `/about/` | розробник бізнес-систем | About me, how we work, why it is simpler |
 | Contact | `/contact/` | — | Telegram, phone, e-mail, profiles |
@@ -37,7 +37,7 @@ own page, and one main menu connects them ([ADR-0001](../adr/0001-service-landin
 | R-03 | The main menu on every page: «Послуги» (a dropdown with the four service pages), «Кейси», «Ціни», «Про мене», «Контакти»; the current page is marked with `aria-current="page"`. |
 | R-04 | Below 960px the menu opens from a menu button; it works without JavaScript (native `<details>`). |
 | R-05 | A service page: H1 for the query, the problem, the steps, a case with real numbers, the price «від», questions, a contact button. |
-| R-06 | Only real figures: case numbers come from the home page cases (`src/i18n/*.ts`); prices come from the owner and match the prices page. |
+| R-06 | Only real figures: case numbers come from the cases (`src/i18n/content/*.ts`), each confirmed by the client or taken from the code and its documentation; an estimate is marked as one; prices come from the owner and match the prices page. |
 | R-07 | Each indexable page has its own title, description, canonical, `hreflang` `uk` / `en` / `ru` / `x-default`, one H1 and JSON-LD: service pages `Service` with the minimum price, `BreadcrumbList`, `FAQPage`; inner pages `WebPage` / `AboutPage` / `ContactPage` with `BreadcrumbList`; every page `Person`. |
 | R-08 | All public pages are in the sitemap with `hreflang`. |
 | R-09 | The footer on every page lists the service pages and the inner pages. |
@@ -78,8 +78,11 @@ scripts/check-pages.mjs        # SEO check of the built site (see Checks)
   page needs data, not a new route file.
 - A section that is the main block of its own page (`Cases`, `About`, `Contact`) takes `h1` and then renders its
   title as the page's H1.
-- A case on a service page takes the company link and screenshots from the home page case with the same name; the
-  before/after rows are written for the service.
+- Cases have a stable `id` (`brevi-site`, `brevi-erp`, `kedr-site`, `kedr-admin`): it is the anchor `#case-<id>`
+  on the cases page, and a service page names the case by it. A case on a service page takes the company, link and
+  screenshots from the case with that id; the before/after rows are written for the service.
+- Case screenshots are invented demo data only: `public/cases/<file>.webp` (1440×810) and `<file>-sm.webp` (480×270).
+  A phone screenshot is placed on a 16:9 backdrop, so every tile has the same shape. A service page shows the first 3.
 - `NavMenu` renders the same items twice: as a bar with a dropdown on wide screens and as a list in the mobile panel.
   One small script closes open menus on an outside click, Escape or a followed link.
 

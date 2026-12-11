@@ -35,7 +35,7 @@ export const en: ServiceContent = {
     title: 'An example of an automation result: Brevi',
     items: [
       {
-        company: 'Brevi',
+        case: 'brevi-erp',
         title: 'From Google Sheets to its own system with AI',
         text: 'These are the processes an audit looks for first: the ones that take the most hours.',
         rows: [

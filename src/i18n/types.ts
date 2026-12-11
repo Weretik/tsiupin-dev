@@ -3,6 +3,9 @@ import type { Lang } from './pages';
 
 export type Pair = [string, string];
 
+/** The four portfolio cases: a site and a back-office system for each of the two companies. */
+export type CaseId = 'brevi-site' | 'brevi-erp' | 'kedr-site' | 'kedr-admin';
+
 export interface PageMeta { title: string; description: string }
 
 export interface Content {
@@ -59,15 +62,29 @@ export interface Content {
     title: string;
     lead: string;
     items: {
+      /** Stable id: the anchor `#case-<id>` on the cases page and the key service pages use to pick a case. */
+      id: CaseId;
       tag: string;
-      name: string;
+      /** Company name as shown on the site. */
+      name: 'Brevi' | 'Class Kedr';
       url: string;
       title: string;
       text: string;
+      /** The business problem before the work, in plain words. */
+      before: string[];
+      /** What the business got, not the technologies. */
+      did: string[];
+      /** Results: only real figures, confirmed by the owner or taken from the code and documentation. */
       rows: Pair[];
-      /** Admin screenshots with invented demo data: file name in public/cases (without .webp) and its alt text. */
+      /** Where a figure is missing or is an estimate, say so in words. */
+      note?: string;
+      /** One line for curious readers: what it is built with. */
+      stack: string;
+      /** Screenshots with invented demo data: file name in public/cases (without .webp) and its alt text. */
       shots: { file: string; alt: string }[];
     }[];
+    /** Headings inside a full case card. */
+    labels: { before: string; did: string; result: string; stack: string };
     visit: string;
     /** Link from the home page teaser to the cases page. */
     all: string;

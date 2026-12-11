@@ -6,7 +6,7 @@ import { pagePath } from '../../../i18n/pages';
 interface Props { t: Content }
 const { t } = Astro.props;
 const cases = pagePath(t.lang, 'cases');
-const anchor = (name: string) => `${cases}#case-${name.toLowerCase().replace(/\s+/g, '-')}`;
+const anchor = (id: string) => `${cases}#case-${id}`;
 ---
 
 <section class="band alt" id="cases">
@@ -15,7 +15,7 @@ const anchor = (name: string) => `${cases}#case-${name.toLowerCase().replace(/\s
     <p class="lead">{t.cases.lead}</p>
     <div class="grid">
       {t.cases.items.map((c) => (
-        <a class="card item" href={anchor(c.name)}>
+        <a class="card item" href={anchor(c.id)}>
           <span class="tag">{c.tag} · {c.name}</span>
           <h3>{c.title}</h3>
           {c.rows.slice(0, 2).map(([was, now]) => <p class="ba"><span class="mu">{was}</span> <span class="now">→ {now}</span></p>)}
