@@ -10,3 +10,6 @@ export const contacts = {
 
 export const telegramUrl = `https://t.me/${contacts.telegram}`;
 export const viberUrl = `viber://chat?number=%2B${contacts.phone.slice(1)}`;
+
+// Verification link for the Google AI Professional Certificate (Coursera, December 2026), given by the owner.
+export const googleAiCertificateUrl = 'https://coursera.org/share/faa58a7dcf640b5358444701b6688528';
