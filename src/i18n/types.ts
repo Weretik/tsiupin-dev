@@ -25,16 +25,12 @@ export interface Content {
     /** Short label of the phone call button in the mobile bar. */
     ctaCall: string;
     note: string;
-    picture: {
+    /** The hero card: the same work before and after the system, in plain words (the Brevi case). */
+    compare: {
       label: string;
-      doc: string;
-      total: string;
-      sum: string;
-      arrow: string;
-      table: string;
-      rows: [string, string, string][];
-      ok: string;
-      sample: string;
+      before: { tag: string; time: string; items: string[] };
+      after: { tag: string; time: string; items: string[] };
+      caption: string;
     };
   };
   proof: { value: string; text: string }[];
