@@ -1,11 +1,11 @@
-import type { Pair } from '../../types';
+import type { CaseId, Pair } from '../../types';
 
 /** Slugs of the service pages: the URL is /services/<slug>/ in every language. */
 export type ServiceSlug = 'ai-automation' | 'crm-system' | 'catalog-site' | 'process-audit';
 
-/** A case on a service page. `company` is the `name` of a home page case: its link and screenshots come from there. */
+/** A case on a service page. `case` is the `id` of a case on the cases page: its company, link and screenshots come from there. */
 export interface ServiceCase {
-  company: 'Brevi' | 'Class Kedr';
+  case: CaseId;
   title: string;
   text: string;
   /** Before → after rows written for this service; only real figures. */

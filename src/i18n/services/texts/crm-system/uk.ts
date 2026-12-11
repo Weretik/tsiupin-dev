@@ -35,7 +35,7 @@ export const uk: ServiceContent = {
     title: 'Кейси: Brevi і Class Kedr',
     items: [
       {
-        company: 'Brevi',
+        case: 'brevi-erp',
         title: 'З Google-таблиць у власну систему з ШІ',
         text: 'Перша робоча версія приблизно за 2 місяці.',
         rows: [
@@ -44,7 +44,7 @@ export const uk: ServiceContent = {
         ],
       },
       {
-        company: 'Class Kedr',
+        case: 'kedr-admin',
         title: 'Нова платформа замість застарілої програми',
         text: 'Сайт, адмінка і мобільний застосунок для менеджерів на виїзді.',
         rows: [['Застаріла десктоп-програма', 'щодня працюють 3 керівники і 5–7 менеджерів']],

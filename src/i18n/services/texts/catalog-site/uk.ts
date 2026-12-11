@@ -35,7 +35,7 @@ export const uk: ServiceContent = {
     title: 'Кейси: Class Kedr і Brevi',
     items: [
       {
-        company: 'Class Kedr',
+        case: 'kedr-site',
         title: 'Каталог дверної фурнітури',
         text: 'Товари, ціни й залишки беруться з системи компанії, сайт оновлюється сам.',
         rows: [
@@ -44,7 +44,7 @@ export const uk: ServiceContent = {
         ],
       },
       {
-        company: 'Brevi',
+        case: 'brevi-site',
         title: 'Новий каталог спецодягу',
         text: 'Каталог з власної системи виробника, тексти і SEO редагують в адмінці.',
         rows: [['SEO-спеціаліст скаржився на швидкість: PageSpeed 81 / 83', 'новий каталог: PageSpeed 100']],

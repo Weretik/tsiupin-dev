@@ -35,7 +35,7 @@ export const en: ServiceContent = {
     title: 'Case: Brevi, a workwear manufacturer',
     items: [
       {
-        company: 'Brevi',
+        case: 'brevi-erp',
         title: 'From Google Sheets to its own system with AI',
         text: 'The first working version in about 2 months. Managers and the workshop use the system every day.',
         rows: [

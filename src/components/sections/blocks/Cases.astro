@@ -1,6 +1,7 @@
 ---
 /*
-  Case cards. Each card shows 3 admin screenshots with invented demo data: small WebP thumbnails with a fixed size and
+  Full case cards, one per row: the problem before, what the business got, the results with real figures, a stack line
+  and 3 screenshots with invented demo data (a phone screenshot sits on a 16:9 backdrop like the others): small WebP thumbnails with a fixed size and
   lazy loading (no layout shift, nothing loaded before the section is near). A click opens the full screenshot in a
   native <dialog>; without JavaScript the link opens the image itself.
 */
@@ -15,8 +16,9 @@ const { t, h1 = false } = Astro.props;
 const Title = h1 ? 'h1' : 'h2';
 /** Case titles sit one level under the section title, so the outline has no gap on the cases page. */
 const Item = h1 ? 'h2' : 'h3';
-/** Service pages whose case is this company: links from a case to the services it shows. */
-const related = (name: string) => servicesFor(t.lang).filter((s) => s.cases.items.some((c) => c.company === name));
+/** Service pages that show this case: links from a case to the services it proves. */
+const related = (id: string) => servicesFor(t.lang).filter((s) => s.cases.items.some((c) => c.case === id));
+const L = t.cases.labels;
 ---
 
 <section class="band alt" id="cases">
@@ -25,10 +27,17 @@ const related = (name: string) => servicesFor(t.lang).filter((s) => s.cases.item
     <p class="lead">{t.cases.lead}</p>
     <div class="grid">
       {t.cases.items.map((c) => (
-        <article class="card" id={`case-${c.name.toLowerCase().replace(/\s+/g, '-')}`}>
+        <article class="card" id={`case-${c.id}`}>
           <span class="tag">{c.tag} · {c.name}</span>
           <Item class="ct">{c.title}</Item>
           <p class="mu">{c.text}</p>
+          <div class="cols">
+            <div><p class="h">{L.before}</p><ul>{c.before.map((x) => <li>{x}</li>)}</ul></div>
+            <div><p class="h">{L.did}</p><ul>{c.did.map((x) => <li>{x}</li>)}</ul></div>
+          </div>
+          <p class="h">{L.result}</p>
+          {c.rows.map(([was, now]) => <div class="ba"><span class="was">{was}</span><span class="mu" aria-hidden="true">→</span><span class="now">{now}</span></div>)}
+          {c.note && <p class="note mu">{c.note}</p>}
           <div class="shots">
             {c.shots.map((x) => (
               <a class="shot" href={`/cases/${x.file}.webp`} data-full={`/cases/${x.file}.webp`} data-alt={x.alt}>
@@ -37,8 +46,8 @@ const related = (name: string) => servicesFor(t.lang).filter((s) => s.cases.item
             ))}
           </div>
           <p class="demo mu">{t.cases.demo}</p>
-          {c.rows.map(([was, now]) => <div class="ba"><span class="was">{was}</span><span class="mu" aria-hidden="true">→</span><span class="now">{now}</span></div>)}
-          <p class="rel">{t.cases.services}: {related(c.name).map((s, i) => <>{i > 0 && ' · '}<a href={servicePath(t.lang, s.slug)}>{s.name}</a></>)}</p>
+          <p class="stack mu"><b>{L.stack}:</b> {c.stack}</p>
+          <p class="rel">{t.cases.services}: {related(c.id).map((s, i) => <>{i > 0 && ' · '}<a href={servicePath(t.lang, s.slug)}>{s.name}</a></>)}</p>
           <a class="site" href={c.url} rel="noopener">{t.cases.visit}: {c.url.replace('https://', '')}</a>
         </article>
       ))}
@@ -68,11 +77,16 @@ const related = (name: string) => servicesFor(t.lang).filter((s) => s.cases.item
 </script>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 32px; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 18px; }
+  .h { margin: 18px 0 6px; font-weight: 700; }
+  .cols .h { margin-top: 0; }
+  ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .note { font-size: 15px; margin-top: 10px; }
+  .stack { font-size: 14px; margin-top: 10px; }
   .ct { margin: 14px 0 6px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; }
   .ba { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 12px 0; border-top: 1px solid var(--ln); }
-  .ba:first-of-type { margin-top: 12px; }
-  .was { color: var(--mu); }
+    .was { color: var(--mu); }
   .now { color: var(--ac); font-weight: 700; }
   .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; }
   .shot { display: block; border: 1px solid var(--ln); border-radius: 8px; overflow: hidden; background: var(--bg2); transition: border-color 0.2s, transform 0.25s; }
@@ -90,6 +104,6 @@ const related = (name: string) => servicesFor(t.lang).filter((s) => s.cases.item
   .rel { margin-top: 14px; font-size: 15px; color: var(--mu); }
   .rel a { color: var(--act); font-weight: 600; }
   .site { display: inline-block; margin-top: 14px; color: var(--act); font-weight: 600; font-size: 15px; }
-  @media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) { .cols { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) { .ba { grid-template-columns: minmax(0, 1fr); gap: 4px; } .ba > span[aria-hidden] { display: none; } }
 </style>

@@ -35,7 +35,7 @@ export const uk: ServiceContent = {
     title: 'Кейс: виробник спецодягу Brevi',
     items: [
       {
-        company: 'Brevi',
+        case: 'brevi-erp',
         title: 'З Google-таблиць у власну систему з ШІ',
         text: 'Перша робоча версія приблизно за 2 місяці. Систему щодня використовують менеджери і цех.',
         rows: [

@@ -35,7 +35,7 @@ export const en: ServiceContent = {
     title: 'Cases: Brevi and Class Kedr',
     items: [
       {
-        company: 'Brevi',
+        case: 'brevi-erp',
         title: 'From Google Sheets to its own system with AI',
         text: 'The first working version in about 2 months.',
         rows: [
@@ -44,7 +44,7 @@ export const en: ServiceContent = {
         ],
       },
       {
-        company: 'Class Kedr',
+        case: 'kedr-admin',
         title: 'A new platform in place of outdated software',
         text: 'A website, an admin panel and a mobile app for field managers.',
         rows: [['Outdated desktop software', '3 directors and 5–7 managers work in it daily']],
