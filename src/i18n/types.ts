@@ -22,6 +22,8 @@ export interface Content {
     lead: string;
     ctaMain: string;
     ctaSecond: string;
+    /** Short label of the phone call button in the mobile bar. */
+    ctaCall: string;
     note: string;
     picture: {
       label: string;
@@ -55,7 +57,8 @@ export interface Content {
     more: string;
   };
   /** A real client review: the quote, its author and a link to the original. `note` marks a translation. */
-  review: { title: string; quote: string[]; author: string; role: string; note?: string; source: string; url: string };
+  review: { title: string; quote: string[]; short: string; more: string; author: string; role: string; note?: string; source: string; url: string };
+  /** `short` is one sentence of the quote shown under the first screen; `more` links to the full review. */
   cases: {
     title: string;
     lead: string;

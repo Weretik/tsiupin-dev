@@ -18,6 +18,7 @@ export const en: Content = {
     lead: 'I automate manual work with systems and AI: documents, commercial offers, orders. I build accounting and management systems and websites that Google finds.',
     ctaMain: 'Free 30-minute call',
     ctaSecond: 'How I work',
+    ctaCall: 'Call',
     note: 'Before we start, I calculate how many months the automation takes to pay off.',
     picture: {
       label: 'Example: a supplier invoice becomes data in the system',
@@ -39,7 +40,7 @@ export const en: Content = {
     { value: '−95 %', text: 'time to process an order' },
     { value: '3 documents', text: 'from one action: offer, invoice, workshop task' },
     { value: '≈ +20 %', text: 'orders with the same team after the system launch' },
-    { value: '417 pages', text: 'of a client site in Google (Dec 2026), PageSpeed 100' },
+    { value: '85 → 417', text: 'pages of a client site in Google in a month; the site opens in about a second' },
   ],
   pain: {
     title: 'Sounds familiar?',
@@ -69,7 +70,7 @@ export const en: Content = {
         title: 'Website and Google',
         page: 'catalog-site',
         items: [
-          ['The website exists, but Google barely shows it, and the catalog and prices are updated by hand.', 'Technical SEO and a catalog fed from the system: one client went from 85 to 417 pages in Google in a month.'],
+          ['The website exists, but Google barely shows it, and the catalog and prices are updated by hand.', 'I set the site up for Google and feed the catalog and prices straight from the system: one client went from 85 to 417 pages in Google in a month.'],
         ],
       },
     ],
@@ -89,9 +90,9 @@ export const en: Content = {
         items: [
           ['Reading invoices, waybills and PDFs', 'The manager only checks instead of typing. Running at Brevi.'],
           ['Orders from a message or a voice note', 'AI drafts the order, the manager only confirms it.'],
-          ['Product descriptions and SEO texts', 'AI writes a draft by your rules, a person only edits.'],
+          ['Product descriptions and website texts', 'AI writes a draft by your rules, a person only edits.'],
           ['Search across company documents', 'Ask in your own words and get an answer with a link to the policy or contract.'],
-          ['Assistants and data access from ChatGPT or Claude', '"How many orders this week?" right in the chat, without opening the admin panel.'],
+          ['Your system’s data right in ChatGPT', '"How many orders this week?" right in the chat, without opening the admin panel.'],
         ],
       },
       {
@@ -113,7 +114,7 @@ export const en: Content = {
         for: 'For online stores, manufacturers and distributors.',
         items: [
           ['Catalog or store with an admin panel', 'Products and prices update without a developer.'],
-          ['Technical SEO and structured data', 'Google finds pages faster and shows them correctly.'],
+          ['Setting the site up for Google search', 'Google finds pages faster and shows them correctly.'],
           ['Loading speed', 'Buyers stay, and Google ranks fast pages higher.'],
           ['Migration without losing rankings', 'Old links lead to the new pages.'],
         ],
@@ -139,6 +140,8 @@ export const en: Content = {
       'He took the time to understand how our business really works before writing any code, and it shows. Things that used to take us hours, like preparing commercial offers and production tasks, now take a few minutes. He also added AI that reads supplier invoices for us, which saves a lot of manual work.',
       'Vitaliy is responsible, easy to talk to and always delivers what he promises. I highly recommend him to any business looking for a developer who cares about results.',
     ],
+    short: 'Things that used to take us hours, like preparing commercial offers and production tasks, now take a few minutes.',
+    more: 'Full review',
     author: 'Yuliia Sohokon',
     role: 'owner of Brevi, workwear manufacturer',
     source: 'On LinkedIn',
@@ -158,7 +161,7 @@ export const en: Content = {
           ['Offer, invoice and workshop task separately: 4 hours', 'one action, 5–10 minutes'],
           ['Orders with the same team of 2 managers', '≈ +20 %'],
           ['Supplier invoices by hand', 'read by AI, checked by a manager'],
-          ['SEO specialist kept flagging site speed: PageSpeed 81 / 83', 'new catalog: PageSpeed 100'],
+          ['SEO specialist kept flagging site speed: Google score 81 / 83 out of 100', 'new catalog: 100 out of 100'],
         ],
         shots: [
           { file: 'brevi-ai-invoice', alt: 'Brevi admin: a supplier invoice read by AI, with lines, VAT and the amount to pay' },
@@ -174,7 +177,7 @@ export const en: Content = {
         text: 'A website, an admin panel and a mobile app for field managers in place of outdated desktop software.',
         rows: [
           ['Outdated desktop software', '3 directors and 5–7 managers work in it daily'],
-          ['85 pages in Google', '417 in a month, PageSpeed 100'],
+          ['85 pages in Google', '417 in a month, the site opens in about a second'],
         ],
         shots: [
           { file: 'kedr-orders-1c', alt: 'Class Kedr admin: order history with the 1C transfer status' },

@@ -1,0 +1,29 @@
+---
+/* One line from the real client review, right under the first screen; the full review is lower on the page (#review). */
+import type { Content } from '../../../i18n/types';
+
+interface Props { t: Content }
+const { t } = Astro.props;
+const r = t.review;
+---
+
+<section class="band rq-band" aria-label={r.title}>
+  <div class="w">
+    <figure class="rq">
+      <blockquote>«{r.short}»</blockquote>
+      <figcaption>
+        <span><b>{r.author}</b>, {r.role}{r.note && <> · {r.note}</>}</span>
+        <a href="#review">{r.more} ↓</a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .rq-band { padding-block: clamp(28px, 4vw, 44px); }
+  .rq { margin: 0; max-width: 860px; padding-left: 18px; border-left: 3px solid var(--ac); }
+  blockquote { margin: 0; font-size: clamp(18px, 1.8vw, 21px); font-weight: 600; line-height: 1.45; }
+  figcaption { margin-top: 10px; font-size: 14px; color: var(--mu); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  figcaption b { color: var(--ink); }
+  figcaption a { color: var(--act); font-weight: 700; }
+</style>

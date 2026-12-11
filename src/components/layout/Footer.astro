@@ -1,6 +1,6 @@
 ---
 import type { Content } from '../../i18n/types';
-import { telegramUrl } from '../../data/contacts';
+import { contacts, telegramUrl } from '../../data/contacts';
 import { pageKeys, pagePath, type LangPaths } from '../../i18n/pages';
 import { servicesFor, servicePath } from '../../i18n/services/model/list';
 import LangSwitch from './LangSwitch.astro';
@@ -30,7 +30,13 @@ const year = new Date().getFullYear();
     <LangSwitch t={t} paths={paths} list />
   </div>
 </footer>
-<div class="mbar"><a class="btn b1" href={telegramUrl} rel="noopener">{t.hero.ctaMain}</a></div>
+<div class="mbar">
+  <a class="btn b1" href={telegramUrl} rel="noopener">{t.hero.ctaMain}</a>
+  <a class="btn call" href={`tel:${contacts.phone}`} aria-label={`${t.hero.ctaCall}: ${contacts.phoneText}`}>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    <span class="ct">{t.hero.ctaCall}</span>
+  </a>
+</div>
 
 <style>
   footer { padding: 36px max(5vw, 16px) 28px; border-top: 1px solid var(--ln); color: var(--mu); font-size: 14px; }
@@ -44,7 +50,14 @@ const year = new Date().getFullYear();
   @media (max-width: 640px) {
     footer { padding-bottom: 88px; }
     .cols { grid-template-columns: minmax(0, 1fr); }
-    .mbar { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 6; }
-    .mbar .btn { width: 100%; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25); }
+    .mbar { display: flex; gap: 8px; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 6; }
+    .mbar .btn { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25); padding-inline: 14px; white-space: nowrap; gap: 8px; }
+    .mbar .b1 { flex: 1; }
+    .mbar .call { flex: none; background: var(--sf); color: var(--act); border: 1px solid var(--ac); }
+  }
+  /* On phones the call button keeps only the phone icon, so the main button stays on one line. */
+  @media (max-width: 420px) {
+    .mbar .call { width: 52px; padding: 0; }
+    .mbar .ct { display: none; }
   }
 </style>
