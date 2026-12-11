@@ -171,6 +171,7 @@ export const en: Content = {
         shots: [
           { file: 'brevi-erp-desk', alt: 'Brevi system: the desk with what needs attention today' },
           { file: 'brevi-erp-task', alt: 'Brevi system: a workshop task with stages and shipments' },
+          { file: 'brevi-quote-editor', alt: 'Brevi admin: the commercial offer editor with prices for different volumes' },
           { file: 'brevi-erp-phone', alt: 'Brevi system on a phone: the desk' },
         ],
       },
@@ -264,6 +265,7 @@ export const en: Content = {
         shots: [
           { file: 'kedr-admin-new-order', alt: 'Class Kedr admin: a new order with the client’s prices filled in automatically' },
           { file: 'kedr-orders-1c', alt: 'Class Kedr admin: order history with the 1C transfer status' },
+          { file: 'kedr-order-1c', alt: 'Class Kedr admin: an order accepted by 1C, with the document number and products' },
           { file: 'kedr-admin-phone', alt: 'Class Kedr admin on a phone: the day overview' },
         ],
       },

@@ -173,6 +173,7 @@ export const ru: Content = {
         shots: [
           { file: 'brevi-erp-desk', alt: 'Система Brevi: рабочий стол с тем, что требует внимания сегодня' },
           { file: 'brevi-erp-task', alt: 'Система Brevi: производственное задание для цеха с этапами и отгрузками' },
+          { file: 'brevi-quote-editor', alt: 'Админка Brevi: редактор коммерческого предложения с ценами для разных объёмов' },
           { file: 'brevi-erp-phone', alt: 'Система Brevi на телефоне: рабочий стол' },
         ],
       },
@@ -266,6 +267,7 @@ export const ru: Content = {
         shots: [
           { file: 'kedr-admin-new-order', alt: 'Админка Class Kedr: новый заказ с ценами клиента, подставленными автоматически' },
           { file: 'kedr-orders-1c', alt: 'Админка Class Kedr: история заказов со статусом передачи в 1С' },
+          { file: 'kedr-order-1c', alt: 'Админка Class Kedr: заказ, принятый в 1С, с номером документа и товарами' },
           { file: 'kedr-admin-phone', alt: 'Админка Class Kedr на телефоне: обзор дня' },
         ],
       },

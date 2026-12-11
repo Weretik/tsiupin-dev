@@ -21,7 +21,7 @@ own page, and one main menu connects them ([ADR-0001](../adr/0001-service-landin
 | SEO catalog site | `/services/catalog-site/` | сайт-каталог для виробника, швидкий сайт з SEO | Kedr 85 → 417 pages, PageSpeed 100; Brevi 81 / 83 → 100 |
 | Process audit | `/services/process-audit/` | аудит бізнес-процесів | 5 000 грн, plan in 5 working days |
 | Services hub | `/services/` | послуги з автоматизації бізнесу | The four services with a short summary and price «від» each |
-| Cases | `/cases/` | кейси автоматизації бізнесу | Four cases (Brevi site, Brevi system, Class Kedr site, Class Kedr admin), each with before, what was done, results, a stack line and 3 screenshots |
+| Cases | `/cases/` | кейси автоматизації бізнесу | Four cases (Brevi site, Brevi system, Class Kedr site, Class Kedr admin), each with before, what was done, results, a stack line and 3–4 screenshots |
 | Prices | `/prices/` | ціни на автоматизацію | A summary without clicks (price «від» of each service, key prices), then tabs: where to start (3 situations with format cards), price list, how we work, payment |
 | About | `/about/` | розробник бізнес-систем | About me, how we work, why it is simpler |
 | Contact | `/contact/` | — | Telegram, phone, e-mail, profiles |
@@ -82,7 +82,7 @@ scripts/check-pages.mjs        # SEO check of the built site (see Checks)
   on the cases page, and a service page names the case by it. A case on a service page takes the company, link and
   screenshots from the case with that id; the before/after rows are written for the service.
 - Case screenshots are invented demo data only: `public/cases/<file>.webp` (1440×810) and `<file>-sm.webp` (480×270).
-  A phone screenshot is placed on a 16:9 backdrop, so every tile has the same shape.
+  A phone screenshot is placed on a 16:9 backdrop, so every tile has the same shape. A service page shows the first 3.
 - `NavMenu` renders the same items twice: as a bar with a dropdown on wide screens and as a list in the mobile panel.
   One small script closes open menus on an outside click, Escape or a followed link.
 

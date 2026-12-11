@@ -1,7 +1,7 @@
 ---
 /*
   Full case cards, one per row: the problem before, what the business got, the results with real figures, a stack line
-  and 3 screenshots with invented demo data (a phone screenshot sits on a 16:9 backdrop like the others): small WebP thumbnails with a fixed size and
+  and 3–4 screenshots with invented demo data (a phone screenshot sits on a 16:9 backdrop like the others): small WebP thumbnails with a fixed size and
   lazy loading (no layout shift, nothing loaded before the section is near). A click opens the full screenshot in a
   native <dialog>; without JavaScript the link opens the image itself.
 */
@@ -38,7 +38,7 @@ const L = t.cases.labels;
           <p class="h">{L.result}</p>
           {c.rows.map(([was, now]) => <div class="ba"><span class="was">{was}</span><span class="mu" aria-hidden="true">→</span><span class="now">{now}</span></div>)}
           {c.note && <p class="note mu">{c.note}</p>}
-          <div class="shots">
+          <div class:list={['shots', { four: c.shots.length === 4 }]}>
             {c.shots.map((x) => (
               <a class="shot" href={`/cases/${x.file}.webp`} data-full={`/cases/${x.file}.webp`} data-alt={x.alt}>
                 <img src={`/cases/${x.file}-sm.webp`} alt={x.alt} width="480" height="270" loading="lazy" decoding="async" />
@@ -89,6 +89,7 @@ const L = t.cases.labels;
     .was { color: var(--mu); }
   .now { color: var(--ac); font-weight: 700; }
   .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; }
+  .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .shot { display: block; border: 1px solid var(--ln); border-radius: 8px; overflow: hidden; background: var(--bg2); transition: border-color 0.2s, transform 0.25s; }
   .shot:hover, .shot:focus-visible { border-color: var(--ac); transform: translateY(-2px); }
   .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
@@ -104,6 +105,6 @@ const L = t.cases.labels;
   .rel { margin-top: 14px; font-size: 15px; color: var(--mu); }
   .rel a { color: var(--act); font-weight: 600; }
   .site { display: inline-block; margin-top: 14px; color: var(--act); font-weight: 600; font-size: 15px; }
-  @media (max-width: 720px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) { .cols { grid-template-columns: minmax(0, 1fr); } .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .ba { grid-template-columns: minmax(0, 1fr); gap: 4px; } .ba > span[aria-hidden] { display: none; } }
 </style>

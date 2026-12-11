@@ -11,7 +11,7 @@ const { t, s, l } = Astro.props;
 const items = s.cases.items.map((c) => {
   const home = t.cases.items.find((x) => x.id === c.case);
   if (!home) throw new Error(`No case with id ${c.case}`);
-  return { ...c, tag: home.tag, company: home.name, url: home.url, shots: home.shots };
+  return { ...c, tag: home.tag, company: home.name, url: home.url, shots: home.shots.slice(0, 3) };
 });
 ---
 
