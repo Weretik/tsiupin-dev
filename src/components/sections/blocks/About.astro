@@ -1,5 +1,6 @@
 ---
 import type { Content } from '../../../i18n/types';
+import { googleAiCertificateUrl } from '../../../data/contacts';
 interface Props {
   t: Content;
   /** True on the section's own page, where its title is the page's H1. */
@@ -16,6 +17,7 @@ const Title = h1 ? 'h1' : 'h2';
       <Title>{t.about.title}</Title>
       {t.about.role && <p class="role"><b>{t.about.photoAlt}</b> · {t.about.role}</p>}
       {t.about.paragraphs.map((p) => <p>{p}</p>)}
+      <p class="cert">{t.about.certificate.name} · <a href={googleAiCertificateUrl} target="_blank" rel="noopener">{t.about.certificate.check}</a></p>
     </div>
   </div>
 </section>
@@ -25,5 +27,7 @@ const Title = h1 ? 'h1' : 'h2';
   img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; border: 1px solid var(--ln); }
   .role { color: var(--act); }
   p { color: var(--mu); font-size: 17px; max-width: 64ch; margin-top: 14px; }
+  .cert { font-size: 15px; padding-top: 14px; border-top: 1px solid var(--ln); }
+  .cert a { color: var(--act); }
   @media (max-width: 720px) { .about { grid-template-columns: minmax(0, 1fr); } img { max-width: 280px; } }
 </style>

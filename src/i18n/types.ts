@@ -92,7 +92,7 @@ export interface Content {
     prices: { title: string; rows: [string, string, string][] };
   };
   how: { title: string; steps: Pair[]; whyTitle: string; why: Pair[]; photoAlt: string };
-  about: { title: string; photoAlt: string; role?: string; paragraphs: string[] };
+  about: { title: string; photoAlt: string; role?: string; paragraphs: string[]; certificate: { name: string; check: string } };
   faq: { title: string; items: Pair[] };
   /** `hours`: when I reply, so a client does not wait for an answer outside them. */
   contact: { title: string; lead: string; hours: string; main: string; phone: string; profiles: string };
