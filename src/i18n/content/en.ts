@@ -20,20 +20,11 @@ export const en: Content = {
     ctaSecond: 'How I work',
     ctaCall: 'Call',
     note: 'Before we start, I calculate how many months the automation takes to pay off.',
-    picture: {
-      label: 'Example: a supplier invoice becomes data in the system',
-      doc: 'Supplier PDF invoice',
-      total: 'Total',
-      sum: '$925',
-      arrow: 'AI reads',
-      table: 'Purchase in the system',
-      rows: [
-        ['Twill fabric', '120 m', '$520'],
-        ['Fittings', '400 pcs', '$222'],
-        ['Reinforced thread', '60 pcs', '$183'],
-      ],
-      ok: 'A manager checks and confirms',
-      sample: 'Example with demo data',
+    compare: {
+      label: 'Before and after: processing an order',
+      before: { tag: 'Before', time: '4\u00A0hours', items: ['By hand in Google Sheets', 'Retyping from one document to another', 'Offer, invoice and workshop task separately'] },
+      after: { tag: 'After', time: '5–10\u00A0minutes', items: ['One button in the system', 'Offer, invoice and workshop task together', 'The manager only checks'] },
+      caption: 'Real case: a workwear manufacturer',
     },
   },
   proof: [

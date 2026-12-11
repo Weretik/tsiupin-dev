@@ -2,12 +2,12 @@
 import type { Content } from '../../../i18n/types';
 import { telegramUrl } from '../../../data/contacts';
 import CertBadge from './CertBadge.astro';
+import BeforeAfter from './BeforeAfter.astro';
 import { pagePath } from '../../../i18n/pages';
 import { formatsFor, keyTargets } from '../../../i18n/formats';
 
 interface Props { t: Content }
 const { t } = Astro.props;
-const p = t.hero.picture;
 const f = formatsFor[t.lang];
 const prices = pagePath(t.lang, 'prices');
 ---
@@ -49,20 +49,7 @@ const prices = pagePath(t.lang, 'prices');
         fetchpriority="high"
         decoding="async"
       />
-    <figure class="proc" aria-label={p.label}>
-      <div class="card doc">
-        <small>{p.doc}</small>
-        <i style="width:70%"></i><i></i><i style="width:85%"></i><i style="width:60%"></i><i style="width:90%"></i>
-        <div class="sum"><span>{p.total}</span><span>{p.sum}</span></div>
-      </div>
-      <div class="arr" aria-hidden="true"><b>{p.arrow}</b></div>
-      <div class="card tbl">
-        <small>{p.table}</small>
-        {p.rows.map(([a, b, c]) => <div class="row"><span>{a}</span><span>{b}</span><span>{c}</span></div>)}
-        <div class="ok">{p.ok}</div>
-      </div>
-      <figcaption>{p.sample}</figcaption>
-    </figure>
+    <div class="card-wrap"><BeforeAfter t={t} /></div>
     </div>
     <div class="proof">
       {t.proof.map((x) => <div><div class="big">{x.value}</div><p>{x.text}</p></div>)}
@@ -90,57 +77,20 @@ const prices = pagePath(t.lang, 'prices');
   .pstrip { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .pstrip a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 999px; background: var(--acs); color: var(--act); font-size: 14px; font-weight: 700; text-decoration: none; }
   .pstrip a.all { background: transparent; text-decoration: underline; }
-  /* The portrait stands at the right; the demo card overlaps its lower part. */
+  /* The portrait stands at the right; the before/after card overlaps its lower part. */
   .visual { position: relative; display: grid; justify-items: end; }
+  .card-wrap { width: 100%; margin-top: -110px; position: relative; }
   .me { width: min(340px, 72%); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; border: 1px solid var(--ln); box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.6); }
-  .visual .proc { width: 100%; margin-top: -120px; position: relative; }
-  .visual .proc .card { background: var(--sf); }
-  .visual .arr b { background: var(--bg); padding: 2px 8px; border-radius: 6px; }
-  .proc { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1.2fr); align-items: center; }
-  .proc small { display: block; color: var(--mu); font-size: 13px; margin-bottom: 10px; }
-  figcaption { grid-column: 1 / -1; font-size: 13px; color: var(--mu); margin-top: 14px; text-align: right; }
-  .doc { transform: rotate(-3deg); }
-  .doc i { display: block; height: 8px; border-radius: 4px; background: var(--doc); margin: 9px 0; }
-  .sum { display: flex; justify-content: space-between; font-size: 13px; color: var(--mu); border-top: 1px dashed var(--ln); padding-top: 8px; margin-top: 12px; white-space: nowrap; }
-  .arr { height: 2px; margin: 0 10px; background: var(--ac); box-shadow: 0 0 12px var(--ac); position: relative; }
-  .arr::after { content: ''; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left: 9px solid var(--ac); }
-  .arr b { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); font-size: 13px; color: var(--act); white-space: nowrap; }
-  .tbl { border-color: var(--ac); box-shadow: 0 0 30px var(--glow); }
-  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; font-size: 14px; padding: 8px 0; border-bottom: 1px solid var(--ln); }
-  .row span:not(:first-child) { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
-  .ok { margin-top: 12px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--act); }
-  .ok::before { content: ''; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ac); }
   .proof { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); gap: 1px; background: var(--ln); border: 1px solid var(--ln); border-radius: 14px; overflow: hidden; margin-top: 8px; }
   .proof > div { background: var(--bg); padding: 20px 22px; }
   .big { font-size: clamp(22px, 2.1vw, 28px); font-weight: 800; color: var(--ac); line-height: 1.1; white-space: nowrap; }
   .proof p { color: var(--mu); font-size: 14px; margin-top: 6px; }
-  /* Demo: the rows land in the table one by one, then the confirm line; only with motion allowed. */
-  @keyframes land { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
-  @keyframes pulse { 0%, 100% { box-shadow: 0 0 6px var(--ac); } 50% { box-shadow: 0 0 18px var(--ac); } }
-  :global(.anim) .tbl .row, :global(.anim) .ok { opacity: 0; animation: land 0.5s ease forwards; }
-  :global(.anim) .tbl .row:nth-of-type(1) { animation-delay: 0.5s; }
-  :global(.anim) .tbl .row:nth-of-type(2) { animation-delay: 0.8s; }
-  :global(.anim) .tbl .row:nth-of-type(3) { animation-delay: 1.1s; }
-  :global(.anim) .ok { animation-delay: 1.5s; }
-  :global(.anim) .arr { animation: pulse 2.4s ease-in-out infinite; }
-  /* Between phone and wide screens the table column is too narrow for a name and two numbers in one line. */
-  @media (min-width: 901px) and (max-width: 1180px) {
-    .row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; }
-    .row span:first-child { grid-column: 1 / -1; }
-    .row span:nth-child(2) { text-align: left; }
-  }
   @media (max-width: 900px) {
     .hero { grid-template-columns: minmax(0, 1fr); } .proof { order: 2; margin-top: 0; } .visual { order: 3; }
-    .me { display: none; } .me-sm { display: block; } .visual .proc { margin-top: 0; }
+    .me { display: none; } .me-sm { display: block; } .card-wrap { margin-top: 0; }
     .hero :global(.cert-sm) { display: inline-flex; } .hero :global(.cert-lg) { display: none; }
   }
   @media (max-width: 640px) {
     h1 { font-size: 34px; }
-    .proc { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .arr { width: 2px; height: 40px; margin: 0 auto; }
-    .arr::after { right: -5px; top: auto; bottom: -6px; border: 6px solid transparent; border-top: 9px solid var(--ac); }
-    .arr b { left: 16px; top: 10px; transform: none; }
-    .doc { transform: none; }
-    figcaption { text-align: left; margin-top: 0; }
   }
 </style>
