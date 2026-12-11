@@ -1,6 +1,6 @@
 ---
 import type { Content } from '../../../i18n/types';
-import { telegramUrl } from '../../../data/contacts';
+import { telegramUrl, googleAiCertificateUrl } from '../../../data/contacts';
 import { pagePath } from '../../../i18n/pages';
 import { formatsFor, keyTargets } from '../../../i18n/formats';
 
@@ -25,6 +25,9 @@ const prices = pagePath(t.lang, 'prices');
         <a class="btn b1" href={telegramUrl} rel="noopener">{t.hero.ctaMain}</a>
         <a class="more" href={`${pagePath(t.lang, 'about')}#how`}>{t.hero.ctaSecond} →</a>
       </div>
+      <a class="cert" href={googleAiCertificateUrl} target="_blank" rel="noopener" title={t.about.certificate.name}>
+        <span class="g" aria-hidden="true">G</span>{t.about.certificate.short}
+      </a>
       <p class="note">{t.hero.note}</p>
       <ul class="pstrip">
         {f.key.map((k, i) => <li><a href={`${prices}#${keyTargets[i]}`}>{k}</a></li>)}
@@ -77,6 +80,9 @@ const prices = pagePath(t.lang, 'prices');
   .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
   .more { color: var(--act); font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
   .more:hover { text-decoration: underline; }
+  .cert { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; padding: 6px 14px 6px 6px; border: 1px solid var(--ln); border-radius: 999px; color: var(--mu); font-size: 14px; text-decoration: none; }
+  .cert:hover { color: var(--act); border-color: var(--act); }
+  .g { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--ln); font-weight: 700; font-size: 13px; color: var(--ink); }
   .note { font-size: 14px; color: var(--mu); margin-top: 14px; }
   .pstrip { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .pstrip a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 999px; background: var(--acs); color: var(--act); font-size: 14px; font-weight: 700; text-decoration: none; }

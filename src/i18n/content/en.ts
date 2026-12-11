@@ -240,7 +240,7 @@ export const en: Content = {
       'I work FDE-style (Forward Deployed Engineer): directly with the business, from requirements to a running system.',
       'I work with .NET, React and modern AI models. Systems I built are used every day at Brevi and Class Kedr.',
     ],
-    certificate: { name: 'Google AI Professional Certificate (Coursera, 2026)', check: 'verify' },
+    certificate: { name: 'Official Google AI Professional Certificate (Coursera, 2026)', short: 'Official Google AI Professional Certificate', check: 'verify' },
   },
   faq: {
     title: 'FAQ',
