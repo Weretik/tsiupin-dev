@@ -3,6 +3,7 @@
 import type { Content } from '../../i18n/types';
 import PageShell from '../layout/PageShell.astro';
 import Hero from '../sections/home/Hero.astro';
+import ReviewQuote from '../sections/home/ReviewQuote.astro';
 import Pain from '../sections/home/Pain.astro';
 import Services from '../sections/home/Services.astro';
 import CasesTeaser from '../sections/home/CasesTeaser.astro';
@@ -16,6 +17,7 @@ const { t } = Astro.props;
 
 <PageShell t={t}>
   <Hero t={t} />
+  <ReviewQuote t={t} />
   <Pain t={t} />
   <Services t={t} />
   <CasesTeaser t={t} />
