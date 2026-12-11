@@ -2,7 +2,6 @@
 /* Short case cards on the home page: the main before/after rows of each case and a link to its full card on /cases. */
 import type { Content } from '../../../i18n/types';
 import { pagePath } from '../../../i18n/pages';
-import { googleAiCertificateUrl } from '../../../data/contacts';
 
 interface Props { t: Content }
 const { t } = Astro.props;
@@ -24,9 +23,6 @@ const anchor = (name: string) => `${cases}#case-${name.toLowerCase().replace(/\s
         </a>
       ))}
     </div>
-    <a class="cert" href={googleAiCertificateUrl} target="_blank" rel="noopener" title={t.about.certificate.name}>
-      <span class="g" aria-hidden="true">G</span>{t.about.certificate.short}
-    </a>
   </div>
 </section>
 
@@ -36,8 +32,5 @@ const anchor = (name: string) => `${cases}#case-${name.toLowerCase().replace(/\s
   .ba { padding-top: 10px; border-top: 1px solid var(--ln); }
   .now { color: var(--ac); font-weight: 700; }
   .go { color: var(--act); font-weight: 700; margin-top: 4px; }
-  .cert { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 6px 14px 6px 6px; border: 1px solid var(--ln); border-radius: 999px; color: var(--mu); font-size: 14px; text-decoration: none; }
-  .cert:hover { color: var(--act); border-color: var(--act); }
-  .g { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--ln); font-weight: 700; font-size: 13px; color: var(--ink); }
   @media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
