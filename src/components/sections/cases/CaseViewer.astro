@@ -1,0 +1,67 @@
+---
+/*
+  Screenshot viewer for the case cards: a native <dialog> with the full image, its caption and «n / total», and
+  previous / next buttons (and arrow keys) that move within the same case. A click on the backdrop closes it.
+*/
+import type { Content } from '../../../i18n/types';
+
+interface Props { t: Content }
+const { t } = Astro.props;
+---
+
+<dialog class="viewer" aria-label={t.cases.title}>
+  <form method="dialog"><button class="x" aria-label={t.cases.close}>×</button></form>
+  <img alt="" width="1440" height="810" />
+  <div class="bar">
+    <button type="button" class="nav prev" aria-label={t.cases.prev}>←</button>
+    <p class="cap"></p>
+    <button type="button" class="nav next" aria-label={t.cases.next}>→</button>
+  </div>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#cases .viewer');
+  const big = viewer?.querySelector('img');
+  const cap = viewer?.querySelector('.cap');
+  let list: HTMLAnchorElement[] = [];
+  let at = 0;
+  const show = (i: number) => {
+    if (!big || !cap || list.length === 0) return;
+    at = (i + list.length) % list.length;
+    const a = list[at];
+    big.src = a.href;
+    big.alt = a.dataset.alt ?? '';
+    cap.textContent = `${a.dataset.alt ?? ''} · ${at + 1} / ${list.length}`;
+  };
+  if (viewer && big && typeof viewer.showModal === 'function') {
+    document.querySelectorAll<HTMLAnchorElement>('#cases .shot').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        list = Array.from(a.closest('article')?.querySelectorAll<HTMLAnchorElement>('.shot') ?? [a]);
+        show(list.indexOf(a));
+        viewer.showModal();
+      });
+    });
+    viewer.querySelector('.prev')?.addEventListener('click', () => show(at - 1));
+    viewer.querySelector('.next')?.addEventListener('click', () => show(at + 1));
+    viewer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(at - 1);
+      if (e.key === 'ArrowRight') show(at + 1);
+    });
+    viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+  }
+</script>
+
+<style>
+  .viewer { width: min(1440px, 96vw); max-height: 94vh; padding: 0; border: 1px solid var(--ln); border-radius: 12px; background: var(--sf); color: var(--ink); overflow: auto; }
+  .viewer::backdrop { background: rgba(4, 8, 18, 0.82); }
+  .viewer img { display: block; width: 100%; height: auto; }
+  .viewer form { position: sticky; top: 0; height: 0; display: flex; justify-content: flex-end; z-index: 1; }
+  .x, .nav { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--ln); background: var(--sf); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; flex: none; }
+  .x { margin: 8px; font-size: 26px; }
+  .x:hover, .nav:hover, .nav:focus-visible { border-color: var(--ac); }
+  .bar { position: sticky; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--sf); border-top: 1px solid var(--ln); }
+  .cap { flex: 1; margin: 0; font-size: 14px; color: var(--mu); text-align: center; }
+  @media (prefers-reduced-motion: no-preference) { .viewer[open] { animation: zoom 0.25s ease; } }
+  @keyframes zoom { from { opacity: 0; transform: scale(0.97); } }
+</style>

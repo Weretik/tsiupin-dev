@@ -1,0 +1,22 @@
+---
+/* Quick jump list at the top of the cases page: one chip per case with its main result, linking to the card's anchor. */
+import type { Content } from '../../../i18n/types';
+
+interface Props { t: Content }
+const { t } = Astro.props;
+---
+
+<nav class="toc" aria-label={t.cases.toc}>
+  {t.cases.items.map((c) => (
+    <a class="chip" href={`#case-${c.id}`}><span class="mu">{c.name}</span> <b>{c.chip}</b></a>
+  ))}
+</nav>
+
+<style>
+  .toc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+  .chip { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); text-decoration: none; color: var(--ink); font-size: 15px; transition: border-color 0.2s; }
+  .chip span { font-size: 13px; }
+  .chip b { color: var(--act); }
+  .chip:hover, .chip:focus-visible { border-color: var(--ac); }
+  @media (max-width: 900px) { .toc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

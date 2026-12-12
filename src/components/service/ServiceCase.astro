@@ -33,7 +33,7 @@ const items = s.cases.items.map((c) => {
             ))}
           </div>
           <p class="demo mu">{l.demo}</p>
-          <a class="site" href={c.url} rel="noopener">{l.visit}: {c.url.replace('https://', '')}</a>
+          {c.url && <a class="site" href={c.url} rel="noopener">{l.visit}: {c.url.replace('https://', '')}</a>}
         </article>
       ))}
     </div>
