@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - run: node --test .claude/hooks/guard.test.mjs
       - run: npm ci
       - run: npm run build
       - run: npm run check:pages
