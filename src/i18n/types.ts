@@ -67,7 +67,10 @@ export interface Content {
       tag: string;
       /** Company name as shown on the site. */
       name: 'Brevi' | 'Class Kedr';
-      url: string;
+      /** Company site; left out while the site at that address is not the one the case is about. */
+      url?: string;
+      /** Main result in a few words, for the jump list at the top of the cases page. */
+      chip: string;
       title: string;
       text: string;
       /** The business problem before the work, in plain words. */
@@ -80,11 +83,13 @@ export interface Content {
       note?: string;
       /** One line for curious readers: what it is built with. */
       stack: string;
+      /** Show the one-line client review (review.short) inside this case. */
+      quote?: boolean;
       /** Screenshots with invented demo data: file name in public/cases (without .webp) and its alt text. */
       shots: { file: string; alt: string }[];
     }[];
     /** Headings inside a full case card. */
-    labels: { before: string; did: string; result: string; stack: string };
+    labels: { before: string; did: string; result: string; tech: string };
     visit: string;
     /** Link from the home page teaser to the cases page. */
     all: string;
@@ -93,6 +98,11 @@ export interface Content {
     /** Caption under the screenshots and the label of the viewer's close button. */
     demo: string;
     close: string;
+    prev: string;
+    next: string;
+    /** Button under each case's results, and the label of the jump list. */
+    cta: string;
+    toc: string;
   };
   offer: {
     tag: string;

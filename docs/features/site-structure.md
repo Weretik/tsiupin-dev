@@ -21,7 +21,7 @@ own page, and one main menu connects them ([ADR-0001](../adr/0001-service-landin
 | SEO catalog site | `/services/catalog-site/` | сайт-каталог для виробника, швидкий сайт з SEO | Kedr 85 → 417 pages, PageSpeed 100; Brevi 81 / 83 → 100 |
 | Process audit | `/services/process-audit/` | аудит бізнес-процесів | 5 000 грн, plan in 5 working days |
 | Services hub | `/services/` | послуги з автоматизації бізнесу | The four services with a short summary and price «від» each |
-| Cases | `/cases/` | кейси автоматизації бізнесу | Four cases (Brevi site, Brevi system, Class Kedr site, Class Kedr admin), each with before, what was done, results, a stack line and 3–4 screenshots |
+| Cases | `/cases/` | кейси автоматизації бізнесу | Jump list with each case's main result, then four cases (Brevi system, Brevi site, Class Kedr site, Class Kedr admin): a result-first title, the results, a contact button, before and what was done, 3–4 screenshots (viewer with previous / next and captions), the client quote where there is one and a folded technical line |
 | Prices | `/prices/` | ціни на автоматизацію | A summary without clicks (price «від» of each service, key prices), then tabs: where to start (3 situations with format cards), price list, how we work, payment |
 | About | `/about/` | розробник бізнес-систем | About me, how we work, why it is simpler |
 | Contact | `/contact/` | — | Telegram, phone, e-mail, profiles |
@@ -65,6 +65,7 @@ src/
 │   ├── prices/                # PricesTabs (summary, tabs, tab script), PriceStart, FormatCard, PricePlans, PriceList, PriceTerms
 │   ├── sections/home/         # Hero, Pain, Services, CasesTeaser: home page only
 │   ├── sections/blocks/       # Cases, How, About, Faq, Contact: used on several pages
+│   ├── sections/cases/        # CaseCard, CasesToc, CaseViewer: parts of the Cases block
 │   └── service/               # ServicePage template and its sections
 └── pages/
     ├── index.astro, en/index.astro

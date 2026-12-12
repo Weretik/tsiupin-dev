@@ -1,12 +1,12 @@
 ---
 /*
-  Full case cards, one per row: the problem before, what the business got, the results with real figures, a stack line
-  and 3–4 screenshots with invented demo data (a phone screenshot sits on a 16:9 backdrop like the others): small WebP thumbnails with a fixed size and
-  lazy loading (no layout shift, nothing loaded before the section is near). A click opens the full screenshot in a
-  native <dialog>; without JavaScript the link opens the image itself.
+  The cases section: title, lead, a jump list (on the cases page itself) and one full card per case, one per row.
+  Cards and the screenshot viewer live in sections/cases.
 */
 import type { Content } from '../../../i18n/types';
-import { servicesFor, servicePath } from '../../../i18n/services/model/list';
+import CaseCard from '../cases/CaseCard.astro';
+import CasesToc from '../cases/CasesToc.astro';
+import CaseViewer from '../cases/CaseViewer.astro';
 interface Props {
   t: Content;
   /** True on the section's own page, where its title is the page's H1. */
@@ -15,96 +15,22 @@ interface Props {
 const { t, h1 = false } = Astro.props;
 const Title = h1 ? 'h1' : 'h2';
 /** Case titles sit one level under the section title, so the outline has no gap on the cases page. */
-const Item = h1 ? 'h2' : 'h3';
-/** Service pages that show this case: links from a case to the services it proves. */
-const related = (id: string) => servicesFor(t.lang).filter((s) => s.cases.items.some((c) => c.case === id));
-const L = t.cases.labels;
+const heading = h1 ? 'h2' : 'h3';
 ---
 
 <section class="band alt" id="cases">
   <div class="w">
     <Title>{t.cases.title}</Title>
     <p class="lead">{t.cases.lead}</p>
+    {h1 && <CasesToc t={t} />}
     <div class="grid">
-      {t.cases.items.map((c) => (
-        <article class="card" id={`case-${c.id}`}>
-          <span class="tag">{c.tag} · {c.name}</span>
-          <Item class="ct">{c.title}</Item>
-          <p class="mu">{c.text}</p>
-          <div class="cols">
-            <div><p class="h">{L.before}</p><ul>{c.before.map((x) => <li>{x}</li>)}</ul></div>
-            <div><p class="h">{L.did}</p><ul>{c.did.map((x) => <li>{x}</li>)}</ul></div>
-          </div>
-          <p class="h">{L.result}</p>
-          {c.rows.map(([was, now]) => <div class="ba"><span class="was">{was}</span><span class="mu" aria-hidden="true">→</span><span class="now">{now}</span></div>)}
-          {c.note && <p class="note mu">{c.note}</p>}
-          <div class:list={['shots', { four: c.shots.length === 4 }]}>
-            {c.shots.map((x) => (
-              <a class="shot" href={`/cases/${x.file}.webp`} data-full={`/cases/${x.file}.webp`} data-alt={x.alt}>
-                <img src={`/cases/${x.file}-sm.webp`} alt={x.alt} width="480" height="270" loading="lazy" decoding="async" />
-              </a>
-            ))}
-          </div>
-          <p class="demo mu">{t.cases.demo}</p>
-          <p class="stack mu"><b>{L.stack}:</b> {c.stack}</p>
-          <p class="rel">{t.cases.services}: {related(c.id).map((s, i) => <>{i > 0 && ' · '}<a href={servicePath(t.lang, s.slug)}>{s.name}</a></>)}</p>
-          <a class="site" href={c.url} rel="noopener">{t.cases.visit}: {c.url.replace('https://', '')}</a>
-        </article>
-      ))}
+      {t.cases.items.map((c) => <CaseCard t={t} c={c} heading={heading} />)}
     </div>
   </div>
-  <dialog class="viewer" aria-label={t.cases.title}>
-    <form method="dialog"><button class="x" aria-label={t.cases.close}>×</button></form>
-    <img alt="" width="1440" height="810" />
-  </dialog>
+  <CaseViewer t={t} />
 </section>
-
-<script>
-  const viewer = document.querySelector<HTMLDialogElement>('#cases .viewer');
-  const big = viewer?.querySelector('img');
-  if (viewer && big && typeof viewer.showModal === 'function') {
-    document.querySelectorAll<HTMLAnchorElement>('#cases .shot').forEach((a) => {
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        big.src = a.dataset.full ?? a.href;
-        big.alt = a.dataset.alt ?? '';
-        viewer.showModal();
-      });
-    });
-    // A click on the backdrop closes the viewer.
-    viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
-  }
-</script>
 
 <style>
   .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 32px; }
-  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 18px; }
-  .h { margin: 18px 0 6px; font-weight: 700; }
-  .cols .h { margin-top: 0; }
-  ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
-  .note { font-size: 15px; margin-top: 10px; }
-  .stack { font-size: 14px; margin-top: 10px; }
-  .ct { margin: 14px 0 6px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; }
-  .ba { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 12px 0; border-top: 1px solid var(--ln); }
-    .was { color: var(--mu); }
-  .now { color: var(--ac); font-weight: 700; }
-  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; }
-  .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .shot { display: block; border: 1px solid var(--ln); border-radius: 8px; overflow: hidden; background: var(--bg2); transition: border-color 0.2s, transform 0.25s; }
-  .shot:hover, .shot:focus-visible { border-color: var(--ac); transform: translateY(-2px); }
-  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
-  .demo { font-size: 13px; margin: 6px 0 4px; }
-  .viewer { width: min(1440px, 96vw); max-height: 94vh; padding: 0; border: 1px solid var(--ln); border-radius: 12px; background: var(--sf); color: var(--ink); overflow: auto; }
-  .viewer::backdrop { background: rgba(4, 8, 18, 0.82); }
-  .viewer img { display: block; width: 100%; height: auto; }
-  .viewer form { position: sticky; top: 0; height: 0; display: flex; justify-content: flex-end; z-index: 1; }
-  .x { width: 44px; height: 44px; margin: 8px; border-radius: 10px; border: 1px solid var(--ln); background: var(--sf); color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; }
-  .x:hover { border-color: var(--ac); }
-  @media (prefers-reduced-motion: no-preference) { .viewer[open] { animation: zoom 0.25s ease; } }
-  @keyframes zoom { from { opacity: 0; transform: scale(0.97); } }
-  .rel { margin-top: 14px; font-size: 15px; color: var(--mu); }
-  .rel a { color: var(--act); font-weight: 600; }
-  .site { display: inline-block; margin-top: 14px; color: var(--act); font-weight: 600; font-size: 15px; }
-  @media (max-width: 720px) { .cols { grid-template-columns: minmax(0, 1fr); } .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) { .ba { grid-template-columns: minmax(0, 1fr); gap: 4px; } .ba > span[aria-hidden] { display: none; } }
+  :global(#cases .card) { scroll-margin-top: 84px; }
 </style>
