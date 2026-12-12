@@ -169,6 +169,7 @@ export const en: Content = {
         ],
         note: 'The figures come from the owner of Brevi. Overall, by her estimate, work with clients and documents is about 5 times faster.',
         stack: '.NET, PostgreSQL, React, OpenAI, Google Cloud Run, Cloudflare',
+        typical: 'first version in 6–8 weeks, from $3,000',
         quote: true,
         shots: [
           { file: 'brevi-erp-desk', alt: 'Brevi system: the desk with what needs attention today' },
@@ -202,6 +203,7 @@ export const en: Content = {
         ],
         note: 'The new site is ready and goes live at brevi.com.ua in January 2027. Until then that address shows the old site.',
         stack: 'Next.js (React) on Cloudflare Workers, data from the Brevi system (.NET, PostgreSQL)',
+        typical: 'first version in 4–6 weeks, from $2,000',
         shots: [
           { file: 'brevi-site-home', alt: 'New Brevi website: the home page, demo data' },
           { file: 'brevi-site-product', alt: 'New Brevi website: a product with a fabric choice and prices for different batch sizes' },
@@ -233,6 +235,7 @@ export const en: Content = {
         ],
         note: 'The models on the real 1C export were proposed by the system; a person confirms each one. There are no «before» visit or ad figures: the old site was removed together with its statistics.',
         stack: 'Next.js (React) on Cloudflare Workers, .NET and PostgreSQL, products and prices from 1C',
+        typical: 'first version in 4–6 weeks, from $2,000',
         shots: [
           { file: 'kedr-site-model', alt: 'Class Kedr website: a handle model card with a color switch, demo data' },
           { file: 'kedr-site-1c-list', alt: 'Before: products from 1C in the admin panel, each color a separate line' },
@@ -266,6 +269,7 @@ export const en: Content = {
         ],
         note: 'The percentages are the client’s estimate, not a measurement. Clients now see product photos, not just names.',
         stack: 'React, .NET, PostgreSQL, 1C exchange, React Native (Expo), Claude, Google Cloud Run, Cloudflare',
+        typical: 'first version in 6–8 weeks, from $3,000',
         shots: [
           { file: 'kedr-admin-new-order', alt: 'Class Kedr admin: a new order with the client’s prices filled in automatically' },
           { file: 'kedr-orders-1c', alt: 'Class Kedr admin: order history with the 1C transfer status' },
@@ -284,6 +288,8 @@ export const en: Content = {
     next: 'Next screenshot',
     cta: 'I want the same: free 30-minute call',
     toc: 'Cases at a glance',
+    typical: 'A project like this for you',
+    prices: 'All prices',
   },
   offer: {
     tag: 'Where to start',

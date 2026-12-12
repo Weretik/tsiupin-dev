@@ -1,13 +1,14 @@
 ---
 /*
-  One full case card. Order follows how a business owner reads: the result with figures right under the title, then a
-  button, then the details (before / what was done), screenshots, an optional client quote, and the technical line
+  One full case card. Order follows how a business owner reads: the result with figures right under the title, the typical
+  time and price of such a project, then a button, then the details (before / what was done), screenshots, an optional client quote, and the technical line
   folded away for curious readers. Screenshots open in the shared viewer (CaseViewer); without JavaScript the link
   opens the image itself.
 */
 import type { Content } from '../../../i18n/types';
 import { servicesFor, servicePath } from '../../../i18n/services/model/list';
 import { telegramUrl } from '../../../data/contacts';
+import { pagePath } from '../../../i18n/pages';
 
 type Item = Content['cases']['items'][number];
 interface Props { t: Content; c: Item; heading: 'h2' | 'h3' }
@@ -25,6 +26,7 @@ const r = t.review;
     {c.rows.map(([was, now]) => <div class="ba"><span class="was">{was}</span><span class="mu" aria-hidden="true">→</span><span class="now">{now}</span></div>)}
   </div>
   {c.note && <p class="note mu">{c.note}</p>}
+  <p class="typ"><b>{t.cases.typical}:</b> {c.typical}. <a href={pagePath(t.lang, 'prices')}>{t.cases.prices} →</a></p>
   <a class="btn b1 cta" href={telegramUrl} rel="noopener">{t.cases.cta}</a>
   <div class="cols">
     <div><p class="h">{L.before}</p><ul>{c.before.map((x) => <li>{x}</li>)}</ul></div>
@@ -56,7 +58,9 @@ const r = t.review;
   .was { color: var(--mu); }
   .now { color: var(--ac); font-weight: 700; font-size: 18px; }
   .note { font-size: 15px; margin-top: 10px; }
-  .cta { display: inline-flex; margin-top: 16px; }
+  .typ { margin-top: 14px; font-size: 16px; }
+  .typ a { color: var(--act); font-weight: 600; white-space: nowrap; }
+  .cta { display: inline-flex; margin-top: 14px; }
   .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 26px; }
   .h { margin: 0 0 6px; font-weight: 700; }
   ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }

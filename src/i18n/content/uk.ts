@@ -171,6 +171,7 @@ export const uk: Content = {
         ],
         note: 'Цифри назвала власниця Brevi. Загалом робота з клієнтами й документами, за її оцінкою, приблизно у 5 разів швидша.',
         stack: '.NET, PostgreSQL, React, OpenAI, Google Cloud Run, Cloudflare',
+        typical: 'перша версія за 6–8 тижнів, від 120 000 грн',
         quote: true,
         shots: [
           { file: 'brevi-erp-desk', alt: 'Система Brevi: робочий стіл з тим, що потребує уваги сьогодні' },
@@ -204,6 +205,7 @@ export const uk: Content = {
         ],
         note: 'Новий сайт готовий і запрацює на адресі brevi.com.ua в січні 2027 року. Поки що за цією адресою старий сайт.',
         stack: 'Next.js (React) на Cloudflare Workers, дані із системи Brevi (.NET, PostgreSQL)',
+        typical: 'перша версія за 4–6 тижнів, від 80 000 грн',
         shots: [
           { file: 'brevi-site-home', alt: 'Новий сайт Brevi: головна сторінка, демо-дані' },
           { file: 'brevi-site-product', alt: 'Новий сайт Brevi: товар з вибором тканини і цінами для різних обсягів партії' },
@@ -235,6 +237,7 @@ export const uk: Content = {
         ],
         note: 'Моделі на реальній вигрузці з 1С запропонувала система, кожну підтверджує людина. Цифр переглядів і реклами «до» немає: старий сайт прибрали разом зі статистикою.',
         stack: 'Next.js (React) на Cloudflare Workers, .NET і PostgreSQL, товари й ціни з 1С',
+        typical: 'перша версія за 4–6 тижнів, від 80 000 грн',
         shots: [
           { file: 'kedr-site-model', alt: 'Сайт Class Kedr: картка моделі ручки з перемикачем кольору, демо-дані' },
           { file: 'kedr-site-1c-list', alt: 'Як було: товари з 1С в адмінці, кожен колір окремим рядком' },
@@ -268,6 +271,7 @@ export const uk: Content = {
         ],
         note: 'Відсотки — оцінка клієнта, точного заміру немає. Клієнти тепер бачать фото товарів, а не лише назви.',
         stack: 'React, .NET, PostgreSQL, обмін з 1С, React Native (Expo), Claude, Google Cloud Run, Cloudflare',
+        typical: 'перша версія за 6–8 тижнів, від 120 000 грн',
         shots: [
           { file: 'kedr-admin-new-order', alt: 'Адмінка Class Kedr: нове замовлення з цінами клієнта, підставленими автоматично' },
           { file: 'kedr-orders-1c', alt: 'Адмінка Class Kedr: історія замовлень зі статусом передачі в 1С' },
@@ -286,6 +290,8 @@ export const uk: Content = {
     next: 'Наступний скріншот',
     cta: 'Хочу так само: безкоштовна розмова, 30 хв',
     toc: 'Кейси коротко',
+    typical: 'Такий проєкт для вас',
+    prices: 'Усі ціни',
   },
   offer: {
     tag: 'З чого почати',
