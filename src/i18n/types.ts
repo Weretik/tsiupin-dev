@@ -83,6 +83,8 @@ export interface Content {
       note?: string;
       /** One line for curious readers: what it is built with. */
       stack: string;
+      /** Typical first-version time and starting price for a project like this, from the published prices. */
+      typical: string;
       /** Show the one-line client review (review.short) inside this case. */
       quote?: boolean;
       /** Screenshots with invented demo data: file name in public/cases (without .webp) and its alt text. */
@@ -103,6 +105,9 @@ export interface Content {
     /** Button under each case's results, and the label of the jump list. */
     cta: string;
     toc: string;
+    /** Label before `typical` and the link to the prices page. */
+    typical: string;
+    prices: string;
   };
   offer: {
     tag: string;
