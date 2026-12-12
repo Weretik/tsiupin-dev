@@ -42,7 +42,7 @@ export const en: Content = {
         title: 'Documents and routine',
         page: 'ai-automation',
         items: [
-          ['Managers retype invoices, delivery notes and orders from PDFs, e-mail and messengers into the system by hand.', 'AI reads the document and enters the data into the system; a manager only checks and confirms.'],
+          ['Managers retype invoices, delivery notes and orders from PDFs, e-mail and messengers into the system by hand.', 'AI reads the document and enters the data into the system, shows disputed lines next to the original, and a manager checks and confirms.'],
           ['A simple question takes hours to answer because contracts, price lists and procedures are scattered across folders.', 'An assistant on your documents answers in seconds and shows which file the answer came from.'],
           ['Product descriptions for the website or a marketplace are written by hand, and hundreds of items have none.', 'AI drafts descriptions in batches from your template; a person edits and publishes.'],
         ],
@@ -55,6 +55,9 @@ export const en: Content = {
           ['The owner cannot see how many orders there are, what is in stock and who is doing what without calling a manager.', 'One screen for the owner: orders, stock and tasks per person in real time.'],
           ['A customer waits half a day for a price because offers are calculated by hand, and every manager does it differently.', 'The system calculates offers by one set of rules: 5–10 minutes instead of half a day, the same for everyone.'],
           ['The old software is slow, and switching is scary: "everything will break".', 'We move in stages: the old software keeps running until the new part is tested on your data.'],
+          ['A customer changed the size, but the workshop works from the old version of the task.', 'The order is linked to the workshop task: the foreman sees what changed and confirms the update.'],
+          ['The item is in stock, but part of it is already reserved, so a manager calls the warehouse before every sale.', 'A manager sees how much can be sold with reserves taken into account, and when stock was last updated.'],
+          ['Requests arrive in a shared chat, and nobody knows who has already replied to the customer.', 'Requests sit in one queue with owners, and the ones still waiting for a reply are highlighted.'],
         ],
       },
       {
@@ -342,8 +345,10 @@ export const en: Content = {
     title: 'FAQ',
     items: [
       ['How much does it cost?', 'The first 30-minute call is free. The audit costs $120, and that amount is credited to the project. The first result, one working scenario in a week, costs from $200. A bigger project is split into weekly blocks from $200: the price of each block is fixed before the start, you pay for each one separately and can stop after any of them.'],
-      ['Will AI make up data?', 'AI prepares a draft, a person confirms it. We test quality on your real documents before launch.'],
-      ['We already have accounting software or a CRM. Do we have to replace it?', 'No. More often the new part connects to what already works.'],
+      ['If AI makes a mistake, who is responsible?', 'AI prepares a draft, and I show disputed lines next to the original. A document reaches your records only after your person confirms it. We test quality on your real documents before launch.'],
+      ['Which of our data will AI see?', 'Before the start I explain which data goes to external services, who sees it and where it is stored. An anonymized example is enough for the first check.'],
+      ['We already have accounting software or a CRM. Do we have to replace it?', 'No. Show me what you still have to move by hand after working in it. First I check whether it can be set up in that software or passed over as a file, and only then propose a new part.'],
+      ['Why can’t you name an exact price right away?', 'Starting prices are on the prices page. I fix the exact amount once I see a typical example and an exception: I separate what is required from what can be added later, and list development and monthly costs separately.'],
       ['What if you disappear?', 'The code, access and documentation belong to you. Another developer can support the system.'],
       ['How long does it take?', 'The plan after the audit takes 5 working days. The first working automation takes 3–5 working days. A full accounting system for a workwear manufacturer reached its first working version in about 2 months.'],
       ['What do you need from us?', '2 one-hour meetings with you and the people who do the work, and sample documents: invoices, offers, spreadsheets. After that, you check each new version.'],
@@ -352,7 +357,7 @@ export const en: Content = {
   },
   contact: {
     title: 'Tell me what takes your team’s time',
-    lead: 'One sentence is enough. I will reply and suggest a time to talk.',
+    lead: 'One sentence is enough. In 30 minutes we go through your example: what can be simplified and how to check the result. An anonymized example is enough.',
     hours: 'I reply on weekdays, 10:00–17:00 Kyiv time.',
     main: 'Message me on Telegram',
     phone: 'Phone and Viber',
