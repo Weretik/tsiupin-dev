@@ -1,0 +1,13 @@
+{
+  "enabledPlugins": {
+    "nextjs-seo-site@weretik-dev": true,
+    "ui-design@weretik-dev": true,
+    "git-workflow@weretik-dev": true,
+    "project-docs@weretik-dev": true,
+    "architecture@weretik-dev": false,
+    "ai-integration@weretik-dev": false,
+    "dotnet-backend@weretik-dev": false,
+    "web-frontend@weretik-dev": false,
+    "expo-mobile@weretik-dev": false
+  }
+}
